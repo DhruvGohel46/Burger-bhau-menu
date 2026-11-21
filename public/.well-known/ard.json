@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:burgerbhaukothariya.in:services:menu-catalog",
+      "displayName": "Burger Bhau Kothariya Menu and Store Catalog",
+      "type": "application/json",
+      "description": "Machine-readable menu catalog, pricing, dietary details, and location for Burger Bhau fast food restaurant in Kothariya, Rajkot.",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-21T00:00:00Z",
+      "tags": ["restaurant", "menu", "burgers", "fast-food", "vegetarian", "rajkot"],
+      "representativeQueries": [
+        "what burgers does Burger Bhau in Kothariya serve",
+        "show me the price of Cheese Burst Pizza at Burger Bhau",
+        "is Burger Bhau 100% vegetarian",
+        "get directions to Burger Bhau Rolex Road Kothariya"
+      ],
+      "url": "https://burgerbhaukothariya.in/llms.txt"
+    }
+  ]
+}

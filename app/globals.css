@@ -21,19 +21,19 @@
   /* Text - Espresso ink ramp */
   --text: #1A1612;
   --text-secondary: #4D4438;
-  --muted: #6E6354;
-  --muted-2: #8A7F6E;
+  --muted: #574D3F;
+  --muted-2: #655A4C;
 
   /* Borders & Dividers - Quiet hairlines */
   --border: rgba(26, 22, 18, 0.10);
   --border-strong: rgba(26, 22, 18, 0.18);
 
-  /* Brand accent - Charred terracotta */
-  --accent: #CF4B13;
-  --accent-hover: #B83D10;
-  --accent-soft: rgba(207, 75, 19, 0.10);
-  --accent-border: rgba(207, 75, 19, 0.25);
-  --accent-glow: rgba(207, 75, 19, 0.12);
+  /* Brand accent - Charred terracotta (WCAG AA &ge; 4.8:1 contrast compliant) */
+  --accent: #B3390B;
+  --accent-hover: #992B04;
+  --accent-soft: rgba(179, 57, 11, 0.10);
+  --accent-border: rgba(179, 57, 11, 0.25);
+  --accent-glow: rgba(179, 57, 11, 0.12);
   --accent-text: #ffffff;
 
   /* Glass system - Warm cream */

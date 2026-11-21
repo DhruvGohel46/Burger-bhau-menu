@@ -126,7 +126,104 @@ async function optimizeAll() {
         fs.renameSync(tempOg, 'public/og-image.jpg');
     }
 
+    // 7. Optimize Product Images (Downloads remote Supabase images at build time into responsive local WebP/AVIF)
+    await optimizeProductImages();
+
     console.log('--- Image Optimization Finished ---');
+}
+
+async function optimizeProductImages() {
+    console.log('Optimizing product images for fast local delivery...');
+    const productsDir = 'public/products';
+    const cacheDir = 'src-assets/products';
+    if (!fs.existsSync(productsDir)) fs.mkdirSync(productsDir, { recursive: true });
+    if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
+
+    let products = [];
+    try {
+        let envFile = '';
+        if (fs.existsSync('.env.local')) envFile = fs.readFileSync('.env.local', 'utf8');
+        else if (fs.existsSync('.env')) envFile = fs.readFileSync('.env', 'utf8');
+
+        const urlMatch = envFile.match(/NEXT_PUBLIC_SUPABASE_URL=(.*)/);
+        const keyMatch = envFile.match(/NEXT_PUBLIC_SUPABASE_ANON_KEY=(.*)/);
+
+        if (urlMatch && keyMatch) {
+            const { createClient } = await import('@supabase/supabase-js');
+            const supabase = createClient(urlMatch[1].trim(), keyMatch[1].trim());
+            const { data } = await supabase.from('products').select('id, name, image');
+            if (data && data.length > 0) {
+                products = data.filter(p => p.image && typeof p.image === 'string' && p.image.startsWith('http'));
+            }
+        }
+    } catch (e) {
+        console.warn('Could not query Supabase for product images:', e.message);
+    }
+
+    if (products.length === 0) {
+        products = [
+            { id: 'pizza-cheese-burst', image: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1794996325331-9p51041j5wu.webp' },
+            { id: 'sandwich-indori-jumbo', image: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793974167351-f0togtempm.webp' },
+            { id: 'burger-tandoori-tadka', image: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793519641142-48m37u1zne.webp' },
+            { id: 'fries-loaded', image: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793885146495-s75ug7bdjvd.webp' },
+            { id: 'burger-bhau-special', image: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793884310915-cipnf0t1t5.webp' },
+            { id: 'burger-korean', image: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793870552155-5xqcpvterl3.webp' },
+            { id: 'burger-african-peri-peri', image: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793882911843-i2bhyb1bdec.webp' },
+            { id: 'burger-aalu-tikki', image: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1792924466025-jfucb38vq7d.webp' },
+        ];
+    }
+
+    let optimizedCount = 0;
+    for (const p of products) {
+        const cachedPath = path.join(cacheDir, `${p.id}.webp`);
+        let buffer;
+        if (fs.existsSync(cachedPath)) {
+            buffer = fs.readFileSync(cachedPath);
+        } else {
+            try {
+                const res = await fetch(p.image);
+                if (res.ok) {
+                    const arr = await res.arrayBuffer();
+                    buffer = Buffer.from(arr);
+                    fs.writeFileSync(cachedPath, buffer);
+                }
+            } catch (err) {
+                console.warn(`Failed to download ${p.name || p.id}:`, err.message);
+                continue;
+            }
+        }
+
+        if (buffer) {
+            try {
+                // Generate 400x300 (card size on mobile / tablet)
+                await sharp(buffer)
+                    .resize(400, 300, { fit: 'cover' })
+                    .webp({ quality: 78, effort: 6 })
+                    .toFile(path.join(productsDir, `${p.id}-400.webp`));
+
+                await sharp(buffer)
+                    .resize(400, 300, { fit: 'cover' })
+                    .avif({ quality: 72, effort: 6 })
+                    .toFile(path.join(productsDir, `${p.id}-400.avif`));
+
+                // Generate 600x450 (high-res retina size)
+                await sharp(buffer)
+                    .resize(600, 450, { fit: 'cover' })
+                    .webp({ quality: 78, effort: 6 })
+                    .toFile(path.join(productsDir, `${p.id}-600.webp`));
+
+                await sharp(buffer)
+                    .resize(600, 450, { fit: 'cover' })
+                    .avif({ quality: 72, effort: 6 })
+                    .toFile(path.join(productsDir, `${p.id}-600.avif`));
+
+                optimizedCount++;
+            } catch (sharpErr) {
+                console.warn(`Failed to process ${p.id}:`, sharpErr.message);
+            }
+        }
+    }
+    console.log(`Optimized ${optimizedCount} product images into public/products/`);
 }
 
 optimizeAll().catch(err => {

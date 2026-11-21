@@ -51,7 +51,7 @@ export default function LandingFooter() {
 
                     {/* Quick Nav Links */}
                     <div className={styles.linksCol}>
-                        <h4 className={styles.colTitle}>Navigation</h4>
+                        <h3 className={styles.colTitle}>Navigation</h3>
                         <ul className={styles.linkList}>
                             <li>
                                 <Link href="/" className={styles.navLink}>Home</Link>
@@ -67,7 +67,7 @@ export default function LandingFooter() {
 
                     {/* Visit & Contact */}
                     <div className={styles.contactCol}>
-                        <h4 className={styles.colTitle}>Visit & Contact</h4>
+                        <h3 className={styles.colTitle}>Visit & Contact</h3>
                         <address className={styles.addressLine}>
                             {STORE.address.street}, {STORE.address.city}, {STORE.address.state} {STORE.address.postalCode}
                         </address>

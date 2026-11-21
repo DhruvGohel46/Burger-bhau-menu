@@ -126,6 +126,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     return (
         <html lang="en-IN" className={`${lora.variable} ${inter.variable}`} suppressHydrationWarning>
             <head>
+                <link rel="ard" href="/.well-known/ard.json" type="application/json" />
                 <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context Summary" />
                 <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full LLM Knowledge Catalog" />
                 <script

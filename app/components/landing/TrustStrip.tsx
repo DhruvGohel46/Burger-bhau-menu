@@ -36,7 +36,7 @@ export default function TrustStrip() {
                                 <FontAwesomeIcon icon={point.icon} className={styles.icon} />
                             </div>
                             <div className={styles.textWrap}>
-                                <h3 className={styles.itemTitle}>{point.title}</h3>
+                                <span className={styles.itemTitle}>{point.title}</span>
                                 <p className={styles.itemDesc}>{point.desc}</p>
                             </div>
                         </div>
