@@ -11,7 +11,7 @@ const TRUST_POINTS = [
     {
         icon: faLeaf,
         title: "100% pure veg",
-        desc: "Dedicated vegetarian kitchen & ingredients",
+        desc: "Dedicated vegetarian kitchen and ingredients",
     },
     {
         icon: faTag,
@@ -27,11 +27,14 @@ const TRUST_POINTS = [
 
 export default function TrustStrip() {
     return (
-        <section className={styles.strip} aria-label="Why visit Burger Bhau">
+        <section className={styles.strip} aria-labelledby="trust-strip-heading">
             <div className={styles.container}>
+                <h2 id="trust-strip-heading" className="sr-only">
+                    Why visit Burger Bhau
+                </h2>
                 <div className={styles.grid}>
-                    {TRUST_POINTS.map((point, idx) => (
-                        <div key={idx} className={styles.item}>
+                    {TRUST_POINTS.map((point) => (
+                        <div key={point.title} className={styles.item}>
                             <div className={styles.iconWrap} aria-hidden="true">
                                 <FontAwesomeIcon icon={point.icon} className={styles.icon} />
                             </div>

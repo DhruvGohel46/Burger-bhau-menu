@@ -1,0 +1,623 @@
+/* Vintage Mumbai / Irani Café 3D Enamel Tasting Board */
+
+.section {
+  padding: 52px 16px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-strong);
+  overflow-x: clip;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding: 64px 24px;
+  }
+
+  .layout {
+    grid-template-columns: 0.9fr minmax(0, 1.1fr);
+    gap: 48px;
+  }
+}
+
+.introCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.heading {
+  font-family: var(--font-claude-serif), Georgia, serif;
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.lead {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 44ch;
+}
+
+.boardNotes {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.noteRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+}
+
+.noteLabel {
+  color: var(--text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.noteDots {
+  flex: 1;
+  border-bottom: 1px dotted var(--border-strong);
+  min-width: 16px;
+}
+
+.noteValue {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.introActions {
+  padding-top: 4px;
+}
+
+.browseAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-ink);
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.browseAllLink:hover {
+  background: var(--card-hover);
+  border-color: var(--brass);
+}
+
+.browseAllLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.linkIcon {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+}
+
+/* Carousel & 3D Stage */
+.carouselCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  width: 100%;
+}
+
+.srLive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --flip-deg: 0deg;
+  width: 100%;
+  max-width: 480px;
+  perspective: 1100px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stageFlipped {
+  --flip-deg: 180deg;
+}
+
+/* WebKit-safe 3D flipper: NO overflow: hidden, NO border-radius, NO opacity < 1 */
+.flipper {
+  position: relative;
+  width: 100%;
+  min-height: 472px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) + var(--flip-deg, 0deg)));
+  transition: transform 0.52s var(--ease-out);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  background: var(--surface-board);
+  border: 2px solid var(--brass-on-board);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  color: #FAF6E8;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.faceFront {
+  transform: rotateY(0deg);
+}
+
+.faceBack {
+  transform: rotateY(180deg);
+}
+
+.faceActive {
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.faceInactive {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cornerTick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--brass-on-board);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  transform: translateZ(14px);
+}
+
+.cornerTL {
+  top: 8px;
+  left: 8px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.cornerTR {
+  top: 8px;
+  right: 8px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.cornerBL {
+  bottom: 8px;
+  left: 8px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.cornerBR {
+  bottom: 8px;
+  right: 8px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Nested Z-planes */
+.planeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transform: translateZ(40px);
+}
+
+.boardBranch {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--brass-on-board);
+}
+
+.priceTicket {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-xs);
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--brass-on-board);
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.planePhoto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateZ(28px);
+}
+
+.photoFrame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 210px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(223, 186, 107, 0.4);
+  background: var(--bg-secondary);
+}
+
+.dishImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photoFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--brass);
+  background: var(--bg);
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stampRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slideCounter {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--brass-on-board);
+  font-variant-numeric: tabular-nums;
+}
+
+.planeContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transform: translateZ(14px);
+}
+
+.dishTitle {
+  font-family: var(--font-claude-serif), Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #FAF6E8;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.dishDesc {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(250, 246, 232, 0.86);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.planeActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateZ(28px);
+}
+
+.flipBtn,
+.orderBtn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.flipBtn {
+  background: transparent;
+  color: var(--brass-on-board);
+  border: 1px solid var(--brass-on-board);
+}
+
+.flipBtn:hover {
+  background: rgba(223, 186, 107, 0.14);
+}
+
+.orderBtn {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
+}
+
+.orderBtn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.flipBtn:focus-visible,
+.orderBtn:focus-visible,
+.navArrowBtn:focus-visible,
+.dotBtn:focus-visible {
+  outline: 2px solid var(--brass-on-board);
+  outline-offset: 2px;
+}
+
+.btnIcon {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* Back Face Ledger */
+.prepBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--brass-on-board);
+  font-variant-numeric: tabular-nums;
+}
+
+.backBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  justify-content: center;
+  transform: translateZ(14px);
+}
+
+.backCopy {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(250, 246, 232, 0.9);
+  margin: 0;
+}
+
+.ledgerBox {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--brass-on-board);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ledgerTitle {
+  font-family: var(--font-claude-serif), Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.ledgerList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ledgerRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+}
+
+.ledgerLabel {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.ledgerDots {
+  flex: 1;
+  border-bottom: 1px dotted var(--border-strong);
+  min-width: 12px;
+}
+
+.ledgerPrice {
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Carousel Navigation Controls */
+.controlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.navArrowBtn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--surface-board);
+  border: 1px solid var(--brass-on-board);
+  color: var(--brass-on-board);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.navArrowBtn:hover {
+  background: var(--cafe-green);
+}
+
+.dotsWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.dotBtn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dotVisual {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--border-strong);
+  border: 1px solid var(--brass);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.dotBtnActive .dotVisual {
+  width: 20px;
+  background: var(--surface-board);
+  border-color: var(--surface-board);
+}
+
+@media (max-width: 480px) {
+  .flipper {
+    min-height: 460px;
+  }
+
+  .face {
+    padding: 16px;
+  }
+}
+
+/* Disable 3D rotations cleanly under reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .flipper {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .face,
+  .faceFront,
+  .faceBack {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .faceInactive {
+    display: none;
+  }
+
+  .cornerTick,
+  .planeTop,
+  .planePhoto,
+  .planeContent,
+  .planeActions,
+  .backBody {
+    transform: none !important;
+  }
+
+  .browseAllLink,
+  .flipBtn,
+  .orderBtn,
+  .navArrowBtn,
+  .dotVisual {
+    transition: none;
+  }
+}

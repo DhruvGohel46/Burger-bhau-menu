@@ -1,43 +1,73 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import { MenuItem, extras as globalExtras } from "@/app/data/menu";
 import { buildCartLineId, useCartStore } from "@/app/store/cartStore";
+import { useHasMounted } from "@/lib/useHasMounted";
 import styles from "./MenuCard.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
-import { useMemo } from "react";
+import {
+    faBoxOpen,
+    faBreadSlice,
+    faBurger,
+    faMinus,
+    faPizzaSlice,
+    faPlus,
+    faUtensils,
+} from "@fortawesome/free-solid-svg-icons";
+import { useEffect, useMemo, useState } from "react";
 
-function displayVariantLabel(category: string, variantId: string | undefined, fallbackLabel: string | undefined) {
-    const cat = category.toLowerCase();
-
-    if (cat === "pizza") {
-        if (variantId === "regular") return "Dine-in";
-        if (variantId === "jumbo") return "Parcel";
+function categoryPlaceholderIcon(category: string) {
+    switch (category.trim().toLowerCase()) {
+        case "burger":
+            return faBurger;
+        case "pizza":
+            return faPizzaSlice;
+        case "garlic bread":
+            return faBreadSlice;
+        case "french fries":
+            return faBoxOpen;
+        default:
+            return faUtensils;
     }
+}
 
-    if (cat === "burger" || cat === "sandwich") {
-        if (variantId === "regular") return "Without Cheese";
-        if (variantId === "jumbo") return "With Cheese";
-    }
-
-    return fallbackLabel;
+export function isRealDishPhoto(image?: string | null): boolean {
+    if (!image) return false;
+    const trimmed = image.trim();
+    return (
+        trimmed !== "" &&
+        !trimmed.startsWith("/productimage/") &&
+        !trimmed.startsWith("/logo-") &&
+        trimmed !== "/BURGER-BHAU-logo.webp"
+    );
 }
 
 export default function MenuCard({ item }: { item: MenuItem }) {
-    const cartQtyForItem = useCartStore(
-        (s) => s.cartItems.filter((c) => c.itemId === item.id).reduce((sum, c) => sum + c.quantity, 0)
-    );
+    const hasMounted = useHasMounted();
+    const cartItems = useCartStore((s) => s.cartItems);
     const addItem = useCartStore((s) => s.addItem);
+    const increaseQty = useCartStore((s) => s.increaseQty);
     const decreaseQty = useCartStore((s) => s.decreaseQty);
     const setPreviewItem = useCartStore((s) => s.setPreviewItem);
 
+    const matchingLines = cartItems.filter((c) => c.itemId === item.id);
+    const cartQtyForItem = matchingLines.reduce((sum, c) => sum + c.quantity, 0);
+    const displayQty = hasMounted ? cartQtyForItem : 0;
+
     const hasVariants = (item.variants?.length ?? 0) > 0;
-    const imageSrc = item.image && item.image.trim() !== "" ? item.image.trim() : "/BURGER-BHAU-logo.webp";
+    const hasRealPhoto = isRealDishPhoto(item.image);
+    const imageSrc = hasRealPhoto ? item.image.trim() : "";
+    const [imgFailed, setImgFailed] = useState(false);
+
+    useEffect(() => {
+        setImgFailed(false);
+    }, [imageSrc]);
 
     const isExtrasAllowed = item.category.toLowerCase() === "burger" || item.category.toLowerCase() === "sandwich";
     const allowedExtras = isExtrasAllowed ? globalExtras : [];
+    const hasOptions = hasVariants || allowedExtras.length > 0;
+
     const priceLabel = useMemo(() => {
         if (hasVariants && item.variants) {
             const prices = item.variants.map((v) => v.price);
@@ -49,13 +79,15 @@ export default function MenuCard({ item }: { item: MenuItem }) {
     }, [hasVariants, item.price, item.variants]);
 
     const handleAdd = () => {
-        const needsModal = hasVariants || allowedExtras.length > 0;
-        if (needsModal) {
+        if (hasOptions) {
             setPreviewItem(item);
             return;
         }
 
-        const lineId = buildCartLineId({ itemId: item.id });
+        const lineId = buildCartLineId({
+            itemId: item.id,
+        });
+
         addItem({
             id: lineId,
             itemId: item.id,
@@ -70,19 +102,24 @@ export default function MenuCard({ item }: { item: MenuItem }) {
     };
 
     return (
-        <>
-            <div
-                id={item.id}
-                className={styles.card}
-                role="button"
-                tabIndex={0}
-                onClick={handleOpenPreview}
-                onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") handleOpenPreview();
-                }}
-            >
-                {/* 1. Left Section: Food Image */}
-                <div className={styles.imageWrap}>
+        <div
+            id={item.id}
+            className={styles.card}
+            role="button"
+            tabIndex={0}
+            aria-label={`View ${item.name} details`}
+            onClick={handleOpenPreview}
+            onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleOpenPreview();
+                }
+            }}
+        >
+            {/* 1. Left Section: Real Dish Photography or Category Dish Emblem */}
+            <div className={styles.imageWrap}>
+                {hasRealPhoto && !imgFailed ? (
                     <Image
                         src={imageSrc}
                         alt={`${item.name} - Burger Bhau Kothariya`}
@@ -90,117 +127,100 @@ export default function MenuCard({ item }: { item: MenuItem }) {
                         height={76}
                         loading="lazy"
                         style={{ objectFit: "cover" }}
+                        onError={() => setImgFailed(true)}
                     />
-                </div>
+                ) : (
+                    <div className={styles.imagePlaceholder} aria-hidden="true">
+                        <FontAwesomeIcon
+                            icon={categoryPlaceholderIcon(item.category)}
+                            width={20}
+                            height={20}
+                            className={styles.placeholderIcon}
+                        />
+                        <span className={styles.placeholderLabel}>Kitchen Dish</span>
+                    </div>
+                )}
+            </div>
 
-                {/* 2. Center Section: Title & Text */}
-                <div className={styles.centerContent}>
-                    {(item.is_bestseller || item.is_recommended || item.is_new || item.is_popular) && (
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "4px" }}>
-                            {item.is_bestseller && (
-                                <span style={{
-                                    padding: "2px 8px",
-                                    backgroundColor: "var(--accent-soft)",
-                                    color: "var(--accent)",
-                                    fontSize: "12px",
-                                    fontWeight: "500",
-                                    borderRadius: "4px",
-                                }}>
-                                    Bestseller
-                                </span>
-                            )}
-                            {item.is_recommended && (
-                                <span style={{
-                                    padding: "2px 8px",
-                                    backgroundColor: "var(--bg-secondary)",
-                                    color: "var(--text-secondary)",
-                                    fontSize: "12px",
-                                    fontWeight: "500",
-                                    borderRadius: "4px",
-                                }}>
-                                    Recommended
-                                </span>
-                            )}
-                            {item.is_new && (
-                                <span style={{
-                                    padding: "2px 8px",
-                                    backgroundColor: "var(--bg-secondary)",
-                                    color: "var(--text-secondary)",
-                                    fontSize: "12px",
-                                    fontWeight: "500",
-                                    borderRadius: "4px",
-                                }}>
-                                    New
-                                </span>
-                            )}
-                            {item.is_popular && (
-                                <span style={{
-                                    padding: "2px 8px",
-                                    backgroundColor: "var(--bg-secondary)",
-                                    color: "var(--text-secondary)",
-                                    fontSize: "12px",
-                                    fontWeight: "500",
-                                    borderRadius: "4px",
-                                }}>
-                                    Popular
-                                </span>
-                            )}
-                        </div>
-                    )}
-                    <h3 className={styles.title}>
-                        {item.name}
-                    </h3>
-                    <p className={styles.desc}>
-                        {item.description}
-                    </p>
-                </div>
+            {/* 2. Right Body: Ledger Title + Dotted Leader + Price, Description, Actions */}
+            <div className={styles.body}>
+                {(item.is_bestseller || item.is_recommended || item.is_new || item.is_popular) && (
+                    <div className={styles.tagRow}>
+                        {item.is_bestseller && (
+                            <span className={`${styles.tag} ${styles.tagAccent}`}>Bestseller</span>
+                        )}
+                        {item.is_recommended && (
+                            <span className={styles.tag}>Recommended</span>
+                        )}
+                        {item.is_new && (
+                            <span className={styles.tag}>New</span>
+                        )}
+                        {item.is_popular && (
+                            <span className={styles.tag}>Popular</span>
+                        )}
+                    </div>
+                )}
 
-                {/* 3. Right Section: Price & Add Button */}
-                <div className={styles.actionColumn}>
+                <div className={styles.titleLedgerRow}>
+                    <h3 className={styles.title}>{item.name}</h3>
+                    <span className={styles.leaderLine} aria-hidden="true" />
                     <span className={styles.price}>{priceLabel}</span>
+                </div>
 
-                    {cartQtyForItem === 0 ? (
-                        <motion.button
-                            whileTap={{ scale: 0.92 }}
+                <p className={styles.desc}>{item.description}</p>
+
+                <div className={styles.bottomRow}>
+                    <span className={styles.variantHint}>
+                        {hasOptions ? "Choose option to add" : "Pure Veg"}
+                    </span>
+
+                    {displayQty === 0 ? (
+                        <button
+                            type="button"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 handleAdd();
                             }}
                             className={styles.addButton}
-                            aria-label={`Add ${item.name} to cart`}
+                            aria-label={hasOptions ? `Choose options to add ${item.name} to cart` : `Add ${item.name} to cart`}
                         >
                             + Add
-                        </motion.button>
+                        </button>
                     ) : (
                         <div className={styles.qty}>
-                            <motion.button
-                                whileTap={{ scale: 0.85 }}
+                            <button
+                                type="button"
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    const firstLine = useCartStore.getState().cartItems.find((c) => c.itemId === item.id);
+                                    const firstLine = matchingLines[0];
                                     if (firstLine) decreaseQty(firstLine.id);
                                 }}
                                 className={styles.qtyBtn}
-                                aria-label="Decrease quantity"
+                                aria-label={`Decrease quantity of ${item.name}`}
                             >
-                                <FontAwesomeIcon icon={faMinus} width={10} height={10} />
-                            </motion.button>
-                            <span className={styles.qtyVal}>{cartQtyForItem}</span>
-                            <motion.button
-                                whileTap={{ scale: 0.85 }}
+                                <FontAwesomeIcon icon={faMinus} width={12} height={12} />
+                            </button>
+                            <span className={styles.qtyVal}>{displayQty}</span>
+                            <button
+                                type="button"
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    handleOpenPreview();
+                                    const firstLine = matchingLines[0];
+                                    if (firstLine) {
+                                        increaseQty(firstLine.id);
+                                    } else {
+                                        handleAdd();
+                                    }
                                 }}
                                 className={styles.qtyBtn}
-                                aria-label="Add more"
+                                aria-label={`Increase quantity of ${item.name}`}
                             >
-                                <FontAwesomeIcon icon={faPlus} width={10} height={10} />
-                            </motion.button>
+                                <FontAwesomeIcon icon={faPlus} width={12} height={12} />
+                            </button>
                         </div>
                     )}
                 </div>
             </div>
-        </>
+        </div>
     );
 }

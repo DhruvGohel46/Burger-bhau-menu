@@ -1,17 +1,21 @@
-# Burger Bhau (Kothariya, Rajkot) - Full Knowledge Base & Menu Catalog
+# Burger Bhau Kothariya - Full Knowledge Base & Menu Catalog
 
 > Exhaustive reference catalog of all food products, exact prices, variant pricing, and descriptions at Burger Bhau Kothariya, Rajkot, Gujarat.
 > All items are 100% Pure Vegetarian.
 
 ## Store Summary
-- Name: Burger Bhau
+- Name: Burger Bhau Kothariya
 - Address: Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot, Gujarat 360004, India
 - Landmark: Besides Axis Bank, Surbhi Possible 3
-- Coordinates: 22.237938, 70.812140
-- Phone / WhatsApp: +91 95589 41555
-- Opening Hours: 11:00 AM - 11:00 PM IST (Daily, Monday to Sunday)
-- Dietary Status: 100% Pure Vegetarian (Pure Veg)
-- Payment Accepted: UPI (Google Pay, PhonePe, Paytm, BHIM) and Cash
+- Coordinates: 22.23738989719949, 70.8122524236477
+- Google Maps Link: https://maps.app.goo.gl/NQHTQ1Uv6DyS1uhm6
+- Instagram: https://www.instagram.com/burgerbhau_rolexroad
+- Swiggy: https://www.swiggy.com/menu/1303701
+- Phone / WhatsApp (Active): +91 95589 41555
+- Parking: Plenty of customer parking space available outside on Rolex Road
+- Opening Hours: 11:00 AM - 11:00 PM IST (All 7 days, Monday to Sunday; festivals till 2:00 AM on Navratri and 1:00 AM on Diwali, extending later depending on customer presence)
+- Dietary Status: 100% Pure Vegetarian (Pure Veg; no separate kitchen-wide Jain preparation option)
+- Payment Accepted: Direct UPI when configured on checkout, or contact store via Call / WhatsApp (+91 95589 41555) and counter Cash
 
 ## Category: Burger
 
@@ -103,7 +107,7 @@
 - **Pricing & Variants:**
   - Without cheese: ₹50
   - With Cheese: ₹60
-- **Description:** Jain friendly burger with smoky chipotle flavour and crunchy vegetables. Simple ingredients but bold taste, clean and satisfying bite.
+- **Description:** Smoky chipotle flavour with crunchy vegetables inside a soft toasted bun. Note: prepared with our regular 100% pure vegetarian recipe; no separate kitchen-wide Jain option is offered.
 
 ### 11. Punjabi Makni Burger
 - **Item ID:** burger-punjabi-makni

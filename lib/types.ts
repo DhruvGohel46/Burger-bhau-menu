@@ -33,7 +33,7 @@ export type UserProfile = {
     updated_at?: string;
 };
 
-export type DeliveryMethod = "pickup" | "rapido" | "contact";
+export type DeliveryMethod = "pickup" | "local_delivery" | "rapido" | "contact";
 
 export type PaymentStatus = "Pending" | "Approved" | "Rejected";
 
@@ -59,7 +59,8 @@ export type OrderItem = {
 export type Order = {
     id: string;
     order_number?: number;
-    customer_id: string;
+    customer_id?: string | null;
+    is_guest?: boolean;
     customer_name: string;
     customer_phone: string;
     customer_address: string;

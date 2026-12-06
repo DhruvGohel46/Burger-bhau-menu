@@ -1,4 +1,4 @@
-/* Hallmark · polish · app/page · connected menu page layout */
+/* Menu page layout — Vintage Mumbai / Irani Café parchment ledger */
 
 @media (prefers-reduced-motion: reduce) {
   .main,
@@ -17,27 +17,26 @@
 .content {
   position: relative;
   z-index: 1;
-  padding-top: 168px;
-  padding-bottom: 64px;
-  padding-left: var(--space-2);
-  padding-right: var(--space-2);
+  padding-top: 136px;
+  padding-bottom: calc(96px + var(--safe-bottom));
+  padding-left: 16px;
+  padding-right: 16px;
   margin: 0 auto;
-  max-width: 640px;
+  max-width: 1200px;
 }
 
 @media (max-width: 360px) {
   .content {
-    padding-top: 164px;
-    padding-left: var(--space-1);
-    padding-right: var(--space-1);
-    padding-bottom: 60px;
+    padding-top: 132px;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: calc(96px + var(--safe-bottom));
   }
 }
 
 @media (min-width: 768px) {
   .content {
-    max-width: 100%;
-    padding-top: 172px;
+    padding-top: 140px;
     padding-left: 24px;
     padding-right: 24px;
   }
@@ -45,29 +44,21 @@
 
 @media (min-width: 1200px) {
   .content {
-    padding-left: 36px;
-    padding-right: 36px;
+    padding-left: 32px;
+    padding-right: 32px;
   }
 }
 
-@media (min-width: 1600px) {
-  .content {
-    padding-left: 48px;
-    padding-right: 48px;
-  }
-}
-
-/* Top Fixed Stack - Unified Header, Categories, and Search */
+/* Top Fixed Stack - Solid parchment header and category bar */
 .topFixedStack {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 50;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  border-top: 3px solid var(--brass);
+  border-bottom: 1px solid var(--border-strong);
   box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
@@ -81,49 +72,25 @@
   background: transparent !important;
 }
 
-/* Fixed Search Bar & Gallery Button Wrapper */
+/* Search Bar & Gallery Button Wrapper (flows at top of .content) */
 .searchFixedWrap {
   position: relative;
   width: 100%;
-  padding-top: 4px;
-  padding-bottom: 8px;
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
 }
 
 .searchRow {
   width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0 16px;
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
 }
 
 @media (max-width: 360px) {
   .searchRow {
-    padding: 0 12px;
     gap: 8px;
-  }
-}
-
-@media (min-width: 768px) {
-  .searchRow {
-    max-width: 100%;
-    padding: 0 24px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .searchRow {
-    padding: 0 36px;
-  }
-}
-
-@media (min-width: 1600px) {
-  .searchRow {
-    padding: 0 48px;
   }
 }
 
@@ -144,17 +111,16 @@
 
 .searchInput {
   width: 100%;
-  height: 40px;
-  padding: 0 36px 0 36px;
-  background: var(--card);
-  border: 1px solid var(--border);
+  height: 44px;
+  padding: 0 44px 0 36px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text);
   font-size: 14px;
   font-weight: 400;
-  font-family: var(--font-claude-sans), 'Inter', sans-serif;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
   outline: none;
-  box-shadow: var(--shadow-xs);
   transition:
     border-color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out);
@@ -167,25 +133,26 @@
 }
 
 .searchInput:hover {
-  border-color: var(--border-strong);
-  background: var(--card-hover);
+  border-color: var(--brass);
 }
 
 .searchInput:focus {
   border-color: var(--accent);
-  background: var(--card-hover);
+  background: var(--card);
 }
 
 .searchClear {
   position: absolute;
-  right: 8px;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  right: 4px;
+  width: 36px;
+  height: 36px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-xs);
   border: none;
-  background: var(--bg-secondary);
+  background: transparent;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -197,14 +164,15 @@
 }
 
 .searchClear:hover {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--bg-secondary);
+  color: var(--accent-ink);
 }
 
 /* Gallery Button */
 .galleryBtn {
-  height: 40px;
-  padding: 0 12px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -214,16 +182,14 @@
   color: var(--text);
   font-size: 14px;
   font-weight: 500;
-  font-family: var(--font-claude-sans), 'Inter', sans-serif;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
-  box-shadow: var(--shadow-xs);
   transition:
     border-color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out);
-  position: relative;
 }
 
 .galleryIconWrap {
@@ -247,22 +213,77 @@
   }
 
   .galleryBtn:hover .galleryIconWrap {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
 }
 
-.galleryBtn:active {
-  transform: scale(0.98);
+/* Store Context & Menu Hero Banner — Irani Café Signboard Card */
+.menuHeroBanner {
+  position: relative;
+  margin-bottom: 24px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
 }
 
-/* Store Context & Menu Hero Banner */
-.menuHeroBanner {
-  margin-bottom: 24px;
-  padding: 18px 20px 20px 20px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xs);
+.menuSignboardTop {
+  position: relative;
+  background: var(--surface-board);
+  border-bottom: 2px solid var(--brass);
+  padding: 10px 20px;
+}
+
+.cornerTick {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--brass-on-board);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.cornerTL {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+}
+
+.cornerTR {
+  top: 6px;
+  right: 6px;
+  border-width: 1px 1px 0 0;
+}
+
+.signboardTopInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.signboardLabel {
+  font-family: var(--font-claude-serif), Georgia, serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--brass-on-board);
+}
+
+.menuHeroBody {
+  padding: 16px 20px 20px;
+}
+
+.menuHeroCount {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
 }
 
 .menuBreadcrumbRow {
@@ -273,24 +294,25 @@
   flex-wrap: wrap;
   margin-bottom: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed var(--border-strong);
 }
 
 .breadcrumbNav {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
   font-size: 13px;
 }
 
 .breadcrumbHome {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: none;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  min-height: 44px;
+  padding: 0 4px;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
@@ -316,7 +338,15 @@
 .menuHeroText {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+}
+
+.menuHeroTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .menuHeroTitle {
@@ -330,7 +360,7 @@
 }
 
 .menuHeroLead {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
   font-size: 14px;
   color: var(--text-secondary);
   line-height: 1.5;
@@ -340,29 +370,57 @@
 .menuHeroBadges {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .menuHeroBadge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
   font-size: 12px;
-  font-weight: 600;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--text-secondary);
   background: var(--bg-secondary);
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: var(--radius-xs);
 }
 
-.menuHeroBadgeDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+/* Empty Search State */
+.emptySearch {
+  padding: 48px 16px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.emptySearchTitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0 0 8px 0;
+  font-family: var(--font-claude-serif), Georgia, serif;
+}
+
+.emptySearchText {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 16px 0;
+}
+
+.emptySearchBtn {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
   background: var(--accent);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
 }
 
 /* Featured Photo Gallery Teaser */
@@ -370,9 +428,63 @@
   margin-top: 32px;
   margin-bottom: 24px;
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--brass);
+  border-radius: var(--radius-md);
   padding: 20px;
   box-shadow: var(--shadow-sm);
   color: var(--text);
+}
+
+.galleryTeaserInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.galleryTeaserTitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0;
+  font-family: var(--font-claude-serif), Georgia, serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.galleryTeaserIcon {
+  font-size: 18px;
+  color: var(--accent-ink);
+}
+
+.galleryTeaserLead {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 4px 0 0 0;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
+}
+
+.galleryTeaserBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-text);
+  text-decoration: none;
+  background-color: var(--accent);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .galleryTeaserBtn:hover {
+    background-color: var(--accent-hover);
+  }
 }

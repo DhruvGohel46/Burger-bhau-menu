@@ -3,12 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://burgerbhaukothariya.in/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://burgerbhaukothariya.in/hero.webp</image:loc>
-      <image:title>Burger Bhau Fresh Burgers and Pizza in Kothariya</image:title>
+      <image:title>Burger Bhau Outlet Storefront in Kothariya, Rajkot</image:title>
       <image:caption>Burger Bhau storefront and freshly prepared handcrafted food in Kothariya, Rajkot</image:caption>
     </image:image>
     <image:image>
@@ -24,25 +24,25 @@
   </url>
   <url>
     <loc>https://burgerbhaukothariya.in/menu/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://burgerbhaukothariya.in/visit/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://burgerbhaukothariya.in/gallery/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785755845724-9qfj409dup6.webp</image:loc>
       <image:title>Cheese Corn Pizza</image:title>
-      <image:caption>Cheese ni rivers, corn no sweetness, ane crispy base. Bas aa j che perfect Cheese Corn Pizza! Ek bite, full satisfaction.</image:caption>
+      <image:caption>Cheese Corn Pizza baked on a crisp crust at Burger Bhau Kothariya</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764071092-o7zja35rh2c.webp</image:loc>
@@ -82,7 +82,7 @@
     <image:image>
       <image:loc>https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785774033553-4kyddaezbtk.webp</image:loc>
       <image:title>Burger Bhau Outlet Storefront</image:title>
-      <image:caption>Front view of Burger Bhau fast food shop decorated with yellow and black balloon arch in Kothariya Rajkot</image:caption>
+      <image:caption>Front view of Burger Bhau fast food shop in Kothariya Rajkot</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785774125952-sn4m6jq0doc.webp</image:loc>

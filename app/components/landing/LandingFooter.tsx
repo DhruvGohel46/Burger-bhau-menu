@@ -1,27 +1,43 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPhone, faDiamondTurnRight } from "@fortawesome/free-solid-svg-icons";
+import { faPhone, faDiamondTurnRight, faStar } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { STORE } from "@/app/data/storeConfig";
+import { buildWhatsAppUrl } from "@/app/data/shopConfig";
 import { trackEvent } from "@/lib/analytics";
+import PureVegStamp from "@/app/components/PureVegStamp";
 import styles from "./LandingFooter.module.css";
 
 export default function LandingFooter() {
-    const handleWhatsAppShare = () => {
-        trackEvent("whatsapp_share_click", { source: "footer" });
-        const shareText = `Check out Burger Bhau (${STORE.branch}, Rajkot)! Freshly made burgers, pizza, and snacks on Rolex Road: ${STORE.websiteUrl}`;
-        const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-    };
+    const [year, setYear] = useState(2026);
+
+    useEffect(() => {
+        setYear(new Date().getFullYear());
+    }, []);
+
+    const whatsappOrderHref = buildWhatsAppUrl(
+        [],
+        0,
+        undefined,
+        undefined,
+        undefined,
+        STORE.whatsappNumber
+    );
+
+    const socialEntries = [
+        { label: "Instagram", href: STORE.socialLinks?.instagram },
+        { label: "Facebook", href: STORE.socialLinks?.facebook },
+        { label: "Zomato", href: STORE.socialLinks?.zomato },
+        { label: "Swiggy", href: STORE.socialLinks?.swiggy },
+    ].filter((s): s is { label: string; href: string } => Boolean(s.href && s.href.startsWith("http")));
 
     return (
         <footer className={styles.footer} role="contentinfo">
             <div className={styles.container}>
                 <div className={styles.topRow}>
-                    {/* Brand Col */}
                     <div className={styles.brandCol}>
                         <div className={styles.logoRow}>
                             <picture>
@@ -29,7 +45,7 @@ export default function LandingFooter() {
                                 <source type="image/webp" srcSet="/logo-48.webp 1x, /logo-120.webp 2x" />
                                 <img
                                     src="/logo-48.webp"
-                                    alt="Burger Bhau Logo"
+                                    alt="Burger Bhau Kothariya Logo"
                                     width={44}
                                     height={44}
                                     loading="lazy"
@@ -41,41 +57,76 @@ export default function LandingFooter() {
                                 <span className={styles.brandTitle}>
                                     Burger <span className={styles.brandAccent}>Bhau</span>
                                 </span>
-                                <span className={styles.branchSub}>{STORE.branch} Branch, Rajkot</span>
+                                <span className={styles.branchSub}>{STORE.branch}, Rajkot</span>
                             </div>
                         </div>
                         <p className={styles.brandBio}>
-                            Handcrafted street-style burgers, pizzas, grilled sandwiches, and loaded fries made fresh the moment you order.
+                            100% pure vegetarian burgers, 7-inch pizzas, grilled sandwiches, garlic bread, and loaded fries prepared fresh on order at Rolex Road, Kothariya.
                         </p>
+                        <div>
+                            <PureVegStamp variant="seal" />
+                        </div>
                     </div>
 
-                    {/* Quick Nav Links */}
                     <div className={styles.linksCol}>
-                        <h4 className={styles.colTitle}>Navigation</h4>
+                        <h2 className={styles.colTitle}>Navigation</h2>
                         <ul className={styles.linkList}>
                             <li>
                                 <Link href="/" className={styles.navLink}>Home</Link>
                             </li>
                             <li>
-                                <Link href="/menu/" className={styles.navLink}>Full Menu</Link>
+                                <Link href="/menu/" className={styles.navLink}>Menu &amp; Prices</Link>
                             </li>
                             <li>
                                 <Link href="/gallery/" className={styles.navLink}>Photo Gallery</Link>
                             </li>
+                            <li>
+                                <Link href="/visit/" className={styles.navLink}>Visit &amp; Hours</Link>
+                            </li>
+                            {STORE.googleReviews?.writeReviewUrl && (
+                                <li>
+                                    <a
+                                        href={STORE.googleReviews.writeReviewUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={() => trackEvent("google_review_click", { source: "footer" })}
+                                        className={styles.navLink}
+                                    >
+                                        <FontAwesomeIcon icon={faStar} aria-hidden="true" width={13} height={13} />
+                                        <span>Leave a Google review</span>
+                                    </a>
+                                </li>
+                            )}
+                            {socialEntries.map((social) => (
+                                <li key={social.label}>
+                                    <a
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={styles.navLink}
+                                    >
+                                        {social.label}
+                                    </a>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
-                    {/* Visit & Contact */}
                     <div className={styles.contactCol}>
-                        <h4 className={styles.colTitle}>Visit & Contact</h4>
+                        <h2 className={styles.colTitle}>Visit &amp; Contact</h2>
                         <address className={styles.addressLine}>
+                            <strong>{STORE.name}</strong>
+                            <br />
                             {STORE.address.street}, {STORE.address.city}, {STORE.address.state} {STORE.address.postalCode}
                         </address>
                         <p className={styles.hoursLine}>
-                            Open daily: 11:00 AM to 11:00 PM
+                            Open all 7 days: 11:00 AM to 11:00 PM IST (Festivals: Navratri till 2:00 AM, Diwali till 1:00 AM)
                         </p>
                         <p className={styles.phoneLine}>
-                            Phone: <a href={`tel:+${STORE.phone}`} className={styles.phoneLink}>{STORE.phoneDisplay || "+91 95589 41555"}</a>
+                            Phone:{" "}
+                            <a href={`tel:+${STORE.phone}`} className={styles.phoneLink}>
+                                {STORE.phoneDisplay || "+91 95589 41555"}
+                            </a>
                         </p>
                         <div className={styles.contactActions}>
                             <a
@@ -85,7 +136,7 @@ export default function LandingFooter() {
                                 onClick={() => trackEvent("directions_click", { source: "footer" })}
                                 className={styles.actionBtn}
                             >
-                                <FontAwesomeIcon icon={faDiamondTurnRight} />
+                                <FontAwesomeIcon icon={faDiamondTurnRight} aria-hidden="true" />
                                 <span>Directions</span>
                             </a>
                             <a
@@ -93,28 +144,30 @@ export default function LandingFooter() {
                                 onClick={() => trackEvent("call_click", { source: "footer" })}
                                 className={styles.actionBtn}
                             >
-                                <FontAwesomeIcon icon={faPhone} />
+                                <FontAwesomeIcon icon={faPhone} aria-hidden="true" />
                                 <span>Call</span>
                             </a>
-                            <button
-                                type="button"
-                                onClick={handleWhatsAppShare}
+                            <a
+                                href={whatsappOrderHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackEvent("whatsapp_order_click", { source: "footer" })}
                                 className={`${styles.actionBtn} ${styles.waBtn}`}
-                                aria-label="Share on WhatsApp"
+                                aria-label="Order via WhatsApp"
                             >
-                                <FontAwesomeIcon icon={faWhatsapp} />
-                                <span>Share</span>
-                            </button>
+                                <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />
+                                <span>WhatsApp</span>
+                            </a>
                         </div>
                     </div>
                 </div>
 
                 <div className={styles.bottomBar}>
                     <p className={styles.copyright}>
-                        © {new Date().getFullYear()} {STORE.name} ({STORE.branch}). All rights reserved.
+                        © {year} {STORE.name}. All rights reserved.
                     </p>
                     <p className={styles.colophon}>
-                        Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot
+                        {STORE.address.street}, {STORE.address.city} {STORE.address.postalCode}
                     </p>
                 </div>
             </div>

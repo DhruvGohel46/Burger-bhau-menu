@@ -263,7 +263,7 @@ async function main() {
         rating: starNumber,
         text: originalComment,
         create_time: createTime,
-        review_url: r.reviewUrl || `https://www.google.com/maps/place/Burger+Bhau/@22.2458884,70.798263,14z`,
+        review_url: r.reviewUrl || `https://g.page/r/CZZP6Yg5yq8TEBM/review`,
       });
     }
 

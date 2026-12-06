@@ -1,14 +1,13 @@
-/* Hallmark: v2.0.0 · theme: custom (Burger Bhau) · genre: editorial · job: visit */
+/* Vintage Mumbai / Irani Café top navigation */
 .header {
   position: sticky;
   top: 0;
   left: 0;
   right: 0;
   z-index: 50;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  border-top: 3px solid var(--brass);
+  border-bottom: 1px solid var(--border-strong);
   box-shadow: var(--shadow-xs);
   -webkit-tap-highlight-color: transparent;
 }
@@ -16,18 +15,23 @@
 .inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 10px 16px;
+  padding: 8px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   box-sizing: border-box;
 }
 
 .brandLink {
   text-decoration: none;
   color: inherit;
+  flex: 1 1 auto;
   min-width: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
   touch-action: manipulation;
 }
 
@@ -36,6 +40,7 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .logoImage {
@@ -48,6 +53,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  overflow: hidden;
 }
 
 .brandName {
@@ -58,15 +64,17 @@
   color: var(--text);
   letter-spacing: -0.015em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brandAccent {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .brandBranch {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--muted);
   line-height: 1.2;
@@ -80,16 +88,16 @@
   flex-shrink: 0;
 }
 
-.menuLink {
-  height: 38px;
+.menuLink,
+.cartBtn,
+.directionsBtn {
+  min-height: 44px;
   padding: 0 14px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   border-radius: var(--radius-sm);
-  background: var(--card);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
   text-decoration: none;
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 13px;
@@ -99,89 +107,85 @@
   flex-shrink: 0;
   transition: background-color var(--duration-fast) var(--ease-out),
               border-color var(--duration-fast) var(--ease-out),
-              transform 0.1s var(--ease-out);
+              color var(--duration-fast) var(--ease-out);
+}
+
+.menuLink {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.menuLink:hover {
+  background: var(--card-hover);
+  border-color: var(--brass);
+  color: var(--accent-ink);
+}
+
+.cartBtn {
+  background: var(--cafe-green-soft);
+  border: 1px solid rgba(30, 77, 59, 0.34);
+  color: var(--cafe-green);
+  padding: 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cartBtn:hover {
+  background: var(--cafe-green);
+  border-color: var(--cafe-green);
+  color: var(--accent-text);
+}
+
+.cartCount {
+  font-weight: 600;
+}
+
+.directionsBtn {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-text);
+}
+
+.directionsBtn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .menuLink:focus-visible,
+.cartBtn:focus-visible,
 .directionsBtn:focus-visible,
 .brandLink:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.menuLink:hover {
-  background: var(--card-hover);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.menuLink:active {
-  transform: scale(0.94);
-}
-
-.directionsBtn {
-  height: 38px;
-  padding: 0 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  border: 1px solid var(--accent);
-  color: var(--accent-text);
-  text-decoration: none;
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  touch-action: manipulation;
-  user-select: none;
-  flex-shrink: 0;
-  transition: background-color var(--duration-fast) var(--ease-out),
-              transform 0.1s var(--ease-out);
-}
-
-.directionsBtn:hover {
-  background: var(--accent-hover);
-}
-
-.directionsBtn:active {
-  transform: scale(0.94);
-}
-
 .btnIcon {
-  font-size: 12px;
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .menuLink,
+  .cartBtn,
   .directionsBtn {
-    transition: none !important;
-    transform: none !important;
+    transition: none;
   }
 }
 
 @media (max-width: 480px) {
   .inner {
-    padding: 8px 12px;
-    gap: 10px;
+    padding: 8px 8px;
+    gap: 6px;
   }
 
-  .brandName {
-    font-size: 17px;
+  .brandWrap {
+    gap: 6px;
   }
 
-  .menuLink,
-  .directionsBtn {
-    height: 36px;
-    padding: 0 10px;
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 380px) {
-  .inner {
-    padding: 6px 10px;
-    gap: 8px;
+  .logoImage {
+    width: 28px;
+    height: 28px;
   }
 
   .brandBranch {
@@ -189,30 +193,42 @@
   }
 
   .brandName {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .navActions {
-    gap: 6px;
-  }
-
-  .menuLink,
-  .directionsBtn {
-    height: 34px;
-    padding: 0 8px;
-    font-size: 11px;
     gap: 4px;
   }
-}
 
-@media (max-width: 330px) {
+  .menuLink {
+    min-width: 44px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+
+  .menuLink svg {
+    display: none !important;
+  }
+
+  .cartBtn {
+    min-width: 44px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
   .directionsBtn span {
     display: none;
   }
 
   .directionsBtn {
-    width: 34px;
+    min-width: 44px;
+    width: 44px;
     padding: 0;
-    justify-content: center;
+  }
+}
+
+@media (max-width: 350px) {
+  .brandName {
+    display: none;
   }
 }

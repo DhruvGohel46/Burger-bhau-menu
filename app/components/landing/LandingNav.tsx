@@ -1,14 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDiamondTurnRight, faUtensils } from "@fortawesome/free-solid-svg-icons";
+import { faBagShopping, faDiamondTurnRight, faImages, faUtensils } from "@fortawesome/free-solid-svg-icons";
 import { STORE } from "@/app/data/storeConfig";
 import { trackEvent } from "@/lib/analytics";
+import { useHasMounted } from "@/lib/useHasMounted";
+import { selectCartCount, useCartStore } from "@/app/store/cartStore";
 import styles from "./LandingNav.module.css";
 
 export default function LandingNav() {
+    const hasMounted = useHasMounted();
+    const cartCount = useCartStore(selectCartCount);
+    const setIsCartOpen = useCartStore((s) => s.setIsCartOpen);
+
     const handleDirectionsClick = () => {
         trackEvent("directions_click", { source: "nav" });
     };
@@ -16,7 +21,6 @@ export default function LandingNav() {
     return (
         <header className={styles.header}>
             <div className={styles.inner}>
-                {/* Brand */}
                 <Link href="/" className={styles.brandLink} aria-label="Burger Bhau Kothariya">
                     <div className={styles.brandWrap}>
                         <picture>
@@ -41,20 +45,38 @@ export default function LandingNav() {
                     </div>
                 </Link>
 
-                {/* Actions */}
                 <nav className={styles.navActions} aria-label="Main navigation">
                     <Link href="/menu/" className={styles.menuLink}>
-                        <FontAwesomeIcon icon={faUtensils} className={styles.btnIcon} />
+                        <FontAwesomeIcon icon={faUtensils} className={styles.btnIcon} aria-hidden="true" />
                         <span>Menu</span>
                     </Link>
+
+                    <Link href="/gallery/" className={styles.menuLink}>
+                        <FontAwesomeIcon icon={faImages} className={styles.btnIcon} aria-hidden="true" />
+                        <span>Gallery</span>
+                    </Link>
+
+                    {hasMounted && cartCount > 0 && (
+                        <button
+                            type="button"
+                            onClick={() => setIsCartOpen(true)}
+                            className={styles.cartBtn}
+                            aria-label={`Open order cart with ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+                        >
+                            <FontAwesomeIcon icon={faBagShopping} className={styles.btnIcon} aria-hidden="true" />
+                            <span className={styles.cartCount}>{cartCount}</span>
+                        </button>
+                    )}
+
                     <a
                         href={STORE.mapsDirectionsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={handleDirectionsClick}
                         className={styles.directionsBtn}
+                        aria-label="Get directions to Burger Bhau Kothariya"
                     >
-                        <FontAwesomeIcon icon={faDiamondTurnRight} className={styles.btnIcon} />
+                        <FontAwesomeIcon icon={faDiamondTurnRight} className={styles.btnIcon} aria-hidden="true" />
                         <span>Directions</span>
                     </a>
                 </nav>

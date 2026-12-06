@@ -1,4 +1,4 @@
-/* Hallmark · polish · app/components/StickyHeader · connected menu header */
+/* StickyHeader — Vintage Mumbai / Irani Café solid parchment menu header */
 
 @media (prefers-reduced-motion: reduce) {
   .header,
@@ -14,9 +14,7 @@
   left: 0;
   right: 0;
   z-index: 50;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--card);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-xs);
   -webkit-tap-highlight-color: transparent;
@@ -35,14 +33,14 @@
 
 @media (max-width: 600px) {
   .inner {
-    padding: 6px 12px;
+    padding: 8px 12px;
     gap: 8px;
   }
 }
 
 @media (max-width: 360px) {
   .inner {
-    padding: 5px 8px;
+    padding: 8px 8px;
     gap: 6px;
   }
 }
@@ -67,10 +65,11 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 38px;
+  height: 44px;
+  min-width: 44px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
-  background: var(--card);
+  background: var(--bg);
   border: 1px solid var(--border-strong);
   color: var(--text);
   text-decoration: none;
@@ -80,21 +79,16 @@
   flex-shrink: 0;
   touch-action: manipulation;
   user-select: none;
-  transition: background-color var(--duration-fast) var(--ease-out),
-              border-color var(--duration-fast) var(--ease-out),
-              color var(--duration-fast) var(--ease-out),
-              transform 0.1s var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .backBtn:hover {
   background: var(--card-hover);
   border-color: var(--accent);
-  color: var(--accent);
-}
-
-.backBtn:active {
-  transform: scale(0.92);
-  background: var(--card-hover);
+  color: var(--accent-ink);
 }
 
 .backBtn:focus-visible {
@@ -103,8 +97,8 @@
 }
 
 .backIcon {
-  font-size: 13px;
-  color: var(--accent);
+  font-size: 14px;
+  color: var(--accent-ink);
   flex-shrink: 0;
 }
 
@@ -114,8 +108,8 @@
 
 @media (max-width: 560px) {
   .backBtn {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     padding: 0;
   }
   .backText {
@@ -123,14 +117,7 @@
   }
 }
 
-@media (max-width: 360px) {
-  .backBtn {
-    width: 34px;
-    height: 34px;
-  }
-}
-
-/* Brand Link matching LandingNav */
+/* Brand Link */
 .brandLink {
   text-decoration: none;
   color: inherit;
@@ -153,8 +140,8 @@
 }
 
 .logoImage {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
   object-fit: contain;
   flex-shrink: 0;
@@ -171,7 +158,7 @@
   font-family: var(--font-claude-serif), Georgia, serif;
   font-size: 17px;
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--text);
   letter-spacing: -0.015em;
   white-space: nowrap;
@@ -180,12 +167,12 @@
 }
 
 .brandAccent {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .brandBranch {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--muted);
   line-height: 1.2;
@@ -200,15 +187,15 @@
     font-size: 15px;
   }
   .logoImage {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
   }
   .brandWrap {
     gap: 6px;
   }
 }
 
-@media (max-width: 330px) {
+@media (max-width: 340px) {
   .brandName {
     display: none;
   }
@@ -224,18 +211,13 @@
 
 @media (max-width: 480px) {
   .actions {
-    gap: 5px;
-  }
-}
-
-@media (max-width: 360px) {
-  .actions {
     gap: 4px;
   }
 }
 
 .directionsBtn {
-  height: 38px;
+  height: 44px;
+  min-width: 44px;
   padding: 0 12px;
   display: inline-flex;
   align-items: center;
@@ -247,23 +229,19 @@
   border: 1px solid var(--accent);
   text-decoration: none;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   touch-action: manipulation;
   user-select: none;
   flex-shrink: 0;
-  transition: background-color var(--duration-fast) var(--ease-out),
-              border-color var(--duration-fast) var(--ease-out),
-              transform 0.1s var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .directionsBtn:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
-}
-
-.directionsBtn:active {
-  transform: scale(0.92);
 }
 
 .directionsBtn:focus-visible {
@@ -272,7 +250,7 @@
 }
 
 .btnIcon {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 @media (max-width: 560px) {
@@ -280,53 +258,42 @@
     display: none;
   }
   .directionsBtn {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     padding: 0;
-  }
-}
-
-@media (max-width: 360px) {
-  .directionsBtn {
-    width: 34px;
-    height: 34px;
   }
 }
 
 .actionBtn {
   position: relative;
-  height: 38px;
-  padding: 0 10px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--card);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
   color: var(--text);
   text-decoration: none;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
   flex-shrink: 0;
-  transition: background-color var(--duration-fast) var(--ease-out),
-              border-color var(--duration-fast) var(--ease-out),
-              color var(--duration-fast) var(--ease-out),
-              transform 0.1s var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .actionBtn:hover {
   background: var(--card-hover);
-  border-color: var(--border-strong);
-}
-
-.actionBtn:active {
-  transform: scale(0.92);
-  background: var(--card-hover);
+  border-color: var(--brass);
 }
 
 .actionBtn:focus-visible {
@@ -343,17 +310,14 @@
     display: none;
   }
   .actionBtn {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     padding: 0;
   }
 }
 
-@media (max-width: 360px) {
-  .actionBtn {
-    width: 34px;
-    height: 34px;
-  }
+.shareBtn {
+  position: relative;
 }
 
 .copiedToast {
@@ -363,7 +327,7 @@
   background: var(--text);
   color: var(--card);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 4px 8px;
   border-radius: var(--radius-xs);
   white-space: nowrap;

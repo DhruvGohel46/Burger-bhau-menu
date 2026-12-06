@@ -5,11 +5,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3131",
-    "build": "node scripts/optimize-images.mjs && node scripts/generate-sitemap.js && next build && node scripts/inline-critical-css.mjs",
+    "build": "node scripts/optimize-images.mjs && node scripts/generate-sitemap.js && next build && node scripts/inline-critical-css.mjs && node scripts/submit-indexnow.mjs",
     "start": "next start -p 3131",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "lint": "next lint",
     "test": "node scripts/verify-seo.mjs",
     "test:seo": "node scripts/verify-seo.mjs",
+    "test:unit": "node tests/unit/run-unit.mjs",
+    "test:audit": "node --test tests/e2e/static-audit.test.mjs",
+    "test:e2e": "node tests/e2e/customer-flow.spec.mjs",
     "sync:reviews": "node scripts/fetch-google-reviews.mjs",
     "setup:reviews": "node scripts/google-oauth-setup.mjs"
   },

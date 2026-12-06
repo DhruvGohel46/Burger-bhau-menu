@@ -1,10 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeft, faUtensils } from "@fortawesome/free-solid-svg-icons";
 import { supabase } from "@/lib/supabase";
 import { useAuthStore } from "@/store/authStore";
+import PureVegStamp from "@/app/components/PureVegStamp";
+import LandingFooter from "@/app/components/landing/LandingFooter";
+import styles from "@/app/components/AuthCard.module.css";
+
+function getSafeRedirectPath(): string | null {
+    if (typeof window === "undefined") return null;
+    const target = new URLSearchParams(window.location.search).get("redirect");
+    if (target && target.startsWith("/") && !target.startsWith("//")) {
+        return target;
+    }
+    return null;
+}
 
 export default function LoginPage() {
     const router = useRouter();
@@ -14,6 +28,11 @@ export default function LoginPage() {
     const [password, setPassword] = useState("");
     const [errorMsg, setErrorMsg] = useState("");
     const [loading, setLoading] = useState(false);
+    const [redirectTarget, setRedirectTarget] = useState<string | null>(null);
+
+    useEffect(() => {
+        setRedirectTarget(getSafeRedirectPath());
+    }, []);
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -36,146 +55,133 @@ export default function LoginPage() {
                 const profile = await fetchProfile(data.user.id, data.user.email);
                 if (profile?.role === "admin") {
                     router.push("/admin");
+                } else if (redirectTarget) {
+                    router.push(redirectTarget);
                 } else {
                     router.push("/profile");
                 }
             }
-        } catch (err: any) {
-            setErrorMsg(err?.message || "Login failed. Please try again.");
+        } catch (err: unknown) {
+            setErrorMsg(err instanceof Error ? err.message : "Login failed. Please try again.");
             setLoading(false);
         }
     };
 
+    const errorId = errorMsg ? "login-error-msg" : undefined;
+
     return (
-        <div style={{
-            minHeight: "100vh",
-            backgroundColor: "#F0E8C7",
-            color: "#060504",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "20px",
-            fontFamily: "var(--font-jakarta), sans-serif",
-        }}>
-            <div style={{
-                width: "100%",
-                maxWidth: "420px",
-                backgroundColor: "rgba(18, 14, 10, 0.76)",
-                backdropFilter: "blur(20px) saturate(180%)",
-                WebkitBackdropFilter: "blur(20px) saturate(180%)",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                borderRadius: "16px",
-                padding: "32px 24px",
-                boxShadow: "0 12px 40px rgba(6, 5, 4, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.12)",
-            }}>
-                <div style={{ textAlign: "center", marginBottom: "24px" }}>
-                    <h1 style={{ fontSize: "24px", fontWeight: "800", marginBottom: "8px", color: "#FF9F1C" }}>
-                        Welcome Back
-                    </h1>
-                    <p style={{ fontSize: "14px", color: "#e2e8f0", margin: 0 }}>
-                        Log in to manage orders & checkout faster
-                    </p>
-                </div>
-
-                {errorMsg && (
-                    <div style={{
-                        backgroundColor: "rgba(255, 68, 68, 0.2)",
-                        border: "1px solid #ff4444",
-                        color: "#ff6b6b",
-                        padding: "10px 14px",
-                        borderRadius: "8px",
-                        fontSize: "13px",
-                        marginBottom: "16px",
-                    }}>
-                        {errorMsg}
-                    </div>
-                )}
-
-                <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                    <div>
-                        <label style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#ffffff", marginBottom: "6px" }}>
-                            Email Address *
-                        </label>
-                        <input
-                            type="email"
-                            required
-                            placeholder="userXXXX@gmail.com"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            style={{
-                                width: "100%",
-                                padding: "12px",
-                                backgroundColor: "rgba(255, 255, 255, 0.08)",
-                                border: "1px solid rgba(255, 255, 255, 0.25)",
-                                borderRadius: "8px",
-                                color: "#ffffff",
-                                fontSize: "15px",
-                                fontWeight: "600",
-                                outline: "none",
-                            }}
+        <div className={styles.page}>
+            <header className={styles.topBar}>
+                <div className={styles.topBarInner}>
+                    <Link href="/" className={styles.brandLink}>
+                        <img
+                            src="/BURGER-BHAU-logo.webp"
+                            alt="Burger Bhau Kothariya"
+                            width={32}
+                            height={32}
+                            className={styles.brandImg}
                         />
+                        <span className={styles.brandText}>
+                            Burger <span className={styles.brandAccent}>Bhau</span>
+                        </span>
+                    </Link>
+
+                    <nav className={styles.topNavLinks} aria-label="Customer navigation">
+                        <Link href="/" className={styles.navLink}>
+                            <FontAwesomeIcon icon={faArrowLeft} width={14} height={14} />
+                            <span>Home</span>
+                        </Link>
+                        <Link href="/menu/" className={styles.navLink}>
+                            <FontAwesomeIcon icon={faUtensils} width={14} height={14} />
+                            <span>Menu</span>
+                        </Link>
+                    </nav>
+                </div>
+            </header>
+
+            <main className={styles.centerMain}>
+                <div className={styles.card}>
+                    <span className={`${styles.cornerTick} ${styles.cornerTL}`} aria-hidden="true" />
+                    <span className={`${styles.cornerTick} ${styles.cornerTR}`} aria-hidden="true" />
+                    <span className={`${styles.cornerTick} ${styles.cornerBL}`} aria-hidden="true" />
+                    <span className={`${styles.cornerTick} ${styles.cornerBR}`} aria-hidden="true" />
+                    <div className={styles.cardFrame}>
+                        <div className={styles.stampWrap}>
+                            <PureVegStamp variant="compact" />
+                        </div>
+                        <h1 className={styles.cardTitle}>Customer Sign In</h1>
+                        <p className={styles.cardSubtitle}>
+                            Sign in to view your kitchen orders and saved delivery address
+                        </p>
                     </div>
 
-                    <div>
-                        <label style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "#ffffff", marginBottom: "6px" }}>
-                            Password *
-                        </label>
-                        <input
-                            type="password"
-                            required
-                            placeholder="••••••••"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            style={{
-                                width: "100%",
-                                padding: "12px",
-                                backgroundColor: "rgba(255, 255, 255, 0.08)",
-                                border: "1px solid rgba(255, 255, 255, 0.25)",
-                                borderRadius: "8px",
-                                color: "#ffffff",
-                                fontSize: "15px",
-                                fontWeight: "600",
-                                outline: "none",
-                            }}
-                        />
+                    {errorMsg && (
+                        <div id="login-error-msg" role="alert" className={styles.alertError}>
+                            {errorMsg}
+                        </div>
+                    )}
+
+                    <form onSubmit={handleLogin} className={styles.form}>
+                        <div className={styles.fieldGroup}>
+                            <label htmlFor="login-email" className={styles.label}>
+                                Email Address
+                            </label>
+                            <input
+                                id="login-email"
+                                type="email"
+                                required
+                                autoComplete="email"
+                                placeholder="name@example.com"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                aria-describedby={errorId}
+                                className={styles.input}
+                            />
+                        </div>
+
+                        <div className={styles.fieldGroup}>
+                            <label htmlFor="login-password" className={styles.label}>
+                                Password
+                            </label>
+                            <input
+                                id="login-password"
+                                type="password"
+                                required
+                                autoComplete="current-password"
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                aria-describedby={errorId}
+                                className={styles.input}
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className={styles.primaryBtn}
+                        >
+                            {loading ? "Signing In..." : "Sign In"}
+                        </button>
+                    </form>
+
+                    <div className={styles.cardFooter}>
+                        <p>
+                            New to Burger Bhau?{" "}
+                            <Link
+                                href={redirectTarget ? `/register/?redirect=${encodeURIComponent(redirectTarget)}` : "/register/"}
+                                className={styles.inlineLink}
+                            >
+                                Create an account
+                            </Link>
+                        </p>
+                        <Link href="/menu/" className={styles.mutedLink}>
+                            Continue browsing menu without signing in
+                        </Link>
                     </div>
-
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        style={{
-                            width: "100%",
-                            padding: "14px",
-                            backgroundColor: "#FF9F1C",
-                            color: "#060504",
-                            border: "none",
-                            borderRadius: "10px",
-                            fontSize: "15px",
-                            fontWeight: "800",
-                            cursor: loading ? "not-allowed" : "pointer",
-                            opacity: loading ? 0.7 : 1,
-                            marginTop: "8px",
-                            boxShadow: "0 6px 20px rgba(255, 159, 28, 0.4)",
-                        }}
-                    >
-                        {loading ? "Signing In..." : "Sign In"}
-                    </button>
-                </form>
-
-                <div style={{ marginTop: "24px", textAlign: "center", fontSize: "14px", color: "#aaa" }}>
-                    Don't have an account?{" "}
-                    <Link href="/register/" style={{ color: "#FF9F1C", fontWeight: "600", textDecoration: "underline" }}>
-                        Create One
-                    </Link>
                 </div>
-
-                <div style={{ marginTop: "16px", textAlign: "center" }}>
-                    <Link href="/" style={{ color: "#888", fontSize: "13px" }}>
-                        ← Back to Menu
-                    </Link>
-                </div>
-            </div>
+            </main>
+            <LandingFooter />
         </div>
     );
 }

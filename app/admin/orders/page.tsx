@@ -611,7 +611,11 @@ export default function AdminOrdersPage() {
                                         <div className={styles.custPhone}>{o.customer_phone}</div>
                                     </td>
                                     <td className={styles.td}>
-                                        <span className={styles.methodPill}>{o.delivery_method}</span>
+                                        <span className={styles.methodPill}>
+                                            {o.delivery_method === "local_delivery" || o.notes?.includes("[LOCAL STORE DELIVERY]")
+                                                ? "local_delivery (By Us)"
+                                                : o.delivery_method}
+                                        </span>
                                     </td>
                                     <td className={styles.td} style={{ fontFamily: "monospace", fontSize: "13px", color: "var(--muted)" }}>
                                         {o.utr}
@@ -745,7 +749,15 @@ export default function AdminOrdersPage() {
                                         Address: {selectedOrder.customer_address || "None provided"}
                                     </div>
                                     <div className={styles.modalDeliveryTag}>
-                                        Delivery Method: <span className={styles.modalDeliveryMethodBadge}>{selectedOrder.delivery_method}</span>
+                                        Delivery Method: <span className={styles.modalDeliveryMethodBadge}>
+                                            {selectedOrder.delivery_method === "local_delivery" || selectedOrder.notes?.includes("[LOCAL STORE DELIVERY]")
+                                                ? "Local Delivery (By Burger Bhau)"
+                                                : selectedOrder.delivery_method === "rapido"
+                                                    ? "Rapido Parcel (Own Rider)"
+                                                    : selectedOrder.delivery_method === "contact"
+                                                        ? "Contact Store"
+                                                        : "Self Pickup"}
+                                        </span>
                                     </div>
                                 </div>
                                 <div className={styles.modalContactActions}>

@@ -1,4 +1,4 @@
-/* Hallmark · polish · app/components/landing/MostLovedSection · editorial food showcase */
+/* Vintage Mumbai / Irani Café house specials showcase */
 
 @media (prefers-reduced-motion: reduce) {
   .section,
@@ -23,7 +23,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
@@ -47,18 +47,73 @@
 .viewAllLink {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
   gap: 6px;
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--accent);
+  font-weight: 600;
+  color: var(--accent-ink);
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .viewAllLink:hover {
-  color: var(--accent-hover);
+  color: var(--text);
   text-decoration: underline;
+}
+
+.viewAllLink:focus-visible,
+.tabBtn:focus-visible,
+.addBtn:focus-visible,
+.qtyBtn:focus-visible,
+.orderLink:focus-visible,
+.fullMenuBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Category Tabs */
+.tabsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.tabBtn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text-secondary);
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.tabBtn:hover {
+  background: var(--card-hover);
+  border-color: var(--brass);
+  color: var(--text);
+}
+
+.tabBtnActive {
+  background: var(--surface-board);
+  border-color: var(--surface-board);
+  color: #FAF6E8;
+}
+
+.tabBtnActive:hover {
+  background: var(--cafe-green-hover);
+  border-color: var(--cafe-green-hover);
+  color: #FAF6E8;
 }
 
 .grid {
@@ -69,8 +124,8 @@
 
 @media (max-width: 580px) {
   .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
@@ -78,7 +133,7 @@
   display: flex;
   flex-direction: column;
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-xs);
@@ -87,7 +142,7 @@
 }
 
 .card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--brass);
   box-shadow: var(--shadow-sm);
 }
 
@@ -106,104 +161,82 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s var(--ease-out);
 }
 
-.vegBadge {
+.imageFallback {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  width: 16px;
-  height: 16px;
-  border: 1.5px solid var(--success);
-  border-radius: 3px;
-  background: var(--card);
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2;
-}
-
-.vegDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--success);
+  background: var(--bg);
+  color: var(--brass-text);
 }
 
 .categoryBadge {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 2px 8px;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
   border-radius: var(--radius-xs);
   background: var(--overlay-dark);
-  backdrop-filter: blur(4px);
   color: var(--accent-text);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   z-index: 2;
 }
 
 .cardBody {
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 8px;
+  gap: 10px;
 }
 
-@media (max-width: 580px) {
-  .cardBody {
-    padding: 10px;
-    gap: 6px;
-  }
-}
-
-.titlePriceRow {
+.stampRow {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+}
+
+.ledgerRow {
+  display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 8px;
 }
 
 .itemName {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 15px;
+  font-family: var(--font-claude-serif), Georgia, serif;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text);
   margin: 0;
   line-height: 1.25;
 }
 
-@media (max-width: 580px) {
-  .itemName {
-    font-size: 13px;
-  }
+.ledgerDots {
+  flex: 1;
+  border-bottom: 1px dotted var(--border-strong);
+  min-width: 12px;
 }
 
 .price {
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 14px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   line-height: 1.25;
-}
-
-@media (max-width: 580px) {
-  .price {
-    font-size: 12px;
-  }
 }
 
 .itemDesc {
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 13px;
   color: var(--text-secondary);
-  line-height: 1.4;
+  line-height: 1.48;
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -212,37 +245,107 @@
   flex: 1;
 }
 
-@media (max-width: 580px) {
-  .itemDesc {
-    font-size: 11px;
-    -webkit-line-clamp: 2;
-  }
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.addBtn {
+  min-height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-text);
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.addBtn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.qtyControl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.qtyBtn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--accent-ink);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.qtyBtn:hover {
+  background: var(--accent-soft);
+}
+
+.qtyVal {
+  min-width: 24px;
+  text-align: center;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.btnIcon {
+  font-size: 12px;
+  width: 12px;
+  height: 12px;
 }
 
 .orderLink {
-  margin-top: 4px;
+  min-height: 44px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: none;
-  align-self: flex-start;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .orderLink:hover {
-  color: var(--accent-hover);
+  color: var(--text);
   text-decoration: underline;
 }
 
 .bottomCta {
-  margin-top: 40px;
+  margin-top: 36px;
   display: flex;
   justify-content: center;
 }
 
 .fullMenuBtn {
-  height: 48px;
+  min-height: 48px;
   padding: 0 24px;
   display: inline-flex;
   align-items: center;
@@ -258,15 +361,11 @@
   box-shadow: var(--shadow-xs);
   transition: background-color var(--duration-fast) var(--ease-out),
               border-color var(--duration-fast) var(--ease-out),
-              transform var(--duration-fast) var(--ease-out);
+              color var(--duration-fast) var(--ease-out);
 }
 
 .fullMenuBtn:hover {
   background: var(--card-hover);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.fullMenuBtn:active {
-  transform: scale(0.98);
+  border-color: var(--brass);
+  color: var(--accent-ink);
 }

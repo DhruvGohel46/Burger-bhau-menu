@@ -43,8 +43,8 @@ export default function AdminSettingsPage() {
 
     const [settings, setSettings] = useState<ShopSettings>({
         id: 1,
-        shop_name: "Burger Bhau (Kothariya)",
-        restaurant_name: "Burger Bhau (Kothariya)",
+        shop_name: "Burger Bhau Kothariya",
+        restaurant_name: "Burger Bhau Kothariya",
         logo_url: "/BURGER-BHAU-logo.webp",
         banner_url: "/hero.jpg",
         hero_image_url: "/hero.jpg",
@@ -54,10 +54,10 @@ export default function AdminSettingsPage() {
         shop_phone: "919558941555",
         whatsapp_number: "919558941555",
         address: "Besides Axis Bank, Surbhi Possible 3, Rolex road, Kothariya, Rajkot",
-        google_maps_url: "https://maps.google.com/?q=22.2379,70.8121",
-        upi_id: "burgerbhau@upi",
-        upi_name: "Burger Bhau Fast Food",
-        qr_code_url: "/BURGER-BHAU-logo.webp",
+        google_maps_url: "https://maps.app.goo.gl/NQHTQ1Uv6DyS1uhm6",
+        upi_id: "",
+        upi_name: "Burger Bhau Kothariya",
+        qr_code_url: "",
         opening_hours: "11:00 AM - 11:00 PM",
         delivery_radius_meters: 400,
         min_order_for_delivery: 500,
@@ -530,7 +530,11 @@ export default function AdminSettingsPage() {
                         Upload UPI QR Code (Supabase Storage)
                     </h3>
                     <div className={styles.qrRow}>
-                        <img src={settings.qr_code_url} alt="QR Code" className={styles.qrImage} />
+                        {settings.qr_code_url ? (
+                            <img src={settings.qr_code_url} alt="QR Code" className={styles.qrImage} />
+                        ) : (
+                            <span className={styles.helperText}>No UPI QR code uploaded yet</span>
+                        )}
                         <div className={styles.qrUploadArea}>
                             <input type="file" accept="image/*" onChange={handleQrUpload} disabled={uploadingQr} className={styles.fileInput} />
                             <p className={styles.helperText}>{uploadingQr ? "Uploading…" : "Upload QR image file directly to Supabase Storage"}</p>
@@ -569,6 +573,7 @@ export default function AdminSettingsPage() {
                             required
                             value={settings.upi_id}
                             onChange={(e) => setSettings({ ...settings, upi_id: e.target.value })}
+                            placeholder="Enter store UPI ID"
                             className={styles.input}
                         />
                     </div>
@@ -578,7 +583,7 @@ export default function AdminSettingsPage() {
                             type="text"
                             value={settings.upi_name || ""}
                             onChange={(e) => setSettings({ ...settings, upi_name: e.target.value })}
-                            placeholder="Burger Bhau Fast Food"
+                            placeholder="Burger Bhau Kothariya"
                             className={styles.input}
                         />
                     </div>

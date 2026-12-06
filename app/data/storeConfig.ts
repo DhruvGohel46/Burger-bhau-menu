@@ -9,18 +9,30 @@ import { SITE_URL } from "@/lib/siteConfig";
 
 export const STORE = {
     // ─── Store Identity ─────────────────────────────────────
-    name: "Burger Bhau",
+    name: "Burger Bhau Kothariya",
+    shortName: "Burger Bhau",
     branch: "Kothariya",
     tagline: "Fresh burgers, pizza and more",
     phone: "919558941555",
     phoneDisplay: "+91 95589 41555",
+    // Verified active WhatsApp Business number (confirmed by owner)
     whatsappNumber: "919558941555",
     websiteUrl: SITE_URL,
+    menuLastUpdated: "December 6, 2026",
+    // Single consistent currency symbol across customer UI (₹)
+    priceRangeSymbol: "₹",
+    // Verified social & ordering profiles (confirmed by owner)
+    socialLinks: {
+        instagram: "https://www.instagram.com/burgerbhau_rolexroad",
+        facebook: "",
+        zomato: "",
+        swiggy: "https://www.swiggy.com/menu/1303701",
+    },
 
     // ─── About Narrative (SEO & Local Citation) ─────────────
     aboutHeading: "About Burger Bhau Kothariya",
     aboutStory:
-        "Welcome to Burger Bhau, Kothariya's neighborhood fast food destination for freshly made street-style burgers, pizzas, and snacks. Located on Rolex Road besides Axis Bank at Surbhi Possible 3, our kitchen is 100% pure vegetarian, preparing every order hot and fresh on the spot. From our signature Tandoori Tadka and fiery Korean burgers to cheesy garlic breads, loaded fries, and authentic grilled sandwiches, we serve the best street flavors in Rajkot at honest everyday prices.\n\nWhether you are dropping in for a quick afternoon bite, picking up takeaway for the family, or craving late-night comfort food, Burger Bhau welcomes you with warm counter service and fast turnaround. We are open daily from 11:00 AM to 11:00 PM IST with easy parking and convenient UPI payment. Visit us in Kothariya or call +91 95589 41555 to place your order!",
+        "Welcome to Burger Bhau Kothariya, Rajkot's neighborhood fast food destination for freshly made street-style burgers, pizzas, and snacks. Located on Rolex Road besides Axis Bank at Surbhi Possible 3 in Kothariya with plenty of parking space outside, our kitchen is 100% pure vegetarian, preparing every regular recipe fresh to order with no separate Jain preparation option. From signature Tandoori Tadka, Korean, and African Peri Peri burgers to Cheesy-7 Garlic Bread, loaded fries, and Indori Jumbo Sandwiches, we serve comforting street flavors across forty vegetarian choices.\n\nWe are open all 7 days a week from 11:00 AM to 11:00 PM IST, extending late at night on festivals such as Navratri till 2:00 AM and Diwali till 1:00 AM, and staying open later whenever customers are present. Visit us in Kothariya or call +91 95589 41555.",
 
     // ─── Hero Section ───────────────────────────────────────
     // Path to hero image (relative to /public or Supabase Storage URL).
@@ -42,9 +54,10 @@ export const STORE = {
     },
 
     // ─── Location ───────────────────────────────────────────
+    // Verified store pin coordinates (confirmed by owner)
     coordinates: {
-        lat: 22.23793791286797,
-        lng: 70.8121401001821,
+        lat: 22.23738989719949,
+        lng: 70.8122524236477,
     },
     // Distance Card Add-on configuration (editable)
     distanceCard: {
@@ -56,10 +69,10 @@ export const STORE = {
     },
     // Google Maps navigation link (opens turn-by-turn directions on tap)
     mapsDirectionsUrl:
-        "https://www.google.com/maps/dir/?api=1&destination=22.23793791286797,70.8121401001821",
-    // Google Maps embed URL for the "Find us" section
+        "https://www.google.com/maps/dir/?api=1&destination=22.23738989719949,70.8122524236477",
+    // Google Maps embed URL centered on verified store coordinates (22.23738989719949, 70.8122524236477)
     mapsEmbedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12244.891247087276!2d70.79826304398604!3d22.245888415627523!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959b530de7af957%3A0x13afca3988e94f96!2sBurger%20Bhau!5e1!3m2!1sen!2sin!4v1774524524083!5m2!1sen!2sin",
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3692.8!2d70.8122524236477!3d22.23738989719949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959b530de7af957%3A0x13afca3988e94f96!2sBurger%20Bhau!5e1!3m2!1sen!2sin!4v1774524524083!5m2!1sen!2sin",
 
     // ─── Opening Hours ──────────────────────────────────────
     // 24-hour format. Set both open and close to "" for a closed day.
@@ -80,9 +93,9 @@ export const STORE = {
         "burger-tandoori-tadka",
         "burger-korean",
         "fries-loaded",
-        "pizza-cheese-burst",
+        "pizza-cheesy-7",
         "sandwich-indori-jumbo",
-        "garlic-cheesy-7",
+        "garlic-veg-loaded",
         "burger-african-peri-peri",
     ],
 
@@ -100,10 +113,11 @@ export const STORE = {
         enabled: true,
         // Static reviews file loaded by browser after first paint
         reviewsDataUrl: "/data/reviews.json",
-        // Google Maps Place link (opens store on Google Maps)
-        googleMapsPlaceUrl: "https://www.google.com/maps/place/Burger+Bhau/@22.2458884,70.798263,14z/data=!4m6!3m5!1s0x3959b530de7af957:0x13afca3988e94f96!8m2!3d22.2379379!4d70.8121401!16s%2Fg%2F11w7_0y76j",
-        // Direct link to prompt visitor to write a review
-        writeReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJV-563jC1WTkRlk-piDnqrxM",
+        // Verified Google Maps short link & Place link
+        googleMapsShortUrl: "https://maps.app.goo.gl/NQHTQ1Uv6DyS1uhm6",
+        googleMapsPlaceUrl: "https://www.google.com/maps/place/Burger+Bhau/@22.23738989719949,70.8122524236477,17z/data=!4m6!3m5!1s0x3959b530de7af957:0x13afca3988e94f96!8m2!3d22.23738989719949!4d70.8122524236477!16s%2Fg%2F11w7_0y76j",
+        // Verified direct Google Business review link
+        writeReviewUrl: "https://g.page/r/CZZP6Yg5yq8TEBM/review",
         // Selection filter: Minimum stars (4 or 5 stars only)
         minRating: 4,
         // Selection filter: Minimum comment character length (skips empty or one-word ratings)
@@ -130,7 +144,7 @@ export const STORE = {
 
     // ─── Parking / Visit Notes ──────────────────────────────
     // A short note about parking or how to reach the store. Leave empty to hide.
-    visitNote: "",
+    visitNote: "Plenty of customer parking space available right outside the store on Rolex Road.",
 };
 
 // ─── Store Status ───────────────────────────────────────────
@@ -170,7 +184,7 @@ export function getIstParts(date: Date = new Date()) {
         weekday: "long",
         hour: "numeric",
         minute: "numeric",
-        hour12: false,
+        hourCycle: "h23",
     });
     const parts = formatter.formatToParts(date);
     const year = parts.find((p) => p.type === "year")?.value || "";
@@ -178,7 +192,8 @@ export function getIstParts(date: Date = new Date()) {
     const day = parts.find((p) => p.type === "day")?.value || "";
     const dateStr = `${year}-${month}-${day}`;
     const weekday = (parts.find((p) => p.type === "weekday")?.value || "").toLowerCase();
-    const hour = parseInt(parts.find((p) => p.type === "hour")?.value || "0", 10);
+    const rawHour = parseInt(parts.find((p) => p.type === "hour")?.value || "0", 10);
+    const hour = rawHour === 24 ? 0 : rawHour;
     const minute = parseInt(parts.find((p) => p.type === "minute")?.value || "0", 10);
     return { year, month, day, dateStr, weekday, hour, minute, currentMin: hour * 60 + minute };
 }
@@ -248,8 +263,8 @@ export function getStoreStatus(
                 return {
                     isOpen: true,
                     statusText: yesterdaySpecial
-                        ? `Open now · Specially open until ${formatTime12(yCloseH, yCloseM)}`
-                        : `Open now · Closes at ${formatTime12(yCloseH, yCloseM)}`,
+                        ? `Open now, specially open until ${formatTime12(yCloseH, yCloseM)}`
+                        : `Open now, closes at ${formatTime12(yCloseH, yCloseM)}`,
                     isSpecialHours: Boolean(yesterdaySpecial),
                     specialCloseTime: yCloseStr,
                     specialLabel: yesterdaySpecial?.label || "Special Late Night",
@@ -282,8 +297,8 @@ export function getStoreStatus(
                 return {
                     isOpen: true,
                     statusText: todaySpecial
-                        ? `Open now · Specially open today until ${formatTime12(tCloseH, tCloseM)}`
-                        : `Open now · Closes at ${formatTime12(tCloseH, tCloseM)}`,
+                        ? `Open now, specially open today until ${formatTime12(tCloseH, tCloseM)}`
+                        : `Open now, closes at ${formatTime12(tCloseH, tCloseM)}`,
                     isSpecialHours: Boolean(todaySpecial),
                     specialCloseTime: tCloseStr,
                     specialLabel: todaySpecial?.label || "Special Late Night",
@@ -294,8 +309,8 @@ export function getStoreStatus(
                 return {
                     isOpen: false,
                     statusText: todaySpecial
-                        ? `Closed · Opens today at ${formatTime12(tOpenH, tOpenM)} (Specially open until ${formatTime12(tCloseH, tCloseM)})`
-                        : `Closed · Opens today at ${formatTime12(tOpenH, tOpenM)}`,
+                        ? `Closed, opens today at ${formatTime12(tOpenH, tOpenM)} (specially open until ${formatTime12(tCloseH, tCloseM)})`
+                        : `Closed, opens today at ${formatTime12(tOpenH, tOpenM)}`,
                     isSpecialHours: Boolean(todaySpecial),
                     specialCloseTime: tCloseStr,
                     specialLabel: todaySpecial?.label,
@@ -308,8 +323,8 @@ export function getStoreStatus(
                 return {
                     isOpen: true,
                     statusText: todaySpecial
-                        ? `Open now · Specially open today until ${formatTime12(tCloseH, tCloseM)}`
-                        : `Open now · Closes at ${formatTime12(tCloseH, tCloseM)}`,
+                        ? `Open now, specially open today until ${formatTime12(tCloseH, tCloseM)}`
+                        : `Open now, closes at ${formatTime12(tCloseH, tCloseM)}`,
                     isSpecialHours: Boolean(todaySpecial),
                     specialCloseTime: tCloseStr,
                     specialLabel: todaySpecial?.label,
@@ -319,8 +334,8 @@ export function getStoreStatus(
                 return {
                     isOpen: false,
                     statusText: todaySpecial
-                        ? `Closed · Opens today at ${formatTime12(tOpenH, tOpenM)} (Specially open until ${formatTime12(tCloseH, tCloseM)})`
-                        : `Closed · Opens today at ${formatTime12(tOpenH, tOpenM)}`,
+                        ? `Closed, opens today at ${formatTime12(tOpenH, tOpenM)} (specially open until ${formatTime12(tCloseH, tCloseM)})`
+                        : `Closed, opens today at ${formatTime12(tOpenH, tOpenM)}`,
                     isSpecialHours: Boolean(todaySpecial),
                     specialCloseTime: tCloseStr,
                     shiftOriginDate: today.dateStr,
@@ -342,7 +357,7 @@ export function getStoreStatus(
                         const label = i === 1 ? "tomorrow" : nextDay.charAt(0).toUpperCase() + nextDay.slice(1);
                         return {
                             isOpen: false,
-                            statusText: `Closed · Opens ${label} at ${formatTime12(nh, nm)}`,
+                            statusText: `Closed, opens ${label} at ${formatTime12(nh, nm)}`,
                         };
                     }
                 }

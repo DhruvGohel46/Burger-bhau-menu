@@ -51,6 +51,66 @@ async function generateDynamicSitemap() {
         }
     }
 
+    if (galleryImages.length === 0) {
+        galleryImages = [
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785755845724-9qfj409dup6.webp',
+                title: 'Cheese Corn Pizza',
+                alt_text: 'Cheese Corn Pizza baked on a crisp crust at Burger Bhau Kothariya',
+            },
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764071092-o7zja35rh2c.webp',
+                title: '7 Cheese Pizza',
+                alt_text: '7 cheese pizza with extra cheese dollops and crispy crust at Burger Bhau Kothariya',
+            },
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764166217-rue0h2n1hb.webp',
+                title: 'Burger',
+                alt_text: 'Crispy veg burger with creamy sauce and fresh vegetables at Burger Bhau Kothariya',
+            },
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764284462-6ff832o0uis.webp',
+                title: 'Veg Loaded Garlic Bread',
+                alt_text: 'Veg loaded garlic bread topped with cheese corn and olives at Burger Bhau',
+            },
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764343201-n3ze7da4uq.webp',
+                title: 'Veg Pizza',
+                alt_text: 'Loaded veg pizza topped with mayo drizzle chili flakes and corn at Burger Bhau Kothariya',
+            },
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764524698-hjvupc4xpbl.webp',
+                title: 'Cheese Garlic Bread',
+                alt_text: 'Toasted cheese garlic bread slices served with tangy red dip at Burger Bhau Kothariya',
+            },
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764909473-gk6tv8a9hj9.webp',
+                title: 'Loaded French Fries',
+                alt_text: 'Crispy loaded French fries drizzled with mayonnaise and cheese sauce at Burger Bhau Rajkot',
+            },
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785773932224-kwyr2wthj9s.webp',
+                title: 'Grand Opening Crowd at Burger Bhau Kothariya',
+                alt_text: 'Excited crowd gathering at the grand opening of Burger Bhau fast food outlet in Kothariya Rajkot',
+            },
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785774033553-4kyddaezbtk.webp',
+                title: 'Burger Bhau Outlet Storefront',
+                alt_text: 'Front view of Burger Bhau fast food shop in Kothariya Rajkot',
+            },
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785774125952-sn4m6jq0doc.webp',
+                title: 'Burger Bhau Grand Opening Celebration',
+                alt_text: 'Customers enjoying fast food during opening day at Burger Bhau Kothariya Rajkot',
+            },
+            {
+                public_url: 'https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785774219743-x08gd3x8gm.webp',
+                title: 'Bhau Building Exterior View',
+                alt_text: 'Exterior commercial view of Burger Bhau outlet located near Axis Bank on Rolex Road Rajkot',
+            },
+        ];
+    }
+
     const imageBlocks = galleryImages.map((img) => {
         const fullUrl = img.public_url.startsWith('http')
             ? img.public_url
@@ -75,7 +135,7 @@ async function generateDynamicSitemap() {
     <priority>1.0</priority>
     <image:image>
       <image:loc>${SITE_URL}/hero.webp</image:loc>
-      <image:title>Burger Bhau Fresh Burgers and Pizza in Kothariya</image:title>
+      <image:title>Burger Bhau Outlet Storefront in Kothariya, Rajkot</image:title>
       <image:caption>Burger Bhau storefront and freshly prepared handcrafted food in Kothariya, Rajkot</image:caption>
     </image:image>
     <image:image>

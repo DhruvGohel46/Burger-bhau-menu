@@ -1,4 +1,4 @@
-/* Hallmark · polish · app/components/StoreStatusBadge · store operating status badge */
+/* Vintage Mumbai / Irani Café store operating status badge */
 
 @media (prefers-reduced-motion: reduce) {
   .badge,
@@ -13,41 +13,48 @@
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xs);
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 13px;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   width: fit-content;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--card);
-  transition: background-color 160ms ease, border-color 160ms ease;
+  color: var(--text);
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.neutral {
+  color: var(--text-secondary);
+  border-color: var(--border-strong);
+  background: var(--card);
+}
+
+.neutral .dot {
+  background: var(--cafe-green);
 }
 
 .open {
-  color: var(--text);
-  border-color: var(--success);
-  background: var(--success-soft);
+  color: var(--cafe-green);
+  border-color: rgba(30, 77, 59, 0.34);
+  background: var(--cafe-green-soft);
 }
 
 .open .dot {
-  background: var(--success);
-  box-shadow: 0 0 0 2px var(--success-soft);
+  background: var(--cafe-green);
 }
 
 .openSpecial {
-  color: var(--accent);
+  color: var(--accent-ink);
   border-color: var(--accent-border);
   background: var(--accent-soft);
 }
 
-.openSpecial .dot {
-  background: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-glow);
-}
-
 .closed {
   color: var(--muted);
-  border-color: var(--border);
+  border-color: var(--border-strong);
   background: var(--bg-secondary);
 }
 
@@ -57,17 +64,18 @@
 
 .moonIcon {
   font-size: 12px;
-  line-height: 1;
-  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
 }
 
 .dot {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   flex-shrink: 0;
 }
 
 .text {
-  line-height: 1;
+  line-height: 1.2;
 }
