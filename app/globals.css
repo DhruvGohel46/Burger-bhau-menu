@@ -4,7 +4,7 @@
    Warm cream paper, espresso ink, terracotta accent
    ═══════════════════════════════════════════════════════════════ */
 
-/* ─── Vintage Mumbai / Irani Café Theme ───────────────────── */
+/* ─── Burger Bhau Street-Style Kitchen Theme ──────────────── */
 :root {
   /* Warm Parchment, Marble & Enamel Board Ramp */
   --bg: #F0E8C7;
@@ -30,7 +30,7 @@
   --border: rgba(26, 22, 18, 0.12);
   --border-strong: rgba(26, 22, 18, 0.22);
 
-  /* Brand & Irani Café Accents (WCAG 2.1 AA Verified) */
+  /* Brand & Kitchen Accents (WCAG 2.1 AA Verified) */
   --accent: #C84314;
   --accent-hover: #A9360E;
   --accent-ink: #A9360E;

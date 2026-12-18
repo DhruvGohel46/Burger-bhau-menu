@@ -23,6 +23,7 @@ import {
     faUtensils,
     faBoxOpen,
     faLayerGroup,
+    faStar,
 } from "@fortawesome/free-solid-svg-icons";
 
 function getCategoryIcon(catName: string) {
@@ -521,7 +522,7 @@ export default function AdminMenuPage() {
                                                         <div className={styles.badgeGroup}>
                                                             {highlightedIds.includes(product.id) && (
                                                                 <span className={`${styles.badgePill} ${styles.badgeLandingFeatured}`}>
-                                                                    ⭐ Landing
+                                                                    <FontAwesomeIcon icon={faStar} /> Landing
                                                                 </span>
                                                             )}
                                                             {product.is_bestseller && (
@@ -596,7 +597,15 @@ export default function AdminMenuPage() {
                                                             className={highlightedIds.includes(product.id) ? styles.landingBtnActive : styles.landingBtn}
                                                             title={highlightedIds.includes(product.id) ? "Remove from Landing Page Most Loved" : "Feature on Landing Page Most Loved"}
                                                         >
-                                                            {highlightedIds.includes(product.id) ? "⭐ On Landing" : "☆ Feature"}
+                                                            {highlightedIds.includes(product.id) ? (
+                                                                <>
+                                                                    <FontAwesomeIcon icon={faStar} /> On Landing
+                                                                </>
+                                                            ) : (
+                                                                <>
+                                                                    <FontAwesomeIcon icon={faStar} /> Feature
+                                                                </>
+                                                            )}
                                                         </button>
                                                         <button
                                                             onClick={() => handleDeleteProduct(product.id, product.name)}
@@ -751,19 +760,19 @@ export default function AdminMenuPage() {
                             <div className={styles.badgeOptionsGroup}>
                                 <label className={styles.badgeCheckboxLabelAccent}>
                                     <input type="checkbox" checked={isFeaturedOnLanding} onChange={(e) => setIsFeaturedOnLanding(e.target.checked)} />
-                                    Feature on Landing Page (&quot;Most Loved&quot;) ⭐
+                                    <FontAwesomeIcon icon={faStar} /> Feature on Landing Page (&quot;Most Loved&quot;)
                                 </label>
                                 <label className={styles.badgeCheckboxLabel}>
                                     <input type="checkbox" checked={isBestseller} onChange={(e) => setIsBestseller(e.target.checked)} />
-                                    Mark as Bestseller ⭐
+                                    <FontAwesomeIcon icon={faFire} /> Mark as Bestseller
                                 </label>
                                 <label className={styles.badgeCheckboxLabel}>
                                     <input type="checkbox" checked={isRecommended} onChange={(e) => setIsRecommended(e.target.checked)} />
-                                    Recommended Item 👍
+                                    <FontAwesomeIcon icon={faThumbsUp} /> Recommended Item
                                 </label>
                                 <label className={styles.badgeCheckboxLabel}>
                                     <input type="checkbox" checked={isNew} onChange={(e) => setIsNew(e.target.checked)} />
-                                    New Arrival ✨
+                                    <FontAwesomeIcon icon={faRibbon} /> New Arrival
                                 </label>
                             </div>
 

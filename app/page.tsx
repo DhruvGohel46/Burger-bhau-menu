@@ -6,7 +6,7 @@ import { GoogleReviewsData } from "@/lib/types";
 import LandingNav from "@/app/components/landing/LandingNav";
 import HeroSection from "@/app/components/landing/HeroSection";
 import TrustStrip from "@/app/components/landing/TrustStrip";
-import IraniMenuBoard3D from "@/app/components/landing/IraniMenuBoard3D";
+import TastingMenuBoard3D from "@/app/components/landing/TastingMenuBoard3D";
 import MostLovedSection from "@/app/components/landing/MostLovedSection";
 import ReviewsSection from "@/app/components/landing/ReviewsSection";
 import FindUsSection from "@/app/components/landing/FindUsSection";
@@ -84,7 +84,7 @@ export default async function HomePage() {
             <main>
                 <HeroSection />
                 <TrustStrip />
-                <IraniMenuBoard3D items={items} />
+                <TastingMenuBoard3D items={items} />
                 <MostLovedSection items={items} />
                 <ReviewsSection initialData={storedReviews as unknown as GoogleReviewsData} />
                 <FindUsSection />

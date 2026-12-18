@@ -152,7 +152,7 @@ describe("Static HTML/CSS/Asset Anti-Slop Audit (Customer Routes Only)", () => {
         }
     });
 
-    it("defines Vintage Irani Cafe tokens and removes .dark block in app/globals.css", () => {
+    it("defines Burger Bhau theme tokens and removes .dark block in app/globals.css", () => {
         const globalsCss = fs.readFileSync(path.join(APP_DIR, "globals.css"), "utf8");
         assert.equal(/(^|\n)\s*\.dark\s*\{/.test(globalsCss), false, "app/globals.css must not contain a .dark override block");
         for (const token of [

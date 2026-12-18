@@ -27,7 +27,7 @@
 .title {
   font-size: 28px;
   font-weight: 700;
-  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-family: var(--font-claude-serif), Georgia, serif;
   color: var(--text);
   margin: 0;
   display: flex;
@@ -232,7 +232,7 @@
   outline-offset: 2px;
 }
 
-/* 🖨️ Printer Mode */
+/* Printer Mode */
 @media print {
   .header,
   .urlBox,

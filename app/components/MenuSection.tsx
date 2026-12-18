@@ -53,7 +53,7 @@ export default function MenuSection({
             id={`section-${category.id}`}
             className={`${styles.section}${index === 0 ? ` ${styles.sectionFirst}` : ""}`}
         >
-            {/* Vintage Irani Café Ledger Header */}
+            {/* Burger Bhau Ledger Header */}
             <motion.div
                 className={styles.titleRow}
                 initial={{ opacity: 0, y: 8 }}

@@ -71,7 +71,7 @@
 .brandTitle {
   font-size: 18px;
   font-weight: 700;
-  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-family: var(--font-claude-serif), Georgia, serif;
   color: var(--text);
   letter-spacing: -0.01em;
   line-height: 1.15;
@@ -298,7 +298,7 @@
   .mobileTitle {
     font-size: 16px;
     font-weight: 700;
-    font-family: var(--font-playfair), "Playfair Display", serif;
+    font-family: var(--font-claude-serif), Georgia, serif;
     color: var(--text);
   }
 

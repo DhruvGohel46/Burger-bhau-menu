@@ -19,9 +19,9 @@ import { supabase } from "@/lib/supabase";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { trackEvent } from "@/lib/analytics";
 import PureVegStamp from "@/app/components/PureVegStamp";
-import styles from "./IraniMenuBoard3D.module.css";
+import styles from "./TastingMenuBoard3D.module.css";
 
-interface IraniMenuBoard3DProps {
+interface TastingMenuBoard3DProps {
     items: MenuItem[];
 }
 
@@ -53,7 +53,7 @@ function getLedgerVariants(item: MenuItem): { label: string; price: number }[] {
     return [{ label: "Single serving", price: item.price ?? 0 }];
 }
 
-export default function IraniMenuBoard3D({ items }: IraniMenuBoard3DProps) {
+export default function TastingMenuBoard3D({ items }: TastingMenuBoard3DProps) {
     const hasMounted = useHasMounted();
     const addItem = useCartStore((s) => s.addItem);
     const setPreviewItem = useCartStore((s) => s.setPreviewItem);
@@ -283,7 +283,7 @@ export default function IraniMenuBoard3D({ items }: IraniMenuBoard3DProps) {
                 <div className={styles.layout}>
                     <div className={styles.introCol}>
                         <h2 id="tasting-board-heading" className={styles.heading}>
-                            From the Irani café tasting board
+                            From our kitchen tasting board
                         </h2>
                         <p className={styles.lead}>
                             Flip through our house specials, inspect tasting notes and street-honest pricing, and add straight to your order docket.
@@ -319,7 +319,7 @@ export default function IraniMenuBoard3D({ items }: IraniMenuBoard3DProps) {
                         className={styles.carouselCol}
                         role="region"
                         aria-roledescription="carousel"
-                        aria-label="Signature Irani café tasting board"
+                        aria-label="Signature Burger Bhau tasting board"
                         onKeyDown={handleKeyDown}
                     >
                         <div className={styles.srLive} aria-live="polite">

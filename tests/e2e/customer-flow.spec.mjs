@@ -176,7 +176,7 @@ async function run() {
             await assertVisibleImagesLoaded(page, `desktop ${route}`);
         }
 
-        // Homepage: storefront hero & direct Gallery links in nav/hero + 3D Irani Menu Board flip, carousel Next, and drag across .dishImg
+        // Homepage: storefront hero & direct Gallery links in nav/hero + 3D Tasting Menu Board flip, carousel Next, and drag across .dishImg
         await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
         const heroState = await page.evaluate(() => {
             const img = document.querySelector('img[src="/hero.webp"]');
@@ -207,11 +207,11 @@ async function run() {
         const slideAfter = await liveRegion.textContent();
         assert.notEqual(slideBefore, slideAfter, "Carousel Next button must advance featured dish");
 
-        // Regression: mouse-dragging horizontally across IraniMenuBoard3D .dishImg advances slide
+        // Regression: mouse-dragging horizontally across TastingMenuBoard3D .dishImg advances slide
         const dishImg = page.locator('[aria-roledescription="carousel"] img[class*="dishImg"]').first();
         await dishImg.scrollIntoViewIfNeeded();
         const dishBox = await dishImg.boundingBox();
-        assert.ok(dishBox && dishBox.width > 40, "IraniMenuBoard3D .dishImg must have non-zero bounding box");
+        assert.ok(dishBox && dishBox.width > 40, "TastingMenuBoard3D .dishImg must have non-zero bounding box");
         const dragStartSlide = await liveRegion.textContent();
         const dragY = dishBox.y + dishBox.height / 2;
         await page.mouse.move(dishBox.x + dishBox.width * 0.8, dragY);
@@ -222,7 +222,7 @@ async function run() {
         assert.notEqual(
             dragStartSlide,
             dragEndSlide,
-            "Mouse-dragging horizontally across IraniMenuBoard3D .dishImg must advance the dish slide"
+            "Mouse-dragging horizontally across TastingMenuBoard3D .dishImg must advance the dish slide"
         );
 
         // Menu page: all 43 items rendered cleanly with real Supabase food photography and zero logo-120 fake dish photos

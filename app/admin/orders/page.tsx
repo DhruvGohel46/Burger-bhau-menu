@@ -21,6 +21,7 @@ import {
     faExclamationTriangle,
     faSpinner,
     faReceipt,
+    faClock,
 } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import styles from "./ordersAdmin.module.css";
@@ -113,9 +114,9 @@ function buildCustomerWhatsAppUrl(order: Order, customText?: string) {
     let text = customText;
     if (!text) {
         if (order.status === "Ready For Pickup") {
-            text = `Hi ${order.customer_name}! Your Burger Bhau Order #${order.order_number || order.id.slice(0, 6)} is FRESH & READY FOR PICKUP at our counter! 🍔 Pickup location: Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot. See you soon!`;
+            text = `Hi ${order.customer_name}! Your Burger Bhau Order #${order.order_number || order.id.slice(0, 6)} is FRESH & READY FOR PICKUP at our counter! Pickup location: Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot. See you soon!`;
         } else if (order.status === "Accepted") {
-            text = `Hi ${order.customer_name}! Your Burger Bhau Order #${order.order_number || order.id.slice(0, 6)} has been ACCEPTED by our kitchen. We are preparing it fresh for you! 🍟`;
+            text = `Hi ${order.customer_name}! Your Burger Bhau Order #${order.order_number || order.id.slice(0, 6)} has been ACCEPTED by our kitchen. We are preparing it fresh for you!`;
         } else if (order.status === "Preparing") {
             text = `Hi ${order.customer_name}! Your Burger Bhau Order #${order.order_number || order.id.slice(0, 6)} is currently being prepared hot & fresh in our kitchen!`;
         } else if (order.status === "Delivered") {
@@ -216,7 +217,7 @@ export default function AdminOrdersPage() {
                 (payload) => {
                     const newOrder = payload.new as Order;
                     if ("Notification" in window && Notification.permission === "granted") {
-                        new Notification("🍔 NEW ORDER RECEIVED!", {
+                        new Notification("NEW ORDER RECEIVED!", {
                             body: `Order #${newOrder.order_number || "New"} - Total ₹${newOrder.total} by ${newOrder.customer_name}`,
                             icon: "/BURGER-BHAU-logo.webp",
                         });
@@ -277,8 +278,8 @@ export default function AdminOrdersPage() {
         const titleInterval = setInterval(() => {
             flip = !flip;
             document.title = flip
-                ? `🚨 (${unhandledOrders.length}) NEW ORDER! - Burger Bhau`
-                : `⚡ ACTION REQUIRED - Burger Bhau`;
+                ? `(${unhandledOrders.length}) NEW ORDER! - Burger Bhau`
+                : `ACTION REQUIRED - Burger Bhau`;
         }, 1000);
 
         return () => {
@@ -494,7 +495,7 @@ export default function AdminOrdersPage() {
                         <FontAwesomeIcon icon={faExclamationTriangle} className={styles.urgentIcon} />
                         <div>
                             <div className={styles.urgentTitle}>
-                                🚨 {unhandledOrders.length} NEW ORDER{unhandledOrders.length > 1 ? "S" : ""} AWAITING APPROVAL / REJECTION!
+                                {unhandledOrders.length} NEW ORDER{unhandledOrders.length > 1 ? "S" : ""} AWAITING APPROVAL / REJECTION!
                             </div>
                             <div className={styles.urgentSub}>
                                 Latest: #{unhandledOrders[0].order_number || unhandledOrders[0].id.slice(0, 6)} ({unhandledOrders[0].customer_name} • ₹{unhandledOrders[0].total}) • UTR: {unhandledOrders[0].utr}
@@ -512,7 +513,7 @@ export default function AdminOrdersPage() {
                             disabled={actionLoading}
                             className={styles.approveUrgentBtn}
                         >
-                            ✓ Approve #{unhandledOrders[0].order_number || unhandledOrders[0].id.slice(0, 5)}
+                            <FontAwesomeIcon icon={faCheck} /> Approve #{unhandledOrders[0].order_number || unhandledOrders[0].id.slice(0, 5)}
                         </button>
                         <button
                             type="button"
@@ -648,7 +649,7 @@ export default function AdminOrdersPage() {
                                                     title="Quick Approve Payment and Accept Order"
                                                     className={styles.quickApproveBtn}
                                                 >
-                                                    ✓ Approve
+                                                    <FontAwesomeIcon icon={faCheck} /> Approve
                                                 </button>
                                             )}
                                             <button
@@ -799,9 +800,21 @@ export default function AdminOrdersPage() {
 
                                 {/* Current Payment Status Badge */}
                                 <div className={selectedOrder.payment_status === "Approved" ? styles.badgeSuccess : selectedOrder.payment_status === "Rejected" ? styles.badgeDanger : styles.badgePending}>
-                                    {selectedOrder.payment_status === "Approved" && "✓ Payment: Approved"}
-                                    {selectedOrder.payment_status === "Rejected" && "✕ Payment: Rejected"}
-                                    {selectedOrder.payment_status === "Pending" && "⏳ Payment: Pending Verification"}
+                                    {selectedOrder.payment_status === "Approved" && (
+                                        <>
+                                            <FontAwesomeIcon icon={faCheck} /> Payment: Approved
+                                        </>
+                                    )}
+                                    {selectedOrder.payment_status === "Rejected" && (
+                                        <>
+                                            <FontAwesomeIcon icon={faTimes} /> Payment: Rejected
+                                        </>
+                                    )}
+                                    {selectedOrder.payment_status === "Pending" && (
+                                        <>
+                                            <FontAwesomeIcon icon={faClock} /> Payment: Pending Verification
+                                        </>
+                                    )}
                                 </div>
                             </div>
 
@@ -813,7 +826,7 @@ export default function AdminOrdersPage() {
                                     className={selectedOrder.payment_status === "Approved" ? styles.paymentApproveBtn : styles.paymentApproveBtnOutline}
                                 >
                                     <FontAwesomeIcon icon={actionLoading ? faSpinner : faCheck} spin={actionLoading} />
-                                    {selectedOrder.payment_status === "Approved" ? "Payment Approved ✓" : "Approve Payment"}
+                                    {selectedOrder.payment_status === "Approved" ? "Payment Approved" : "Approve Payment"}
                                 </button>
                                 <button
                                     onClick={() => updatePaymentStatus(selectedOrder.id, "Rejected")}
@@ -821,7 +834,7 @@ export default function AdminOrdersPage() {
                                     className={selectedOrder.payment_status === "Rejected" ? styles.paymentRejectBtn : styles.paymentRejectBtnOutline}
                                 >
                                     <FontAwesomeIcon icon={actionLoading ? faSpinner : faTimes} spin={actionLoading} />
-                                    {selectedOrder.payment_status === "Rejected" ? "Payment Rejected ✕" : "Reject Payment"}
+                                    {selectedOrder.payment_status === "Rejected" ? "Payment Rejected" : "Reject Payment"}
                                 </button>
                             </div>
                         </div>
@@ -881,12 +894,12 @@ export default function AdminOrdersPage() {
                                 >
                                     <FontAwesomeIcon icon={faWhatsapp} />
                                     <span>
-                                        {selectedOrder.status === "Ready For Pickup" && "📲 WhatsApp Customer: Order Ready For Pickup!"}
-                                        {selectedOrder.status === "Accepted" && "📲 WhatsApp Customer: Order Accepted by Kitchen!"}
-                                        {selectedOrder.status === "Delivered" && "📲 WhatsApp Customer: Thank You Message!"}
-                                        {selectedOrder.status === "Preparing" && "📲 WhatsApp Customer: Food is Being Prepared!"}
-                                        {selectedOrder.status === "Pending Payment Verification" && "📲 WhatsApp Customer: Send Payment Reminder"}
-                                        {selectedOrder.status === "Cancelled" && "📲 WhatsApp Customer: Order Cancellation Note"}
+                                        {selectedOrder.status === "Ready For Pickup" && "WhatsApp Customer: Order Ready For Pickup!"}
+                                        {selectedOrder.status === "Accepted" && "WhatsApp Customer: Order Accepted by Kitchen!"}
+                                        {selectedOrder.status === "Delivered" && "WhatsApp Customer: Thank You Message!"}
+                                        {selectedOrder.status === "Preparing" && "WhatsApp Customer: Food is Being Prepared!"}
+                                        {selectedOrder.status === "Pending Payment Verification" && "WhatsApp Customer: Send Payment Reminder"}
+                                        {selectedOrder.status === "Cancelled" && "WhatsApp Customer: Order Cancellation Note"}
                                     </span>
                                 </a>
                             </div>

@@ -1,4 +1,4 @@
-/* Menu page layout — Vintage Mumbai / Irani Café parchment ledger */
+/* Menu page layout — Burger Bhau parchment ledger */
 
 @media (prefers-reduced-motion: reduce) {
   .main,
@@ -217,7 +217,7 @@
   }
 }
 
-/* Store Context & Menu Hero Banner — Irani Café Signboard Card */
+/* Store Context & Menu Hero Banner — Burger Bhau Signboard Card */
 .menuHeroBanner {
   position: relative;
   margin-bottom: 24px;

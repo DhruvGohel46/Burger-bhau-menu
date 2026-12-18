@@ -1,4 +1,4 @@
-/* Checkout — Vintage Mumbai / Irani Café Two-Step Counter Slip & UPI Docket */
+/* Checkout — Burger Bhau Two-Step Counter Slip & UPI Docket */
 
 @media (prefers-reduced-motion: reduce) {
   .pageShell,
@@ -192,7 +192,7 @@
   color: var(--accent-hover);
 }
 
-/* Calm Irani Cafe KDD Reminder Banner */
+/* Calm Burger Bhau KDD Reminder Banner */
 .kddReminderBanner {
   display: flex;
   flex-direction: column;

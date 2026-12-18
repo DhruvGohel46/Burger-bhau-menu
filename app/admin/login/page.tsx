@@ -49,54 +49,63 @@ export default function AdminLoginPage() {
     return (
         <div style={{
             minHeight: "100vh",
-            backgroundColor: "#0a0a0a",
-            color: "#fff",
+            backgroundColor: "var(--admin-bg)",
+            color: "var(--admin-ink)",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
             padding: "20px",
-            fontFamily: "var(--font-jakarta), sans-serif",
+            fontFamily: "var(--font-claude-sans), Inter, sans-serif",
         }}>
             <div style={{
                 width: "100%",
-                maxWidth: "400px",
-                backgroundColor: "#141414",
-                border: "1px solid #2a2a2a",
-                borderRadius: "16px",
+                maxWidth: "420px",
+                backgroundColor: "var(--admin-card)",
+                border: "1px solid var(--admin-card-border)",
+                borderRadius: "var(--radius-lg)",
                 padding: "36px 28px",
-                boxShadow: "0 20px 40px rgba(0,0,0,0.8)",
+                boxShadow: "var(--shadow-lg)",
             }}>
                 <div style={{ textAlign: "center", marginBottom: "28px" }}>
                     <div style={{
                         display: "inline-block",
-                        padding: "8px 16px",
-                        backgroundColor: "rgba(255, 140, 0, 0.15)",
-                        border: "1px solid #ff8c00",
-                        borderRadius: "20px",
-                        fontSize: "12px",
-                        fontWeight: "700",
-                        color: "#ff8c00",
-                        marginBottom: "12px",
+                        padding: "6px 14px",
+                        backgroundColor: "var(--admin-accent-soft)",
+                        border: "1px solid var(--admin-accent-border)",
+                        borderRadius: "var(--radius-full)",
+                        fontSize: "11px",
+                        fontWeight: 700,
+                        letterSpacing: "0.06em",
+                        color: "var(--admin-accent)",
+                        marginBottom: "14px",
                     }}>
                         ADMINISTRATOR PORTAL
                     </div>
-                    <h1 style={{ fontSize: "24px", fontWeight: "800", color: "#fff" }}>
+                    <h1 style={{
+                        fontSize: "26px",
+                        fontWeight: 700,
+                        fontFamily: "var(--font-claude-serif), Georgia, serif",
+                        color: "var(--admin-ink)",
+                        margin: 0,
+                        letterSpacing: "-0.01em",
+                    }}>
                         Burger Bhau Admin
                     </h1>
-                    <p style={{ fontSize: "13px", color: "#888", marginTop: "4px" }}>
+                    <p style={{ fontSize: "13px", color: "var(--admin-ink-subtle)", marginTop: "6px", marginBottom: 0 }}>
                         Sign in to manage orders, menu, and store settings.
                     </p>
                 </div>
 
                 {errorMsg && (
                     <div style={{
-                        backgroundColor: "rgba(255, 68, 68, 0.15)",
-                        border: "1px solid #ff4444",
-                        color: "#ff6b6b",
+                        backgroundColor: "var(--danger-soft)",
+                        border: "1px solid var(--danger)",
+                        color: "var(--danger)",
                         padding: "12px",
-                        borderRadius: "8px",
+                        borderRadius: "var(--radius-sm)",
                         fontSize: "13px",
+                        fontWeight: 500,
                         marginBottom: "20px",
                     }}>
                         {errorMsg}
@@ -105,7 +114,7 @@ export default function AdminLoginPage() {
 
                 <form onSubmit={handleAdminLogin} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                     <div>
-                        <label style={{ display: "block", fontSize: "12px", fontWeight: "700", marginBottom: "6px", color: "#aaa" }}>
+                        <label style={{ display: "block", fontSize: "12px", fontWeight: 700, marginBottom: "6px", color: "var(--admin-ink-muted)" }}>
                             Admin Email
                         </label>
                         <input
@@ -117,35 +126,39 @@ export default function AdminLoginPage() {
                             style={{
                                 width: "100%",
                                 padding: "12px",
-                                backgroundColor: "#1e1e1e",
-                                border: "1px solid #333",
-                                borderRadius: "8px",
-                                color: "#fff",
+                                backgroundColor: "var(--admin-input-bg)",
+                                border: "1px solid var(--admin-input-border)",
+                                borderRadius: "var(--radius-sm)",
+                                color: "var(--admin-ink)",
                                 fontSize: "14px",
+                                fontFamily: "inherit",
                                 outline: "none",
+                                boxSizing: "border-box",
                             }}
                         />
                     </div>
 
                     <div>
-                        <label style={{ display: "block", fontSize: "12px", fontWeight: "700", marginBottom: "6px", color: "#aaa" }}>
+                        <label style={{ display: "block", fontSize: "12px", fontWeight: 700, marginBottom: "6px", color: "var(--admin-ink-muted)" }}>
                             Password
                         </label>
                         <input
                             type="password"
                             required
-                            placeholder="••••••••"
+                            placeholder="Enter password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             style={{
                                 width: "100%",
                                 padding: "12px",
-                                backgroundColor: "#1e1e1e",
-                                border: "1px solid #333",
-                                borderRadius: "8px",
-                                color: "#fff",
+                                backgroundColor: "var(--admin-input-bg)",
+                                border: "1px solid var(--admin-input-border)",
+                                borderRadius: "var(--radius-sm)",
+                                color: "var(--admin-ink)",
                                 fontSize: "14px",
+                                fontFamily: "inherit",
                                 outline: "none",
+                                boxSizing: "border-box",
                             }}
                         />
                     </div>
@@ -155,16 +168,18 @@ export default function AdminLoginPage() {
                         disabled={loading}
                         style={{
                             width: "100%",
-                            padding: "14px",
-                            backgroundColor: "#ff8c00",
-                            color: "#000",
+                            padding: "13px",
+                            backgroundColor: "var(--admin-accent)",
+                            color: "var(--admin-accent-text)",
                             border: "none",
-                            borderRadius: "8px",
+                            borderRadius: "var(--radius-sm)",
                             fontSize: "15px",
-                            fontWeight: "800",
+                            fontWeight: 700,
+                            fontFamily: "inherit",
                             cursor: loading ? "not-allowed" : "pointer",
                             marginTop: "8px",
                             opacity: loading ? 0.7 : 1,
+                            boxShadow: "var(--shadow-sm)",
                         }}
                     >
                         {loading ? "Authenticating..." : "Login to Admin Console"}

@@ -8,7 +8,7 @@ export interface PureVegStampProps {
 }
 
 /**
- * Vintage Mumbai / Irani Café bottle-green Pure Veg rubber-stamp seal.
+ * Burger Bhau bottle-green Pure Veg rubber-stamp seal.
  * Pair onBoard={true} when rendered over --surface-board (#1B3B2E).
  */
 export default function PureVegStamp({

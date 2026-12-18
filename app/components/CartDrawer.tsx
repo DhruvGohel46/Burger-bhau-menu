@@ -80,7 +80,7 @@ export default function CartDrawer() {
                         className={styles.backdrop}
                     />
 
-                    {/* Perforated Irani Café Bill Docket */}
+                    {/* Perforated Burger Bhau Bill Docket */}
                     <motion.div
                         ref={panelRef}
                         key="cart-drawer-panel"

@@ -16,6 +16,7 @@ import {
     faMoon,
     faQrcode,
     faChartPie,
+    faReceipt,
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./dashboard.module.css";
 
@@ -138,7 +139,9 @@ export default function AdminDashboardPage() {
             {/* Quick Management Shortcuts */}
             <div className={styles.shortcutsGrid}>
                 <Link href="/admin/orders/" className={styles.shortcutCard}>
-                    <span className={styles.shortcutIcon} aria-hidden="true">📋</span>
+                    <span className={styles.shortcutIcon} aria-hidden="true">
+                        <FontAwesomeIcon icon={faReceipt} />
+                    </span>
                     <div className={styles.shortcutMeta}>
                         <span className={styles.shortcutTitle}>Live Kitchen Orders</span>
                         <span className={styles.shortcutDesc}>Verify UTR & status</span>
@@ -146,7 +149,9 @@ export default function AdminDashboardPage() {
                 </Link>
 
                 <Link href="/admin/menu/" className={styles.shortcutCard}>
-                    <span className={styles.shortcutIcon} aria-hidden="true">🍔</span>
+                    <span className={styles.shortcutIcon} aria-hidden="true">
+                        <FontAwesomeIcon icon={faUtensils} />
+                    </span>
                     <div className={styles.shortcutMeta}>
                         <span className={styles.shortcutTitle}>Menu & Prices</span>
                         <span className={styles.shortcutDesc}>Items, stock & badges</span>
@@ -154,7 +159,9 @@ export default function AdminDashboardPage() {
                 </Link>
 
                 <Link href="/admin/settings/" className={styles.shortcutCard}>
-                    <span className={styles.shortcutIcon} aria-hidden="true">🌙</span>
+                    <span className={styles.shortcutIcon} aria-hidden="true">
+                        <FontAwesomeIcon icon={faMoon} />
+                    </span>
                     <div className={styles.shortcutMeta}>
                         <span className={styles.shortcutTitle}>Special Night Hours</span>
                         <span className={styles.shortcutDesc}>Extend closing to 2 AM</span>
@@ -162,7 +169,9 @@ export default function AdminDashboardPage() {
                 </Link>
 
                 <Link href="/admin/analytics/" className={styles.shortcutCard}>
-                    <span className={styles.shortcutIcon} aria-hidden="true">📊</span>
+                    <span className={styles.shortcutIcon} aria-hidden="true">
+                        <FontAwesomeIcon icon={faChartPie} />
+                    </span>
                     <div className={styles.shortcutMeta}>
                         <span className={styles.shortcutTitle}>Sales Analytics</span>
                         <span className={styles.shortcutDesc}>Revenue & top sellers</span>
@@ -170,7 +179,9 @@ export default function AdminDashboardPage() {
                 </Link>
 
                 <Link href="/admin/qr/" className={styles.shortcutCard}>
-                    <span className={styles.shortcutIcon} aria-hidden="true">📱</span>
+                    <span className={styles.shortcutIcon} aria-hidden="true">
+                        <FontAwesomeIcon icon={faQrcode} />
+                    </span>
                     <div className={styles.shortcutMeta}>
                         <span className={styles.shortcutTitle}>Store QR Codes</span>
                         <span className={styles.shortcutDesc}>UPI & table stands</span>

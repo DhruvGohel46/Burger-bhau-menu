@@ -24,7 +24,7 @@
   font-weight: 700;
   margin: 0;
   color: var(--settings-ink);
-  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-family: var(--font-claude-serif), Georgia, serif;
   letter-spacing: -0.01em;
 }
 
@@ -337,7 +337,7 @@
   opacity: 0.7;
 }
 
-/* 🍔 Landing Page Hero Photo Management */
+/* Landing Page Hero Photo Management */
 .heroCard {
   background-color: var(--settings-subcard);
   border: 1px solid var(--settings-subcard-border);

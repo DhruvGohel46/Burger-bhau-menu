@@ -12,6 +12,15 @@ import {
     formatTime12,
 } from "@/app/data/storeConfig";
 import { MenuItem, getDynamicMenuItems } from "@/app/data/menu";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+    faTimes,
+    faCheck,
+    faMoon,
+    faLightbulb,
+    faEye,
+    faSun,
+} from "@fortawesome/free-solid-svg-icons";
 import styles from "./settings.module.css";
 
 const TIME_PRESETS = [
@@ -49,7 +58,7 @@ export default function AdminSettingsPage() {
         banner_url: "/hero.jpg",
         hero_image_url: "/hero.jpg",
         highlighted_items: STORE.highlightedItems,
-        theme_color: "#ff8c00",
+        theme_color: "#C84314",
         gst_number: "",
         shop_phone: "919558941555",
         whatsapp_number: "919558941555",
@@ -363,7 +372,7 @@ export default function AdminSettingsPage() {
 
             <form onSubmit={handleSave} className={styles.form}>
 
-                {/* 🍔 Landing Page Featured Food Products Selection Section */}
+                {/* Landing Page Featured Food Products Selection Section */}
                 <div className={styles.sectionCard}>
                     <div className={styles.sectionHeader}>
                         <div>
@@ -412,7 +421,7 @@ export default function AdminSettingsPage() {
                                 <span className={styles.selectedStripTitle}>
                                     Active on Landing Page ({activeHighlightedItems.length})
                                 </span>
-                                <span className={styles.featuredRecText}>Click ✕ to remove</span>
+                                <span className={styles.featuredRecText}>Click remove to unfeature</span>
                             </div>
                             <div className={styles.selectedChipsList}>
                                 {activeHighlightedItems.map((item, idx) => (
@@ -430,7 +439,7 @@ export default function AdminSettingsPage() {
                                             className={styles.selectedChipRemove}
                                             aria-label={`Remove ${item.name} from landing page`}
                                         >
-                                            ✕
+                                            <FontAwesomeIcon icon={faTimes} />
                                         </button>
                                     </div>
                                 ))}
@@ -507,7 +516,7 @@ export default function AdminSettingsPage() {
                                     <div className={styles.productPickFooter}>
                                         {isSelected ? (
                                             <span className={styles.productPickStatusBadge}>
-                                                ✓ Position #{index + 1}
+                                                <FontAwesomeIcon icon={faCheck} /> Position #{index + 1}
                                             </span>
                                         ) : (
                                             <span className={styles.productPickActionLabel}>
@@ -653,7 +662,7 @@ export default function AdminSettingsPage() {
                                     className={styles.removeBtn}
                                     aria-label="Remove phone line"
                                 >
-                                    ✕
+                                    <FontAwesomeIcon icon={faTimes} />
                                 </button>
                             </div>
                         ))}
@@ -724,7 +733,7 @@ export default function AdminSettingsPage() {
                                     className={styles.removeBtn}
                                     aria-label="Remove WhatsApp line"
                                 >
-                                    ✕
+                                    <FontAwesomeIcon icon={faTimes} />
                                 </button>
                             </div>
                         ))}
@@ -753,12 +762,12 @@ export default function AdminSettingsPage() {
                     />
                 </div>
 
-                {/* 🌙 Special Late Night & Extended Hours Section */}
+                {/* Special Late Night & Extended Hours Section */}
                 <div className={styles.specialCard}>
                     <div className={styles.specialHeader}>
                         <div className={styles.specialTitleWrap}>
                             <h3 className={styles.specialTitle}>
-                                <span>🌙</span> Special Late Night & Extended Hours
+                                <FontAwesomeIcon icon={faMoon} /> Special Late Night & Extended Hours
                             </h3>
                             <p className={styles.specialDescription}>
                                 Extend closing time for today or specific festival/holiday dates. Cross-midnight closing times (e.g. 2:00 AM) are calculated automatically into the next day, so customer visits at 1:00 AM correctly show the shop as OPEN.
@@ -854,7 +863,9 @@ export default function AdminSettingsPage() {
                             {/* Cross-Midnight Explainer */}
                             {simulations?.isCrossMidnight && (
                                 <div className={styles.crossMidnightBanner}>
-                                    <span style={{ fontSize: "16px" }} aria-hidden="true">💡</span>
+                                    <span style={{ fontSize: "15px", color: "var(--settings-accent)" }} aria-hidden="true">
+                                        <FontAwesomeIcon icon={faLightbulb} />
+                                    </span>
                                     <div>
                                         <strong>Cross-midnight shift detected:</strong> Closing at{" "}
                                         <strong>{simulations.formattedClose}</strong> runs through midnight into tomorrow morning. When customers visit at 1:00 AM, the system calculates that yesterday&apos;s shift is still running, displaying the store as <strong>OPEN</strong>!
@@ -866,12 +877,14 @@ export default function AdminSettingsPage() {
                             {simulations && (
                                 <div className={styles.simulationBox}>
                                     <h4 className={styles.simulationTitle}>
-                                        <span>👁️</span> Live Customer View Simulation ({specialHours.date})
+                                        <FontAwesomeIcon icon={faEye} /> Live Customer View Simulation ({specialHours.date})
                                     </h4>
                                     <div className={styles.simulationGrid}>
                                         <div className={styles.simulationItem}>
                                             <div className={styles.simTimeRow}>
-                                                <span className={styles.simTimeLabel}>☀️ Afternoon at 1:00 PM</span>
+                                                <span className={styles.simTimeLabel}>
+                                                    <FontAwesomeIcon icon={faSun} /> Afternoon at 1:00 PM
+                                                </span>
                                                 <span className={simulations.sim1pm.isOpen ? styles.simPillOpen : styles.simPillClosed}>
                                                     {simulations.sim1pm.isOpen ? "OPEN" : "CLOSED"}
                                                 </span>
@@ -883,7 +896,9 @@ export default function AdminSettingsPage() {
 
                                         <div className={styles.simulationItem}>
                                             <div className={styles.simTimeRow}>
-                                                <span className={styles.simTimeLabel}>🌙 Night at 11:30 PM</span>
+                                                <span className={styles.simTimeLabel}>
+                                                    <FontAwesomeIcon icon={faMoon} /> Night at 11:30 PM
+                                                </span>
                                                 <span className={simulations.sim1130pm.isOpen ? styles.simPillOpen : styles.simPillClosed}>
                                                     {simulations.sim1130pm.isOpen ? "OPEN" : "CLOSED"}
                                                 </span>
@@ -895,7 +910,9 @@ export default function AdminSettingsPage() {
 
                                         <div className={styles.simulationItem}>
                                             <div className={styles.simTimeRow}>
-                                                <span className={styles.simTimeLabel}>🌃 Midnight at 1:00 AM (Next Day)</span>
+                                                <span className={styles.simTimeLabel}>
+                                                    <FontAwesomeIcon icon={faMoon} /> Midnight at 1:00 AM (Next Day)
+                                                </span>
                                                 <span className={simulations.sim1am.isOpen ? styles.simPillOpen : styles.simPillClosed}>
                                                     {simulations.sim1am.isOpen ? "OPEN" : "CLOSED"}
                                                 </span>
@@ -907,7 +924,9 @@ export default function AdminSettingsPage() {
 
                                         <div className={styles.simulationItem}>
                                             <div className={styles.simTimeRow}>
-                                                <span className={styles.simTimeLabel}>🌅 Morning after close (2:05 AM)</span>
+                                                <span className={styles.simTimeLabel}>
+                                                    <FontAwesomeIcon icon={faSun} /> Morning after close (2:05 AM)
+                                                </span>
                                                 <span className={simulations.sim205am.isOpen ? styles.simPillOpen : styles.simPillClosed}>
                                                     {simulations.sim205am.isOpen ? "OPEN" : "CLOSED"}
                                                 </span>
@@ -925,7 +944,7 @@ export default function AdminSettingsPage() {
                                 onClick={() => setSpecialHours((prev) => ({ ...prev, enabled: false }))}
                                 className={styles.deactivateBtn}
                             >
-                                ✕ Reset to Standard Hours
+                                <FontAwesomeIcon icon={faTimes} /> Reset to Standard Hours
                             </button>
                         </>
                     )}

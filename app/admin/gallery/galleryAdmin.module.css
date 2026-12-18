@@ -22,7 +22,7 @@
 .title {
   font-size: 28px;
   font-weight: 700;
-  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-family: var(--font-claude-serif), Georgia, serif;
   color: var(--text);
   margin: 0;
   letter-spacing: -0.01em;
@@ -81,7 +81,7 @@
 .cardHeading {
   font-size: 18px;
   font-weight: 700;
-  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-family: var(--font-claude-serif), Georgia, serif;
   color: var(--text);
   margin: 0;
   display: flex;

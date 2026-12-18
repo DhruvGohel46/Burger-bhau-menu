@@ -838,7 +838,7 @@ export default function CheckoutPage() {
                                 </div>
                             </nav>
 
-                            {/* Calm Irani Cafe KDD Account Reminder Banner for Guests */}
+                            {/* Calm Burger Bhau KDD Account Reminder Banner for Guests */}
                             {!user && step === 1 && (
                                 <aside className={styles.kddReminderBanner} aria-label="Account benefits reminder">
                                     <div className={styles.kddReminderBody}>

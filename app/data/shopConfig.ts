@@ -56,7 +56,7 @@ function formatFulfillmentLabel(deliveryMethod?: DeliveryMethod): string {
     }
 }
 
-// ─── WhatsApp Message Builder (Irani Café Bill Docket) ──
+// ─── WhatsApp Message Builder (Burger Bhau Bill Docket) ──
 export function buildWhatsAppMessage(
     cartItems: CartItem[],
     cartTotal: number,
