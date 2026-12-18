@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import { useAuthStore } from "@/store/authStore";
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -10,5 +11,5 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
         initAuth();
     }, [initAuth]);
 
-    return <>{children}</>;
+    return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

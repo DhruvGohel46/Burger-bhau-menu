@@ -1,16 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { selectCartTotal, useCartStore } from "@/app/store/cartStore";
 import { buildWhatsAppUrl, buildCallUrl } from "@/app/data/shopConfig";
+import { STORE } from "@/app/data/storeConfig";
 import { supabase } from "@/lib/supabase";
 import { ShopSettings } from "@/lib/types";
+import { useHasMounted } from "@/lib/useHasMounted";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import styles from "./FloatingActions.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhone, faTimes } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 
 export default function FloatingActions() {
+    const hasMounted = useHasMounted();
     const cartItems = useCartStore((s) => s.cartItems);
     const cartTotal = useCartStore(selectCartTotal);
     const customerName = useCartStore((s) => s.customerName);
@@ -19,6 +23,9 @@ export default function FloatingActions() {
 
     const [settings, setSettings] = useState<ShopSettings | null>(null);
     const [activeModal, setActiveModal] = useState<"phone" | "whatsapp" | null>(null);
+    const modalRef = useRef<HTMLDivElement>(null);
+
+    useFocusTrap(Boolean(activeModal), modalRef, () => setActiveModal(null));
 
     useEffect(() => {
         async function loadShopSettings() {
@@ -27,7 +34,7 @@ export default function FloatingActions() {
                 if (data) {
                     setSettings(data as ShopSettings);
                 }
-            } catch (err) {
+            } catch {
                 // fallback defaults
             }
         }
@@ -35,12 +42,12 @@ export default function FloatingActions() {
     }, []);
 
     const phoneList = [
-        settings?.shop_phone || "919558941555",
+        settings?.shop_phone || STORE.phone,
         ...(settings?.additional_phones || []).filter((p) => p && p.trim().length > 0),
     ];
 
     const whatsappList = [
-        settings?.whatsapp_number || "919558941555",
+        settings?.whatsapp_number || STORE.whatsappNumber,
         ...(settings?.additional_whatsapps || []).filter((w) => w && w.trim().length > 0),
     ];
 
@@ -58,118 +65,124 @@ export default function FloatingActions() {
         }
     };
 
+    const hasCartOffset = hasMounted && cartItems.length > 0;
+    const activeWaItems = hasMounted ? cartItems : [];
+    const activeWaTotal = hasMounted ? cartTotal : 0;
+
     return (
         <>
-            <div className={`${styles.wrap} ${cartItems.length > 0 ? styles.wrapWithCart : ""}`}>
+            <div className={`${styles.wrap} ${hasCartOffset ? styles.wrapWithCart : ""}`}>
                 <a
                     href={buildCallUrl(phoneList[0])}
                     onClick={handleCallClick}
                     className={`${styles.fab} ${styles.call}`}
-                    aria-label="Call shop"
+                    aria-label="Call Burger Bhau counter"
                 >
-                    <FontAwesomeIcon icon={faPhone} width={18} height={18} />
+                    <FontAwesomeIcon icon={faPhone} width={16} height={16} aria-hidden="true" />
                     <span>Call Us</span>
                 </a>
                 <a
-                    href={buildWhatsAppUrl(cartItems, cartTotal, customerName, customerAddress, customerPhone, whatsappList[0])}
+                    href={buildWhatsAppUrl(
+                        activeWaItems,
+                        activeWaTotal,
+                        hasMounted ? customerName : undefined,
+                        hasMounted ? customerAddress : undefined,
+                        hasMounted ? customerPhone : undefined,
+                        whatsappList[0]
+                    )}
                     onClick={handleWhatsAppClick}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${styles.fab} ${styles.whatsapp}`}
                     aria-label="Order on WhatsApp"
                 >
-                    <FontAwesomeIcon icon={faWhatsapp} width={20} height={20} />
+                    <FontAwesomeIcon icon={faWhatsapp} width={18} height={18} aria-hidden="true" />
                     <span>WhatsApp</span>
                 </a>
             </div>
 
-            {/* Modal for selecting among multiple Phone or WhatsApp lines */}
+            {/* Accessible Multi-Line Contact Dialog */}
             {activeModal && (
-                <div style={{
-                    position: "fixed",
-                    top: 0, left: 0, right: 0, bottom: 0,
-                    backgroundColor: "rgba(0, 0, 0, 0.75)",
-                    backdropFilter: "blur(6px)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "20px",
-                    zIndex: 9999,
-                }}>
-                    <div style={{
-                        backgroundColor: "#161616",
-                        border: "1px solid #333",
-                        borderRadius: "20px",
-                        padding: "24px",
-                        maxWidth: "380px",
-                        width: "100%",
-                        boxShadow: "0 20px 40px rgba(0,0,0,0.6)",
-                    }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-                            <h3 style={{ fontSize: "17px", fontWeight: "800", color: activeModal === "phone" ? "#ff8c00" : "#25d366", margin: 0, display: "flex", alignItems: "center", gap: "8px" }}>
-                                <FontAwesomeIcon icon={activeModal === "phone" ? faPhone : faWhatsapp} />
-                                {activeModal === "phone" ? "Select Call Line" : "Select WhatsApp Line"}
-                            </h3>
-                            <button
-                                onClick={() => setActiveModal(null)}
-                                style={{ background: "none", border: "none", color: "#aaa", fontSize: "18px", cursor: "pointer", padding: "4px" }}
+                <div
+                    className={styles.modalBackdrop}
+                    onClick={() => setActiveModal(null)}
+                >
+                    <div
+                        ref={modalRef}
+                        className={styles.modalCard}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="floating-lines-modal-title"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className={styles.modalHeader}>
+                            <h2
+                                id="floating-lines-modal-title"
+                                className={`${styles.modalTitle} ${
+                                    activeModal === "phone" ? styles.modalTitlePhone : styles.modalTitleWa
+                                }`}
                             >
-                                <FontAwesomeIcon icon={faTimes} />
+                                <FontAwesomeIcon
+                                    icon={activeModal === "phone" ? faPhone : faWhatsapp}
+                                    width={16}
+                                    height={16}
+                                    aria-hidden="true"
+                                />
+                                <span>
+                                    {activeModal === "phone" ? "Select call line" : "Select WhatsApp line"}
+                                </span>
+                            </h2>
+                            <button
+                                type="button"
+                                onClick={() => setActiveModal(null)}
+                                className={styles.modalCloseBtn}
+                                aria-label="Close contact lines dialog"
+                            >
+                                <FontAwesomeIcon icon={faTimes} width={16} height={16} />
                             </button>
                         </div>
 
-                        <p style={{ fontSize: "13px", color: "#aaa", marginBottom: "16px" }}>
-                            Choose an available contact line to reach Burger Bhau:
+                        <p className={styles.modalLead}>
+                            Choose an available line to reach Burger Bhau Kothariya:
                         </p>
 
-                        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                        <div className={styles.lineList}>
                             {activeModal === "phone"
                                 ? phoneList.map((num, i) => (
                                       <a
-                                          key={i}
+                                          key={`${num}-${i}`}
                                           href={buildCallUrl(num)}
                                           onClick={() => setActiveModal(null)}
-                                          style={{
-                                              display: "flex",
-                                              alignItems: "center",
-                                              justifyContent: "space-between",
-                                              padding: "14px 16px",
-                                              backgroundColor: "#222",
-                                              border: "1px solid #333",
-                                              borderRadius: "12px",
-                                              color: "#fff",
-                                              textDecoration: "none",
-                                              fontWeight: "700",
-                                              fontSize: "15px",
-                                          }}
+                                          className={styles.lineOption}
                                       >
-                                          <span>{i === 0 ? "📞 Primary Line" : `📞 Line ${i + 1}`}</span>
-                                          <span style={{ color: "#ff8c00", fontSize: "14px" }}>+{num}</span>
+                                          <span className={styles.lineLabel}>
+                                              <FontAwesomeIcon icon={faPhone} width={14} height={14} aria-hidden="true" />
+                                              <span>{i === 0 ? "Primary Line" : `Counter Line ${i + 1}`}</span>
+                                          </span>
+                                          <span className={styles.lineNumPhone}>+{num.replace(/[^0-9]/g, "")}</span>
                                       </a>
                                   ))
                                 : whatsappList.map((num, i) => (
                                       <a
-                                          key={i}
-                                          href={buildWhatsAppUrl(cartItems, cartTotal, customerName, customerAddress, customerPhone, num)}
+                                          key={`${num}-${i}`}
+                                          href={buildWhatsAppUrl(
+                                              activeWaItems,
+                                              activeWaTotal,
+                                              hasMounted ? customerName : undefined,
+                                              hasMounted ? customerAddress : undefined,
+                                              hasMounted ? customerPhone : undefined,
+                                              num
+                                          )}
                                           target="_blank"
                                           rel="noopener noreferrer"
                                           onClick={() => setActiveModal(null)}
-                                          style={{
-                                              display: "flex",
-                                              alignItems: "center",
-                                              justifyContent: "space-between",
-                                              padding: "14px 16px",
-                                              backgroundColor: "rgba(37, 211, 102, 0.12)",
-                                              border: "1px solid #25d366",
-                                              borderRadius: "12px",
-                                              color: "#fff",
-                                              textDecoration: "none",
-                                              fontWeight: "700",
-                                              fontSize: "15px",
-                                          }}
+                                          className={`${styles.lineOption} ${styles.lineOptionWa}`}
                                       >
-                                          <span>{i === 0 ? "💬 Main WhatsApp" : `💬 WhatsApp Line ${i + 1}`}</span>
-                                          <span style={{ color: "#25d366", fontSize: "14px" }}>+{num}</span>
+                                          <span className={styles.lineLabel}>
+                                              <FontAwesomeIcon icon={faWhatsapp} width={16} height={16} aria-hidden="true" />
+                                              <span>{i === 0 ? "Main WhatsApp" : `WhatsApp Line ${i + 1}`}</span>
+                                          </span>
+                                          <span className={styles.lineNumWa}>+{num.replace(/[^0-9]/g, "")}</span>
                                       </a>
                                   ))}
                         </div>

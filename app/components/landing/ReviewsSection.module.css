@@ -1,4 +1,4 @@
-/* Hallmark · polish · app/components/landing/ReviewsSection · customer reviews */
+/* Vintage Mumbai / Irani Café customer reviews */
 
 @media (prefers-reduced-motion: reduce) {
   .section,
@@ -19,7 +19,6 @@
   margin: 0 auto;
 }
 
-/* ─── Header Block ─────────────────────────────────────── */
 .headBlock {
   display: flex;
   justify-content: space-between;
@@ -41,23 +40,23 @@
   padding: 4px 10px;
   background-color: var(--card);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-full);
-  font-size: 11.5px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: 10px;
 }
 
 .googleGIcon {
-  font-weight: 800;
-  color: var(--accent);
+  font-weight: 600;
+  color: var(--accent-ink);
   font-size: 13px;
 }
 
 .title {
-  font-family: var(--font-claude-serif), "Playfair Display", Georgia, serif;
+  font-family: var(--font-claude-serif), Georgia, serif;
   font-size: clamp(26px, 3.5vw, 36px);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   line-height: 1.15;
   margin: 0 0 6px 0;
@@ -65,8 +64,8 @@
 }
 
 .lead {
-  font-family: var(--font-claude-sans), "Inter", sans-serif;
-  font-size: 14.5px;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 15px;
   color: var(--muted);
   margin: 0;
   line-height: 1.45;
@@ -79,65 +78,58 @@
   flex-wrap: wrap;
 }
 
-.writeReviewBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 16px;
-  background-color: var(--accent);
-  color: var(--accent-text);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-full);
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  font-family: inherit;
-  transition: transform 140ms ease;
-}
-
-.writeReviewBtn:hover {
-  transform: translateY(-1px);
-}
-
-.writeReviewBtn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
+.writeReviewBtn,
 .mapsLinkBtn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 16px;
-  background-color: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-full);
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   font-family: inherit;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.writeReviewBtn {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
+}
+
+.writeReviewBtn:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.mapsLinkBtn {
+  background-color: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
 }
 
 .mapsLinkBtn:hover {
   background-color: var(--card-hover);
-  border-color: var(--accent);
+  border-color: var(--brass);
 }
 
-.mapsLinkBtn:focus-visible {
+.writeReviewBtn:focus-visible,
+.mapsLinkBtn:focus-visible,
+.readMoreBtn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* ─── Rating Summary Banner ────────────────────────────── */
 .ratingSummaryBar {
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 14px 20px;
   background-color: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   margin-bottom: 24px;
   flex-wrap: wrap;
@@ -145,9 +137,10 @@
 }
 
 .ratingBigNumber {
-  font-family: var(--font-claude-serif), "Playfair Display", Georgia, serif;
+  font-family: var(--font-claude-serif), Georgia, serif;
   font-size: 30px;
-  font-weight: 700;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
   line-height: 1;
 }
@@ -160,9 +153,10 @@
 }
 
 .reviewCountLabel {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--text-secondary);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .verifiedBadge {
@@ -171,13 +165,12 @@
   color: var(--muted);
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
-/* ─── Reviews Grid & Mobile Track ──────────────────────── */
 .reviewsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
 }
 
@@ -194,14 +187,15 @@
 
 .reviewCard {
   background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: var(--shadow-sm);
-  transition: transform 140ms ease, box-shadow 140ms ease;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
   position: relative;
 }
 
@@ -214,8 +208,8 @@
 }
 
 .reviewCard:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--brass);
+  box-shadow: var(--shadow-sm);
 }
 
 .cardTop {
@@ -237,25 +231,25 @@
   height: 36px;
   border-radius: var(--radius-full);
   background-color: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   border: 1px solid var(--accent-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
   flex-shrink: 0;
 }
 
 .reviewerName {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   line-height: 1.25;
 }
 
 .reviewDate {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -273,7 +267,7 @@
 }
 
 .reviewText {
-  font-family: var(--font-claude-sans), "Inter", sans-serif;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 14px;
   line-height: 1.55;
   color: var(--text-secondary);
@@ -283,23 +277,19 @@
 .readMoreBtn {
   background: none;
   border: none;
-  color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 700;
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  padding: 4px 0 0 0;
+  min-height: 44px;
+  padding: 8px 0 0 0;
   font-family: inherit;
   display: inline-block;
-  transition: color 140ms ease;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .readMoreBtn:hover {
-  color: var(--accent-hover);
-}
-
-.readMoreBtn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  color: var(--text);
 }
 
 .cardBottom {
@@ -312,30 +302,28 @@
 }
 
 .googleSourceTag {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
-/* ─── Soft Skeleton Loader ─────────────────────────────── */
 .skeletonContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
 }
 
 .skeletonCard {
   background-color: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 22px;
+  border-radius: var(--radius-md);
+  padding: 20px;
   min-height: 180px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  opacity: 0.6;
 }
 
 .skeletonLineTitle {

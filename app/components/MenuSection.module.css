@@ -1,45 +1,66 @@
-/* Hallmark · polish · app/components/MenuSection · menu section */
+/* MenuSection — Vintage Irani café ledger section */
 
 .section {
   margin-bottom: var(--space-4);
-  scroll-margin-top: 172px;
+  scroll-margin-top: 136px;
 }
 
 .sectionFirst {
-  padding-top: var(--space-2);
+  padding-top: 8px;
 }
 
 .titleRow {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 var(--space-2);
-  padding: 0 4px;
+  margin: 0 0 16px;
+  padding: 0 4px 8px;
+  border-bottom: 1px solid var(--border);
 }
 
 .title {
   font-size: 24px;
-  line-height: 1.15;
+  line-height: 1.2;
   display: flex;
   align-items: center;
   gap: 8px;
   color: var(--text);
   white-space: nowrap;
-  font-family: var(--font-claude-serif), 'Lora', Georgia, serif;
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
   font-weight: 500;
   letter-spacing: -0.015em;
 }
 
 .titleIcon {
-  color: var(--accent);
+  color: var(--accent-ink);
   display: inline-flex;
   align-items: center;
 }
 
 .rule {
+  position: relative;
   height: 1px;
   flex: 1;
-  background: var(--border);
+  background: var(--border-strong);
+}
+
+.rule::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--brass);
+  border-right: 1px solid var(--brass);
+}
+
+.countMeta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .list {
@@ -48,7 +69,6 @@
   gap: 12px;
 }
 
-/* Desktop: Multi-column responsive grid covering the screen */
 @media (min-width: 768px) {
   .list {
     display: grid;
@@ -64,13 +84,67 @@
 @media (min-width: 1120px) {
   .list {
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 16px;
   }
 }
 
-@media (min-width: 1600px) {
-  .list {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-  }
+.sectionOrderStrip {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sectionOrderCopy {
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.sectionOrderActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sectionCallLink,
+.sectionWaLink {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sectionCallLink {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.sectionCallLink:hover {
+  border-color: var(--brass);
+  color: var(--accent-ink);
+}
+
+.sectionWaLink {
+  background: var(--cafe-green);
+  color: var(--accent-text);
+  border: 1px solid var(--cafe-green);
+}
+
+.sectionWaLink:hover {
+  background: var(--cafe-green-dark);
+  border-color: var(--cafe-green-dark);
 }

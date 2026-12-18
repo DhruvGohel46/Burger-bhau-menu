@@ -312,9 +312,11 @@ try {
         'Disallow: /admin/ found in robots.txt'
     );
     assert(
-        robotsTxt.includes('Allow: /') && robotsTxt.includes('Sitemap: https://burgerbhaukothariya.in/sitemap.xml'),
-        'robots.txt allows root / and points to sitemap.xml',
-        'Missing Allow: / or Sitemap directive in robots.txt'
+        robotsTxt.includes('Allow: /') &&
+        robotsTxt.includes('OAI-SearchBot') &&
+        robotsTxt.includes('Sitemap: https://burgerbhaukothariya.in/sitemap.xml'),
+        'robots.txt allows root /, OAI-SearchBot, and points to sitemap.xml',
+        'Missing Allow: /, OAI-SearchBot, or Sitemap directive in robots.txt'
     );
 
     // ─── F13: Private Route Index Gating ───
@@ -377,7 +379,7 @@ try {
         'Menu cards render <img> with explicit width="76", height="76", and loading="lazy"',
         `Menu card img tag: ${menuCardImgMatch ? menuCardImgMatch[0] : 'None'}`
     );
-    const logoImgMatch = menuHtml.match(/<img[^>]+BURGER-BHAU-logo[^>]*>/);
+    const logoImgMatch = menuHtml.match(/<img[^>]+alt="Burger Bhau Logo"[^>]*>/);
     assert(
         Boolean(logoImgMatch) &&
         logoImgMatch[0].includes('width="36"') &&
@@ -416,6 +418,40 @@ try {
         }
         return count;
     }
+    const faqSchema = schemas.find(s => s['@type'] === 'FAQPage');
+    assert(
+        Boolean(faqSchema) && Array.isArray(faqSchema.mainEntity) && faqSchema.mainEntity.length >= 7,
+        `FAQPage JSON-LD contains all ${faqSchema?.mainEntity?.length || 0} crawlable Q&As`,
+        `FAQPage schema count: ${faqSchema?.mainEntity?.length || 0}`
+    );
+    if (faqSchema && Array.isArray(faqSchema.mainEntity)) {
+        const missingFaqInHtml = faqSchema.mainEntity.filter(q => {
+            const ans = q?.acceptedAnswer?.text || '';
+            return !indexHtml.includes(ans.slice(0, 60));
+        });
+        assert(
+            missingFaqInHtml.length === 0,
+            'Every FAQPage JSON-LD answer is rendered verbatim inside static out/index.html DOM',
+            `Missing in static HTML: ${missingFaqInHtml.map(x => x.name).join(', ')}`
+        );
+    }
+
+    assert(
+        !indexHtml.includes('Checking how close'),
+        'Static out/index.html contains zero geolocation placeholder text ("Checking how close")',
+        'Found placeholder text "Checking how close" in static out/index.html'
+    );
+    assert(
+        !indexHtml.includes('ai-content-declaration') && !menuHtml.includes('ai-content-declaration'),
+        'Removed redundant ai-content-declaration meta tag from static HTML',
+        'Found ai-content-declaration meta tag in static HTML'
+    );
+    assert(
+        fs.existsSync(path.join(rootDir, 'out', 'b677f9c9523428901a8f124645e77126.txt')),
+        'IndexNow verification key file exists cleanly in out/',
+        'IndexNow verification file missing from out/'
+    );
+
     const netlifyMatches = searchNetlifyApp(path.join(rootDir, 'out'));
     assert(
         netlifyMatches === 0,

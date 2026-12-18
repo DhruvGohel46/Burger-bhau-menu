@@ -1,4 +1,4 @@
-/* Hallmark · polish · app/visit/visit · visit page */
+/* Vintage Mumbai / Irani Cafe Visit Page Styles */
 
 @media (prefers-reduced-motion: reduce) {
   .page,
@@ -9,102 +9,235 @@
 }
 
 .page {
-  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
-  padding-bottom: calc(72px + var(--safe-bottom));
+  overflow-x: clip;
 }
 
 .header {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  border-top: 3px solid var(--brass);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-xs);
 }
 
 .headerInner {
-  max-width: 900px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .brandLink {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  overflow: hidden;
   text-decoration: none;
   color: inherit;
 }
 
 .brandImg {
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
 }
 
 .brandName {
-  font-family: var(--font-claude-serif), Georgia, serif;
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
   font-size: 18px;
   font-weight: 600;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .brandAccent {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .branchName {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
 }
 
-.menuLink {
+@media (max-width: 560px) {
+  .headerInner {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .brandImg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brandName {
+    font-size: 14px;
+  }
+
+  .branchName {
+    display: none;
+  }
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.navLink {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 6px 12px;
-  background: var(--card);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--bg);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text);
-  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
   font-size: 13px;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.navLink:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .navActions {
+    gap: 4px;
+  }
+
+  .navLink {
+    min-width: 44px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .navLink svg {
+    display: none !important;
+  }
 }
 
 .container {
-  max-width: 900px;
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 24px 16px 48px;
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
+/* Signboard Hero Plaque */
 .heroCard {
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.signboardHead {
+  position: relative;
+  background: var(--surface-board);
+  border-bottom: 2px solid var(--brass);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.signboardLabel {
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--brass-on-board);
+}
+
+.cornerTick,
+.cornerTickDark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.cornerTick {
+  border-color: var(--brass-on-board);
+}
+
+.cornerTickDark {
+  border-color: var(--brass);
+}
+
+.cornerTL {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+}
+
+.cornerTR {
+  top: 6px;
+  right: 6px;
+  border-width: 1px 1px 0 0;
+}
+
+.cornerBL {
+  bottom: 6px;
+  left: 6px;
+  border-width: 0 0 1px 1px;
+}
+
+.cornerBR {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 1px 1px 0;
+}
+
+.heroBody {
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: var(--shadow-xs);
 }
 
 .statusWrap {
-  margin-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .heroTitle {
-  font-family: var(--font-claude-serif), Georgia, serif;
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
   font-size: clamp(24px, 4vw, 36px);
   font-weight: 600;
   color: var(--text);
@@ -113,37 +246,40 @@
 }
 
 .heroSub {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
   font-size: 15px;
   color: var(--text-secondary);
-  line-height: 1.45;
+  line-height: 1.5;
   margin: 0;
+  max-width: 680px;
 }
 
 .actionRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   margin-top: 8px;
 }
 
 .primaryBtn,
 .secondaryBtn {
   flex: 1;
-  min-width: 160px;
-  height: 46px;
+  min-width: 180px;
+  min-height: 48px;
+  padding: 12px 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   border-radius: var(--radius-sm);
-  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  font-variant-numeric: tabular-nums;
   transition: background-color var(--duration-fast) var(--ease-out),
-              transform var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .primaryBtn {
@@ -154,6 +290,7 @@
 
 .primaryBtn:hover {
   background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .secondaryBtn {
@@ -163,13 +300,15 @@
 }
 
 .secondaryBtn:hover {
-  background: var(--card);
+  background: var(--card-hover);
 }
 
 .primaryBtn:focus-visible,
 .secondaryBtn:focus-visible,
-.menuLink:focus-visible,
-.actionPill:focus-visible,
+.navLink:focus-visible,
+.viewMenuCta:focus-visible,
+.popCard:focus-visible,
+.popularAllLink:focus-visible,
 .brandLink:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -182,7 +321,7 @@
   gap: 20px;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 780px) {
   .mapGrid {
     grid-template-columns: 1.1fr 0.9fr;
     gap: 24px;
@@ -190,34 +329,37 @@
 }
 
 .mapWrap {
-  min-height: 320px;
+  min-height: 360px;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--card);
+  box-shadow: var(--shadow-sm);
 }
 
 .iframe {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 320px;
+  min-height: 360px;
 }
 
 .detailsCard {
+  position: relative;
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
 }
 
 .cardSection {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .sectionHeader {
@@ -226,74 +368,119 @@
   gap: 8px;
 }
 
-.sectionHeader h3 {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+.sectionHeader h2 {
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text);
   margin: 0;
 }
 
 .sectionIcon {
-  color: var(--accent);
-  font-size: 14px;
+  color: var(--accent-ink);
+  font-size: 15px;
 }
 
 .address {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
+  font-size: 14px;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.55;
   font-style: normal;
   margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .landmark {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
+  font-size: 13px;
   color: var(--muted);
   margin: 0;
 }
 
-.hours {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
+.hoursTable {
+  width: 100%;
+  border-collapse: collapse;
   font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hourRow td {
+  padding: 5px 0;
+  border-bottom: 1px dotted var(--border);
+}
+
+.hourRow:last-child td {
+  border-bottom: none;
+}
+
+.dayCell {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.timeCell {
+  text-align: right;
   color: var(--text-secondary);
-  margin: 0;
 }
 
 .viewMenuCta {
   margin-top: auto;
+  min-height: 44px;
   padding: 10px 14px;
   background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  color: var(--accent);
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  color: var(--accent-ink);
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .viewMenuCta:hover {
   background: var(--card-hover);
+  border-color: var(--accent);
 }
 
 /* Popular Section */
 .popularSection {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+}
+
+.popularHeadRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .popularTitle {
-  font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: 20px;
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 22px;
   font-weight: 600;
   color: var(--text);
   margin: 0;
+}
+
+.popularAllLink {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.popularAllLink:hover {
+  text-decoration: underline;
 }
 
 .popularGrid {
@@ -305,22 +492,34 @@
 @media (min-width: 600px) {
   .popularGrid {
     grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
   }
 }
 
 .popCard {
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-xs);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.popCard:hover {
+  background: var(--card-hover);
+  border-color: var(--accent-border);
 }
 
 .popImgWrap {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
+  background: var(--bg-secondary);
 }
 
 .popImg {
@@ -328,15 +527,15 @@
 }
 
 .popInfo {
-  padding: 10px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .popName {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text);
   margin: 0;
@@ -344,8 +543,9 @@
 }
 
 .popPrice {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
 }

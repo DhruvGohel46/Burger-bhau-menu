@@ -34,11 +34,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
     metadataBase: new URL("https://burgerbhaukothariya.in"),
     title: {
-        default: 'Burger Bhau Kothariya | Burgers, Pizza & Fast Food in Rajkot',
-        template: '%s | Burger Bhau (Kothariya)',
+        default: 'Burger Bhau Kothariya | Pure Veg Burgers, Pizza in Rajkot',
+        template: '%s | Burger Bhau Kothariya',
     },
-    description: 'Order fresh handcrafted burgers, pizzas and sandwiches from Burger Bhau, Kothariya, Rajkot. See the full menu, prices and call or WhatsApp to order.',
-    applicationName: 'Burger Bhau (Kothariya)',
+    description: '100% pure veg burgers, 7-inch pizzas, loaded fries & sandwiches in Kothariya, Rajkot. Open daily 11 AM to 11 PM. Order on WhatsApp, call or pick up.',
+    applicationName: 'Burger Bhau Kothariya',
     manifest: '/site.webmanifest',
     robots: {
         index: true,
@@ -50,9 +50,6 @@ export const metadata: Metadata = {
             'max-image-preview': 'large',
             'max-snippet': -1,
         },
-    },
-    other: {
-        'ai-content-declaration': '100% Pure Vegetarian Restaurant in Rajkot, Gujarat',
     },
     icons: {
         icon: [
@@ -73,7 +70,7 @@ export const metadata: Metadata = {
                 url: '/og-image.jpg',
                 width: 1200,
                 height: 630,
-                alt: 'Burger Bhau (Kothariya, Rajkot) - Fresh Burgers, Pizza & Fast Food',
+                alt: 'Burger Bhau Kothariya - Pure Veg Burgers, Pizza & Fast Food in Rajkot',
             },
         ],
         type: 'website',
@@ -84,14 +81,9 @@ export const metadata: Metadata = {
     },
 };
 
-// Inline script to set light theme and protect against Webpack HMR / React removeChild race conditions
-const themeScript = `
+// Inline script to protect against Webpack HMR / React removeChild race conditions
+const domSafetyScript = `
 (function(){
-  try {
-    document.documentElement.classList.remove('dark');
-    localStorage.setItem('bb-theme', 'light');
-  } catch(e) {}
-
   if (typeof window !== 'undefined' && typeof Node !== 'undefined') {
     var origRemoveChild = Node.prototype.removeChild;
     Node.prototype.removeChild = function(child) {
@@ -124,13 +116,13 @@ import AnalyticsScript from '@/app/components/AnalyticsScript';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en-IN" className={`${lora.variable} ${inter.variable}`} suppressHydrationWarning>
+        <html lang="en-IN" className={`${lora.variable} ${inter.variable}`}>
             <head>
                 <link rel="ard" href="/.well-known/ard.json" type="application/json" />
                 <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context Summary" />
                 <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full LLM Knowledge Catalog" />
                 <script
-                    dangerouslySetInnerHTML={{ __html: themeScript }}
+                    dangerouslySetInnerHTML={{ __html: domSafetyScript }}
                 />
             </head>
             <body>

@@ -1,4 +1,4 @@
-/* Hallmark · polish · app/components/GalleryClient · gallery client */
+/* Vintage Mumbai / Irani Cafe Gallery Styles */
 
 @media (prefers-reduced-motion: reduce) {
   .main,
@@ -9,30 +9,106 @@
 }
 
 .main {
-  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg);
   color: var(--text);
-  padding-bottom: 96px;
   position: relative;
+  overflow-x: clip;
 }
 
 .container {
+  flex: 1;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px 16px 48px;
+  padding: 24px 16px calc(96px + var(--safe-bottom));
 }
 
 @media (min-width: 640px) {
   .container {
-    padding: 32px 24px 64px;
+    padding: 32px 24px calc(96px + var(--safe-bottom));
   }
+}
+
+.heroSignboard {
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.signboardTop {
+  position: relative;
+  background-color: var(--surface-board);
+  border-bottom: 2px solid var(--brass);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.signboardLabel {
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--brass-on-board);
+}
+
+.cornerTick {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--brass-on-board);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.cornerTL {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+}
+
+.cornerTR {
+  top: 6px;
+  right: 6px;
+  border-width: 1px 1px 0 0;
+}
+
+.photoCountBadge {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
 }
 
 .titleHeader {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
-  margin-bottom: 24px;
+  padding: 20px;
+}
+
+.titleBlock {
+  flex: 1;
+  min-width: 0;
+}
+
+.titleTopRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 .backBtn {
@@ -41,19 +117,21 @@
   border-radius: var(--radius-full);
   background-color: var(--card);
   border: 1px solid var(--border-strong);
-  color: var(--accent);
+  color: var(--accent-ink);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
   text-decoration: none;
   flex-shrink: 0;
-  transition: transform 140ms ease;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
   box-shadow: var(--shadow-xs);
 }
 
 .backBtn:hover {
-  transform: translateX(-2px);
+  background-color: var(--card-hover);
+  border-color: var(--accent);
 }
 
 .backBtn:focus-visible {
@@ -62,22 +140,23 @@
 }
 
 .pageTitle {
-  font-family: var(--font-claude-serif), "Playfair Display", Georgia, serif;
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
   font-size: clamp(24px, 4vw, 32px);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .pageSub {
-  font-size: 13.5px;
-  color: var(--muted);
-  margin: 4px 0 0 0;
-  line-height: 1.45;
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 6px 0 0 0;
+  line-height: 1.5;
+  max-width: 640px;
 }
 
-/* ─── Filter Pills ──────────────────────────────────────── */
+/* Filter Pills */
 .pillsRow {
   display: flex;
   gap: 8px;
@@ -91,22 +170,26 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 10px 16px;
   border-radius: var(--radius-full);
   background-color: var(--card);
   border: 1px solid var(--border-strong);
   color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   font-family: inherit;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .pill:hover {
   background-color: var(--card-hover);
   border-color: var(--accent);
+  color: var(--text);
 }
 
 .pill:focus-visible {
@@ -115,24 +198,30 @@
 }
 
 .pillIcon {
-  color: var(--accent);
-  font-size: 13px;
+  color: var(--accent-ink);
+  font-size: 14px;
 }
 
 .pillActive {
   background-color: var(--accent);
   color: var(--accent-text);
   border-color: var(--accent);
+  font-weight: 600;
+}
+
+.pillActive:hover {
+  background-color: var(--accent-hover);
+  color: var(--accent-text);
 }
 
 .pillActive .pillIcon {
   color: var(--accent-text);
 }
 
-/* ─── Photo Grid ────────────────────────────────────────── */
+/* Photo Grid */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 16px;
 }
 
@@ -143,18 +232,27 @@
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  font: inherit;
+  color: inherit;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: transform 140ms ease, box-shadow 140ms ease;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
   position: relative;
 }
 
 .card:hover {
-  transform: translateY(-2px);
+  background-color: var(--card-hover);
+  border-color: var(--accent-border);
   box-shadow: var(--shadow-md);
 }
 
@@ -166,64 +264,80 @@
 .imageWrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
 }
 
 .img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 140ms ease;
+  object-position: center top;
 }
 
-.card:hover .img {
-  transform: scale(1.02);
-}
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  background: var(--overlay-dark);
-  opacity: 0;
+.cardBody {
+  padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 16px;
-  color: var(--accent-text);
-  transition: opacity 140ms ease;
-}
-
-.card:hover .overlay {
-  opacity: 1;
+  gap: 6px;
+  flex: 1;
 }
 
 .categoryBadge {
   align-self: flex-start;
   padding: 3px 8px;
   border-radius: var(--radius-xs);
-  background-color: var(--accent);
-  color: var(--accent-text);
-  font-size: 11px;
+  background-color: var(--cafe-green-soft);
+  border: 1px solid rgba(30, 77, 59, 0.25);
+  color: var(--cafe-green);
+  font-size: 12px;
   font-weight: 600;
-  margin-bottom: 6px;
+  line-height: 1.3;
 }
 
 .cardTitle {
-  font-size: 14px;
-  font-weight: 700;
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
   margin: 0;
-  color: var(--accent-text);
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.cardCaption {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.45;
 }
 
 .empty {
   text-align: center;
-  padding: 64px 16px;
-  color: var(--muted);
+  padding: 48px 20px;
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
 }
 
-/* ─── Lightbox Modal ────────────────────────────────────── */
+.emptyTitle {
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 8px 0;
+}
+
+.emptySub {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Lightbox Modal */
 .lightboxBackdrop {
   position: fixed;
   inset: 0;
@@ -233,24 +347,41 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  backdrop-filter: blur(8px);
 }
 
 .lightboxContent {
   position: relative;
-  max-width: 900px;
+  max-width: 880px;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 10px;
+  outline: none;
+}
+
+.lightboxTopBar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.counter {
+  padding: 6px 12px;
+  border-radius: var(--radius-xs);
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
 
 .lightboxClose {
-  position: absolute;
-  top: -44px;
-  right: 0;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-full);
   background-color: var(--card);
   border: 1px solid var(--border-strong);
@@ -260,11 +391,26 @@
   justify-content: center;
   cursor: pointer;
   font-size: 16px;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.lightboxClose:hover {
+  background-color: var(--card-hover);
+  border-color: var(--accent);
 }
 
 .lightboxClose:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.lightboxStage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .lightboxNavLeft,
@@ -284,14 +430,23 @@
   cursor: pointer;
   z-index: 10;
   font-size: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .lightboxNavLeft {
-  left: -20px;
+  left: 8px;
 }
 
 .lightboxNavRight {
-  right: -20px;
+  right: 8px;
+}
+
+.lightboxNavLeft:hover,
+.lightboxNavRight:hover {
+  background-color: var(--card-hover);
+  border-color: var(--accent);
 }
 
 .lightboxNavLeft:focus-visible,
@@ -302,7 +457,7 @@
 
 .lightboxImageFrame {
   width: 100%;
-  max-height: 70vh;
+  max-height: 64vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -313,18 +468,18 @@
 }
 
 .lightboxImg {
+  display: block;
   max-width: 100%;
-  max-height: 70vh;
+  max-height: 64vh;
   object-fit: contain;
 }
 
 .lightboxMeta {
   width: 100%;
-  margin-top: 12px;
-  padding: 14px 18px;
+  padding: 16px 20px;
   background-color: var(--card);
   border-radius: var(--radius-md);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   color: var(--text);
 }
 
@@ -335,21 +490,17 @@
   margin-bottom: 6px;
 }
 
-.counter {
-  font-size: 12px;
-  color: var(--muted);
-}
-
 .lightboxTitle {
-  font-size: 16px;
-  font-weight: 700;
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
   margin: 0;
   color: var(--text);
 }
 
 .lightboxCaption {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-secondary);
   margin: 4px 0 0 0;
-  line-height: 1.45;
+  line-height: 1.5;
 }

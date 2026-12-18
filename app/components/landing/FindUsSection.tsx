@@ -8,10 +8,12 @@ import {
     faPhone,
     faDiamondTurnRight,
     faSquareParking,
+    faMoon,
 } from "@fortawesome/free-solid-svg-icons";
 import {
     STORE,
     formatTimeStr,
+    getIstParts,
     getTodayIstDateStr,
     getActiveSpecialHours,
 } from "@/app/data/storeConfig";
@@ -37,19 +39,24 @@ export default function FindUsSection() {
     const hasTrackedRef = useRef(false);
     const distanceInfo = useStoreDistance();
 
-    const [specialHours, setSpecialHours] = useState<SpecialHoursConfig | SpecialHoursConfig[] | null>(() => {
-        if (typeof window !== "undefined") {
-            try {
-                const stored = localStorage.getItem("bb_admin_special_hours");
-                return stored ? JSON.parse(stored) : null;
-            } catch {
-                return null;
-            }
-        }
-        return null;
-    });
+    const [specialHours, setSpecialHours] = useState<SpecialHoursConfig | SpecialHoursConfig[] | null>(null);
+    const [todayKey, setTodayKey] = useState<string>("");
+    const [todayDateStr, setTodayDateStr] = useState<string>("");
 
     useEffect(() => {
+        const istNow = getIstParts(new Date());
+        setTodayKey(istNow.weekday);
+        setTodayDateStr(getTodayIstDateStr());
+
+        try {
+            const stored = localStorage.getItem("bb_admin_special_hours");
+            if (stored) {
+                setSpecialHours(JSON.parse(stored));
+            }
+        } catch {
+            // ignore
+        }
+
         async function fetchSpecialHours() {
             try {
                 const { data } = await supabase
@@ -88,7 +95,6 @@ export default function FindUsSection() {
         };
     }, []);
 
-    // Track scroll to Find Us section once
     useEffect(() => {
         const el = sectionRef.current;
         if (!el || typeof IntersectionObserver === "undefined") return;
@@ -107,15 +113,7 @@ export default function FindUsSection() {
         return () => observer.disconnect();
     }, []);
 
-    const todayKey = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Kolkata",
-        weekday: "long",
-    })
-        .format(new Date())
-        .toLowerCase();
-
-    const todayDateStr = getTodayIstDateStr();
-    const todaySpecial = getActiveSpecialHours(todayDateStr, specialHours);
+    const todaySpecial = todayDateStr ? getActiveSpecialHours(todayDateStr, specialHours) : null;
 
     return (
         <section
@@ -125,7 +123,6 @@ export default function FindUsSection() {
             aria-labelledby="find-us-heading"
         >
             <div className={styles.container}>
-                {/* Header */}
                 <div className={styles.headBlock}>
                     <h2 id="find-us-heading" className={styles.title}>
                         Visit us in Kothariya
@@ -144,17 +141,18 @@ export default function FindUsSection() {
                     )}
                     {distanceInfo && (
                         <div className={styles.liveDistanceBadge}>
-                            <span className={styles.pulseDot} aria-hidden="true" />
+                            <FontAwesomeIcon icon={faLocationDot} className={styles.liveDistanceIcon} aria-hidden="true" />
                             <span className={styles.liveDistanceText}>
                                 You are currently <strong>{distanceInfo.distanceText}</strong> away from Burger Bhau
-                                {distanceInfo.walkText && <span className={styles.walkSub}> · ~{distanceInfo.walkText} walk</span>}
+                                {distanceInfo.walkText && (
+                                    <span className={styles.walkSub}>, ~{distanceInfo.walkText} walk</span>
+                                )}
                             </span>
                         </div>
                     )}
                 </div>
 
                 <div className={styles.grid}>
-                    {/* Left: Map */}
                     <div className={styles.mapCard}>
                         <iframe
                             src={STORE.mapsEmbedUrl}
@@ -169,9 +167,7 @@ export default function FindUsSection() {
                         />
                     </div>
 
-                    {/* Right: Info, Address, Hours */}
                     <div className={styles.infoCol}>
-                        {/* Address Block */}
                         <div className={styles.card}>
                             <div className={styles.cardHeader}>
                                 <div className={styles.iconCircle} aria-hidden="true">
@@ -181,17 +177,17 @@ export default function FindUsSection() {
                                     <h3 className={styles.cardTitle}>Store Address</h3>
                                     {distanceInfo && (
                                         <span className={styles.distanceChip}>
-                                            📍 {distanceInfo.distanceText} away {distanceInfo.walkText && `(~${distanceInfo.walkText} walk)`}
+                                            {distanceInfo.distanceText} away{distanceInfo.walkText ? `, ~${distanceInfo.walkText} walk` : ""}
                                         </span>
                                     )}
                                 </div>
                             </div>
                             <address className={styles.addressText}>
-                                <strong>{STORE.name} ({STORE.branch})</strong>
+                                <strong>{STORE.name}</strong>
                                 <br />
                                 {STORE.address.street}
                                 <br />
-                                {STORE.address.city}, {STORE.address.state} ({STORE.address.postalCode})
+                                {STORE.address.city}, {STORE.address.state} {STORE.address.postalCode}
                             </address>
 
                             <div className={styles.phoneBlock}>
@@ -210,7 +206,7 @@ export default function FindUsSection() {
 
                             {STORE.visitNote && (
                                 <div className={styles.visitNote}>
-                                    <FontAwesomeIcon icon={faSquareParking} className={styles.noteIcon} />
+                                    <FontAwesomeIcon icon={faSquareParking} className={styles.noteIcon} aria-hidden="true" />
                                     <span>{STORE.visitNote}</span>
                                 </div>
                             )}
@@ -223,7 +219,7 @@ export default function FindUsSection() {
                                     onClick={() => trackEvent("directions_click", { source: "find_us_card" })}
                                     className={styles.primaryBtn}
                                 >
-                                    <FontAwesomeIcon icon={faDiamondTurnRight} />
+                                    <FontAwesomeIcon icon={faDiamondTurnRight} aria-hidden="true" />
                                     <span>Get Directions</span>
                                 </a>
                                 <a
@@ -231,13 +227,12 @@ export default function FindUsSection() {
                                     onClick={() => trackEvent("call_click", { source: "find_us_card" })}
                                     className={styles.secondaryBtn}
                                 >
-                                    <FontAwesomeIcon icon={faPhone} />
+                                    <FontAwesomeIcon icon={faPhone} aria-hidden="true" />
                                     <span>Call Store</span>
                                 </a>
                             </div>
                         </div>
 
-                        {/* Opening Hours Block */}
                         <div className={styles.card}>
                             <div className={styles.cardHeaderWithBadge}>
                                 <div className={styles.cardHeaderLeft}>
@@ -253,7 +248,7 @@ export default function FindUsSection() {
                                 <tbody>
                                     {DAY_ORDER.map(({ key, label }) => {
                                         const dayHours = STORE.hours[key];
-                                        const isToday = key === todayKey;
+                                        const isToday = Boolean(todayKey) && key === todayKey;
                                         let timeDisplay = "Closed";
                                         let isDaySpecial = false;
 
@@ -288,13 +283,20 @@ export default function FindUsSection() {
                                 </tbody>
                             </table>
 
-                            {todaySpecial && (
+                            {todaySpecial ? (
                                 <div className={styles.specialNotice}>
-                                    <span className={styles.specialNoticeIcon} aria-hidden="true">🌙</span>
+                                    <FontAwesomeIcon icon={faMoon} className={styles.specialNoticeIcon} aria-hidden="true" />
                                     <span>
                                         <strong>Special Late Night Active Today:</strong> Open until{" "}
                                         <strong>{formatTimeStr(todaySpecial.close_time)}</strong>
-                                        {todaySpecial.label ? ` · ${todaySpecial.label}` : ""}
+                                        {todaySpecial.label ? ` — ${todaySpecial.label}` : ""}
+                                    </span>
+                                </div>
+                            ) : (
+                                <div className={styles.visitNote} style={{ marginTop: "14px", marginBottom: 0 }}>
+                                    <FontAwesomeIcon icon={faMoon} className={styles.noteIcon} aria-hidden="true" />
+                                    <span>
+                                        Open all 7 days. Festival late-night hours: Navratri till 2:00 AM, Diwali till 1:00 AM, and later depending on customers.
                                     </span>
                                 </div>
                             )}

@@ -41,8 +41,8 @@ export default function GlobalItemPreview() {
         }
     }, [previewItem]);
 
-    const isExtrasAllowed = 
-        previewItem?.category?.toLowerCase() === "burger" || 
+    const isExtrasAllowed =
+        previewItem?.category?.toLowerCase() === "burger" ||
         previewItem?.category?.toLowerCase() === "sandwich";
     const allowedExtras = isExtrasAllowed ? globalExtras : [];
 
@@ -64,12 +64,21 @@ export default function GlobalItemPreview() {
             extras: selection.extras,
         });
 
+        const rawImage = previewItem.image ? previewItem.image.trim() : "";
+        const validImage =
+            rawImage !== "" &&
+            !rawImage.startsWith("/logo-") &&
+            rawImage !== "/BURGER-BHAU-logo.webp" &&
+            !rawImage.startsWith("/productimage/")
+                ? rawImage
+                : "";
+
         addItem({
             id: lineId,
             itemId: previewItem.id,
             name: previewItem.name,
             price: basePrice + extrasTotal,
-            image: previewItem.image,
+            image: validImage,
             variantLabel: vLabel,
             extras: selectedExtras,
         });

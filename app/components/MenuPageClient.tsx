@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
+import { STORE } from "@/app/data/storeConfig";
 import { getDynamicCategories, getDynamicMenuItems, MenuItem, MenuCategory } from "@/app/data/menu";
 import Header from "@/app/components/Header";
 import CategoryNav from "@/app/components/CategoryNav";
@@ -10,6 +11,7 @@ import FloatingCartBar from "@/app/components/FloatingCartBar";
 import FloatingActions from "@/app/components/FloatingActions";
 import CartDrawer from "@/app/components/CartDrawer";
 import GlobalItemPreview from "@/app/components/GlobalItemPreview";
+import PureVegStamp from "@/app/components/PureVegStamp";
 import styles from "@/app/page.module.css";
 import { useCartStore } from "@/app/store/cartStore";
 import StoreStatusBadge from "@/app/components/StoreStatusBadge";
@@ -26,8 +28,6 @@ export default function MenuPageClient({
 }) {
     const isCartOpen = useCartStore((s) => s.isCartOpen);
     const setIsCartOpen = useCartStore((s) => s.setIsCartOpen);
-    const isOrderSummaryOpen = useCartStore((s) => s.isOrderSummaryOpen);
-    const setIsOrderSummaryOpen = useCartStore((s) => s.setIsOrderSummaryOpen);
     const previewItem = useCartStore((s) => s.previewItem);
     const setPreviewItem = useCartStore((s) => s.setPreviewItem);
 
@@ -47,7 +47,7 @@ export default function MenuPageClient({
                 const items = await getDynamicMenuItems();
                 if (cats && cats.length > 0) setAllCategories(cats);
                 if (items && items.length > 0) setAllItems(items);
-            } catch (e) {
+            } catch {
                 // Ignore refresh errors, initial static items are already rendered
             }
         }
@@ -56,29 +56,30 @@ export default function MenuPageClient({
 
     // Handle Mobile Hardware Back Button safely without triggering programmatic router conflicts
     useEffect(() => {
-        const isAnyOpen = isCartOpen || isOrderSummaryOpen || !!previewItem;
+        const isAnyOpen = isCartOpen || !!previewItem;
         if (isAnyOpen && !lastOverlayRef.current) {
             try {
                 window.history.pushState({ overlay: true }, "");
-            } catch (e) {}
+            } catch {
+                // Ignore history error in restricted environments
+            }
             lastOverlayRef.current = true;
         } else if (!isAnyOpen) {
             lastOverlayRef.current = false;
         }
-    }, [isCartOpen, isOrderSummaryOpen, previewItem]);
+    }, [isCartOpen, previewItem]);
 
     // Listener for hardware back button popstate
     useEffect(() => {
         const handlePopState = () => {
             setIsCartOpen(false);
-            setIsOrderSummaryOpen(false);
             setPreviewItem(null);
             lastOverlayRef.current = false;
         };
 
         window.addEventListener("popstate", handlePopState);
         return () => window.removeEventListener("popstate", handlePopState);
-    }, [setIsCartOpen, setIsOrderSummaryOpen, setPreviewItem]);
+    }, [setIsCartOpen, setPreviewItem]);
 
     // Filter items based on Search Query
     const filteredItems = allItems.filter((item) => {
@@ -117,10 +118,15 @@ export default function MenuPageClient({
 
     return (
         <main className={styles.main}>
-            {/* Fixed Top Stack (Header + Categories + Search & Gallery) */}
+            {/* Fixed Top Stack (Header + Categories only) */}
             <div className={styles.topFixedStack}>
                 <Header />
                 <CategoryNav categories={activeCategories} />
+            </div>
+
+            {/* Main Content */}
+            <div className={styles.content}>
+                {/* Search & Gallery Controls */}
                 <div className={styles.searchFixedWrap}>
                     <div className={styles.searchRow}>
                         <div className={styles.searchBox}>
@@ -155,52 +161,67 @@ export default function MenuPageClient({
                             className={styles.galleryBtn}
                             aria-label="Explore Photo Gallery"
                         >
-                            <div className={styles.galleryIconWrap}>
+                            <span className={styles.galleryIconWrap} aria-hidden="true">
                                 <FontAwesomeIcon icon={faCamera} />
-                            </div>
+                            </span>
                             <span className={styles.galleryText}>Gallery</span>
                         </Link>
                     </div>
                 </div>
-            </div>
 
-            {/* Main Content */}
-            <div className={styles.content}>
-                {/* Store Context & Breadcrumb Banner */}
+                {/* Store Context & Signboard Banner */}
                 <div className={styles.menuHeroBanner}>
-                    <div className={styles.menuBreadcrumbRow}>
-                        <nav aria-label="Breadcrumb" className={styles.breadcrumbNav}>
-                            <Link href="/" className={styles.breadcrumbHome}>
-                                Home
-                            </Link>
-                            <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
-                            <span className={styles.breadcrumbCurrent}>Full Menu</span>
-                        </nav>
-                        <StoreStatusBadge />
+                    <div className={styles.menuSignboardTop}>
+                        <span className={`${styles.cornerTick} ${styles.cornerTL}`} aria-hidden="true" />
+                        <span className={`${styles.cornerTick} ${styles.cornerTR}`} aria-hidden="true" />
+                        <div className={styles.signboardTopInner}>
+                            <span className={styles.signboardLabel}>Kothariya Parlour Kitchen Ledger</span>
+                            <PureVegStamp variant="compact" onBoard />
+                        </div>
                     </div>
-                    <div className={styles.menuHeroText}>
-                        <h1 className={styles.menuHeroTitle}>Our Kitchen Menu</h1>
-                        <p className={styles.menuHeroLead}>
-                            Fresh street-style burgers, cheese burst pizzas, loaded fries, and grilled sandwiches. 100% Pure Vegetarian in Kothariya, Rajkot.
-                        </p>
-                        <div className={styles.menuHeroBadges}>
-                            <span className={styles.menuHeroBadge}>
-                                <span className={styles.menuHeroBadgeDot} /> 100% Pure Veg
-                            </span>
-                            <span className={styles.menuHeroBadge}>
-                                <span className={styles.menuHeroBadgeDot} /> Made Fresh on Order
-                            </span>
-                            <span className={styles.menuHeroBadge}>
-                                <span className={styles.menuHeroBadgeDot} /> Besides Axis Bank, Rolex Road
-                            </span>
+                    <div className={styles.menuHeroBody}>
+                        <div className={styles.menuBreadcrumbRow}>
+                            <nav aria-label="Breadcrumb" className={styles.breadcrumbNav}>
+                                <Link href="/" className={styles.breadcrumbHome}>
+                                    Home
+                                </Link>
+                                <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
+                                <span className={styles.breadcrumbCurrent}>Full Menu</span>
+                            </nav>
+                            <StoreStatusBadge />
+                        </div>
+                        <div className={styles.menuHeroText}>
+                            <div className={styles.menuHeroTitleRow}>
+                                <h1 className={styles.menuHeroTitle}>Our Kitchen Menu</h1>
+                                <span className={styles.menuHeroCount}>{allItems.length} pure veg items</span>
+                            </div>
+                            <p className={styles.menuHeroLead}>
+                                100% Pure Vegetarian street-style burgers, 7-inch pizzas, loaded fries, grilled sandwiches, and garlic bread prepared fresh on order at Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot 360004. Open daily 11:00 AM to 11:00 PM IST.
+                            </p>
+                            <div className={styles.menuHeroBadges}>
+                                <span className={styles.menuHeroBadge}>Made Fresh on Order</span>
+                                <span className={styles.menuHeroBadge}>Last updated: {STORE.menuLastUpdated}</span>
+                                <span className={styles.menuHeroBadge}>Call +91 95589 41555</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 {groupedItems.length === 0 ? (
-                    <div style={{ padding: "64px 16px", textAlign: "center", color: "var(--muted)" }}>
-                        <h3 style={{ fontSize: "18px", fontWeight: "500", color: "var(--text)", marginBottom: "8px" }}>No items found</h3>
-                        <p style={{ fontSize: "14px", color: "var(--text-secondary)" }}>Try searching for another item on the menu.</p>
+                    <div className={styles.emptySearch}>
+                        <h2 className={styles.emptySearchTitle}>No items found</h2>
+                        <p className={styles.emptySearchText}>
+                            Try searching for another dish on the menu.
+                        </p>
+                        {searchQuery && (
+                            <button
+                                type="button"
+                                onClick={() => setSearchQuery("")}
+                                className={styles.emptySearchBtn}
+                            >
+                                Reset search
+                            </button>
+                        )}
                     </div>
                 ) : (
                     groupedItems.map((group, index) => (
@@ -208,32 +229,23 @@ export default function MenuPageClient({
                     ))
                 )}
 
-                {/* Homepage Featured Photo Gallery Teaser */}
-                <div className={styles.galleryTeaser}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+                {/* Featured Photo Gallery Teaser */}
+                <section className={styles.galleryTeaser} aria-labelledby="menu-gallery-teaser-heading">
+                    <div className={styles.galleryTeaserInner}>
                         <div>
-                            <h3 style={{
-                                fontSize: "20px",
-                                fontWeight: "500",
-                                color: "var(--text)",
-                                margin: 0,
-                                fontFamily: "var(--font-claude-serif), Georgia, serif",
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "8px",
-                            }}>
-                                <FontAwesomeIcon icon={faCamera} style={{ fontSize: "18px", color: "var(--accent)" }} />
+                            <h2 id="menu-gallery-teaser-heading" className={styles.galleryTeaserTitle}>
+                                <FontAwesomeIcon icon={faCamera} className={styles.galleryTeaserIcon} aria-hidden="true" />
                                 <span>Photo Gallery</span>
-                            </h3>
-                            <p style={{ fontSize: "13px", color: "var(--text-secondary)", margin: "4px 0 0 0", fontFamily: "var(--font-claude-sans), Inter, sans-serif" }}>
+                            </h2>
+                            <p className={styles.galleryTeaserLead}>
                                 Real photos of our burgers, kitchen and store in Kothariya
                             </p>
                         </div>
-                        <Link href="/gallery/" style={{ fontSize: "14px", fontWeight: "500", color: "var(--accent-text)", textDecoration: "none", padding: "8px 16px", backgroundColor: "var(--accent)", borderRadius: "8px", whiteSpace: "nowrap" }}>
+                        <Link href="/gallery/" className={styles.galleryTeaserBtn}>
                             Explore Gallery
                         </Link>
                     </div>
-                </div>
+                </section>
             </div>
 
             {/* Connected Store Footer */}

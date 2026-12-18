@@ -34,7 +34,6 @@ export function buildCartLineId({
 type CartState = {
     cartItems: CartItem[];
     isCartOpen: boolean;
-    isOrderSummaryOpen: boolean;
     customerName: string;
     customerAddress: string;
     customerPhone: string;
@@ -49,7 +48,6 @@ type CartState = {
     setCustomerPhone: (phone: string) => void;
 
     setIsCartOpen: (isOpen: boolean) => void;
-    setIsOrderSummaryOpen: (isOpen: boolean) => void;
     previewItem: MenuItem | null;
     setPreviewItem: (item: MenuItem | null) => void;
 };
@@ -59,7 +57,6 @@ export const useCartStore = create<CartState>()(
         (set, get) => ({
             cartItems: [],
             isCartOpen: false,
-            isOrderSummaryOpen: false,
             customerName: "",
             customerAddress: "",
             customerPhone: "",
@@ -112,7 +109,7 @@ export const useCartStore = create<CartState>()(
             },
 
             clearCart: () => {
-                set({ cartItems: [], isCartOpen: false, isOrderSummaryOpen: false });
+                set({ cartItems: [], isCartOpen: false });
             },
 
             setCustomerName: (name) => set({ customerName: name }),
@@ -120,17 +117,16 @@ export const useCartStore = create<CartState>()(
             setCustomerPhone: (phone) => set({ customerPhone: phone }),
 
             setIsCartOpen: (isOpen) => set({ isCartOpen: isOpen }),
-            setIsOrderSummaryOpen: (isOpen) => set({ isOrderSummaryOpen: isOpen }),
             setPreviewItem: (item) => set({ previewItem: item }),
         }),
         {
             name: "burgerBhauCart",
             storage: createJSONStorage(() => localStorage),
-            partialize: (state) => ({ 
-                cartItems: state.cartItems, 
-                customerName: state.customerName, 
+            partialize: (state) => ({
+                cartItems: state.cartItems,
+                customerName: state.customerName,
                 customerAddress: state.customerAddress,
-                customerPhone: state.customerPhone
+                customerPhone: state.customerPhone,
             }),
         }
     )

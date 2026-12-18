@@ -3,8 +3,18 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+    faArrowLeft,
+    faBoxOpen,
+    faRightFromBracket,
+    faShieldHalved,
+    faUtensils,
+} from "@fortawesome/free-solid-svg-icons";
 import { useAuthStore } from "@/store/authStore";
 import { supabase } from "@/lib/supabase";
+import LandingFooter from "@/app/components/landing/LandingFooter";
+import styles from "@/app/components/AuthCard.module.css";
 
 export default function ProfilePage() {
     const router = useRouter();
@@ -13,7 +23,6 @@ export default function ProfilePage() {
     const [name, setName] = useState("");
     const [phone, setPhone] = useState("");
 
-    // Structured Address Fields
     const [houseFlat, setHouseFlat] = useState("");
     const [area, setArea] = useState("");
     const [landmark, setLandmark] = useState("");
@@ -79,7 +88,7 @@ export default function ProfilePage() {
                         pincode,
                     });
                 }
-                setMsg({ type: "success", text: "Profile and delivery address updated successfully!" });
+                setMsg({ type: "success", text: "Profile and delivery address updated." });
             }
         } catch (err: any) {
             setMsg({ type: "error", text: err?.message || "Failed to update profile." });
@@ -90,224 +99,204 @@ export default function ProfilePage() {
 
     if (isLoading || !user) {
         return (
-            <div style={{ minHeight: "100vh", backgroundColor: "#F0E8C7", color: "#060504", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <p>Loading profile...</p>
-            </div>
+            <main className={styles.loadingState}>
+                <div className={styles.card}>
+                    <h1 className={styles.cardTitle}>Loading Account Profile</h1>
+                    <p className={styles.loadingText}>
+                        Checking your account session at Burger Bhau.
+                    </p>
+                </div>
+            </main>
         );
     }
 
+    const msgId = msg ? "profile-feedback-msg" : undefined;
+
     return (
-        <div style={{
-            minHeight: "100vh",
-            backgroundColor: "#F0E8C7",
-            color: "#060504",
-            padding: "24px 16px",
-            fontFamily: "var(--font-jakarta), sans-serif",
-        }}>
-            <div style={{ maxWidth: "600px", margin: "0 auto" }}>
-                {/* Header */}
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
-                    <div>
-                        <h1 style={{ fontSize: "24px", fontWeight: "800", color: "#CF4B13" }}>My Account Profile</h1>
-                        <p style={{ fontSize: "14px", color: "#666" }}>Manage personal details & default delivery address</p>
-                    </div>
-                    <Link href="/" style={{ padding: "8px 14px", backgroundColor: "#060504", color: "#fff", borderRadius: "8px", textDecoration: "none", fontSize: "14px", border: "1px solid rgba(6,5,4,0.15)" }}>
-                        ← Menu
+        <div className={styles.page}>
+            <header className={styles.topBar}>
+                <div className={styles.topBarInner}>
+                    <Link href="/" className={styles.brandLink}>
+                        <img
+                            src="/BURGER-BHAU-logo.webp"
+                            alt="Burger Bhau Kothariya"
+                            width={32}
+                            height={32}
+                            className={styles.brandImg}
+                        />
+                        <span className={styles.brandText}>
+                            Burger <span className={styles.brandAccent}>Bhau</span>
+                        </span>
                     </Link>
+
+                    <nav className={styles.topNavLinks} aria-label="Account navigation">
+                        <Link href="/" className={styles.navLink}>
+                            <FontAwesomeIcon icon={faArrowLeft} width={14} height={14} />
+                            <span>Home</span>
+                        </Link>
+                        <Link href="/menu/" className={styles.navLink}>
+                            <FontAwesomeIcon icon={faUtensils} width={14} height={14} />
+                            <span>Menu</span>
+                        </Link>
+                    </nav>
+                </div>
+            </header>
+
+            <main className={styles.profileMain}>
+                <div className={styles.pageHeader}>
+                    <div>
+                        <h1 className={styles.pageTitle}>My Account Profile</h1>
+                        <p className={styles.pageSub}>
+                            Manage personal details and default delivery address
+                        </p>
+                    </div>
                 </div>
 
-                {/* Account Navigation Pill */}
-                <div style={{ display: "flex", gap: "12px", marginBottom: "24px" }}>
-                    <Link href="/orders/" style={{
-                        flex: 1,
-                        padding: "12px",
-                        backgroundColor: "rgba(18, 14, 10, 0.76)",
-                        backdropFilter: "blur(20px) saturate(180%)",
-                        WebkitBackdropFilter: "blur(20px) saturate(180%)",
-                        border: "1px solid rgba(255, 255, 255, 0.12)",
-                        borderRadius: "10px",
-                        textAlign: "center",
-                        color: "#CF4B13",
-                        fontWeight: "600",
-                        textDecoration: "none",
-                    }}>
-                        📦 View My Orders
+                <div className={styles.quickLinksRow}>
+                    <Link href="/orders/" className={styles.quickLinkCard}>
+                        <FontAwesomeIcon icon={faBoxOpen} width={16} height={16} />
+                        <span>View My Orders</span>
                     </Link>
                     {profile?.role === "admin" && (
-                        <Link href="/admin/" style={{
-                            flex: 1,
-                            padding: "12px",
-                            backgroundColor: "rgba(207, 75, 19, 0.15)",
-                            border: "1px solid #CF4B13",
-                            borderRadius: "10px",
-                            textAlign: "center",
-                            color: "#CF4B13",
-                            fontWeight: "700",
-                            textDecoration: "none",
-                        }}>
-                            ⚡ Admin Dashboard
+                        <Link href="/admin/" className={styles.quickLinkCard}>
+                            <FontAwesomeIcon icon={faShieldHalved} width={16} height={16} />
+                            <span>Admin Dashboard</span>
                         </Link>
                     )}
                 </div>
 
-                {/* Form Card */}
-                <div style={{
-                    backgroundColor: "rgba(18, 14, 10, 0.76)",
-                    backdropFilter: "blur(20px) saturate(180%)",
-                    WebkitBackdropFilter: "blur(20px) saturate(180%)",
-                    border: "1px solid rgba(255, 255, 255, 0.12)",
-                    borderRadius: "16px",
-                    padding: "24px",
-                    marginBottom: "24px",
-                    boxShadow: "0 12px 40px rgba(6, 5, 4, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.12)",
-                    color: "#fff",
-                }}>
+                <div className={styles.cardWide}>
+                    <span className={`${styles.cornerTick} ${styles.cornerTL}`} aria-hidden="true" />
+                    <span className={`${styles.cornerTick} ${styles.cornerTR}`} aria-hidden="true" />
+                    <span className={`${styles.cornerTick} ${styles.cornerBL}`} aria-hidden="true" />
+                    <span className={`${styles.cornerTick} ${styles.cornerBR}`} aria-hidden="true" />
                     {msg && (
-                        <div style={{
-                            backgroundColor: msg.type === "success" ? "rgba(40, 167, 69, 0.2)" : "rgba(255, 68, 68, 0.2)",
-                            border: `1px solid ${msg.type === "success" ? "#28a745" : "#ff4444"}`,
-                            color: msg.type === "success" ? "#5dd579" : "#ff6b6b",
-                            padding: "12px",
-                            borderRadius: "8px",
-                            fontSize: "14px",
-                            marginBottom: "16px",
-                        }}>
+                        <div
+                            id="profile-feedback-msg"
+                            role={msg.type === "error" ? "alert" : "status"}
+                            className={msg.type === "success" ? styles.alertSuccess : styles.alertError}
+                        >
                             {msg.text}
                         </div>
                     )}
 
-                    <form onSubmit={handleSave} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                        <div>
-                            <label style={{ display: "block", fontSize: "13px", fontWeight: "600", marginBottom: "4px", color: "#aaa" }}>
-                                Email Address (Read-Only)
+                    <form onSubmit={handleSave} className={styles.form}>
+                        <div className={styles.fieldGroup}>
+                            <label htmlFor="profile-email" className={styles.labelMuted}>
+                                Email Address (read-only)
                             </label>
                             <input
+                                id="profile-email"
                                 type="email"
                                 disabled
                                 value={user.email || ""}
-                                style={{
-                                    width: "100%",
-                                    padding: "12px",
-                                    backgroundColor: "#111",
-                                    border: "1px solid #333",
-                                    borderRadius: "8px",
-                                    color: "#888",
-                                    fontSize: "14px",
-                                }}
+                                className={`${styles.input} ${styles.inputDisabled}`}
                             />
                         </div>
 
-                        <div>
-                            <label style={{ display: "block", fontSize: "13px", fontWeight: "600", marginBottom: "4px", color: "#ddd" }}>
-                                Full Name *
+                        <div className={styles.fieldGroup}>
+                            <label htmlFor="profile-name" className={styles.label}>
+                                Full Name
                             </label>
                             <input
+                                id="profile-name"
                                 type="text"
                                 required
+                                autoComplete="name"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                style={{
-                                    width: "100%",
-                                    padding: "12px",
-                                    backgroundColor: "#262626",
-                                    border: "1px solid #444",
-                                    borderRadius: "8px",
-                                    color: "#fff",
-                                    fontSize: "14px",
-                                    outline: "none",
-                                }}
+                                aria-describedby={msgId}
+                                className={styles.input}
                             />
                         </div>
 
-                        <div>
-                            <label style={{ display: "block", fontSize: "13px", fontWeight: "600", marginBottom: "4px", color: "#ddd" }}>
-                                Phone Number *
+                        <div className={styles.fieldGroup}>
+                            <label htmlFor="profile-phone" className={styles.label}>
+                                Phone Number
                             </label>
                             <input
+                                id="profile-phone"
                                 type="tel"
                                 required
+                                autoComplete="tel"
                                 value={phone}
                                 onChange={(e) => setPhone(e.target.value)}
-                                style={{
-                                    width: "100%",
-                                    padding: "12px",
-                                    backgroundColor: "#262626",
-                                    border: "1px solid #444",
-                                    borderRadius: "8px",
-                                    color: "#fff",
-                                    fontSize: "14px",
-                                    outline: "none",
-                                }}
+                                aria-describedby={msgId}
+                                className={styles.input}
                             />
                         </div>
 
-                        {/* Structured Address Header */}
-                        <div style={{ borderTop: "1px solid #333", paddingTop: "14px" }}>
-                            <h3 style={{ fontSize: "15px", fontWeight: "700", color: "#ff8c00", marginBottom: "12px" }}>
-                                Default Delivery Address
-                            </h3>
+                        <div className={styles.sectionDivider}>
+                            <h2 className={styles.sectionHeading}>Default Delivery Address</h2>
 
-                            <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                                <div>
-                                    <label style={{ display: "block", fontSize: "12px", fontWeight: "600", marginBottom: "4px", color: "#aaa" }}>
-                                        House / Flat / Building No. *
+                            <div className={styles.form}>
+                                <div className={styles.fieldGroup}>
+                                    <label htmlFor="profile-house" className={styles.label}>
+                                        House, Flat or Building Number
                                     </label>
                                     <input
+                                        id="profile-house"
                                         type="text"
                                         required
-                                        placeholder="e.g. Flat 3XX, Building XX"
+                                        placeholder="e.g. Flat 302, Surbhi Heights"
                                         value={houseFlat}
                                         onChange={(e) => setHouseFlat(e.target.value)}
-                                        style={{ width: "100%", padding: "10px", backgroundColor: "#262626", border: "1px solid #444", borderRadius: "8px", color: "#fff", fontSize: "14px" }}
+                                        className={styles.input}
                                     />
                                 </div>
 
-                                <div>
-                                    <label style={{ display: "block", fontSize: "12px", fontWeight: "600", marginBottom: "4px", color: "#aaa" }}>
-                                        Area / Street / Society *
+                                <div className={styles.fieldGroup}>
+                                    <label htmlFor="profile-area" className={styles.label}>
+                                        Area, Street or Society
                                     </label>
                                     <input
+                                        id="profile-area"
                                         type="text"
                                         required
-                                        placeholder="e.g. Street XX, Area XX"
+                                        placeholder="e.g. Rolex Road, Kothariya"
                                         value={area}
                                         onChange={(e) => setArea(e.target.value)}
-                                        style={{ width: "100%", padding: "10px", backgroundColor: "#262626", border: "1px solid #444", borderRadius: "8px", color: "#fff", fontSize: "14px" }}
+                                        className={styles.input}
                                     />
                                 </div>
 
-                                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
-                                    <div>
-                                        <label style={{ display: "block", fontSize: "12px", fontWeight: "600", marginBottom: "4px", color: "#aaa" }}>
+                                <div className={styles.gridTwo}>
+                                    <div className={styles.fieldGroup}>
+                                        <label htmlFor="profile-landmark" className={styles.label}>
                                             Landmark (Optional)
                                         </label>
                                         <input
+                                            id="profile-landmark"
                                             type="text"
-                                            placeholder="e.g. Near Landmark XX"
+                                            placeholder="e.g. Near Axis Bank"
                                             value={landmark}
                                             onChange={(e) => setLandmark(e.target.value)}
-                                            style={{ width: "100%", padding: "10px", backgroundColor: "#262626", border: "1px solid #444", borderRadius: "8px", color: "#fff", fontSize: "14px" }}
+                                            className={styles.input}
                                         />
                                     </div>
 
-                                    <div>
-                                        <label style={{ display: "block", fontSize: "12px", fontWeight: "600", marginBottom: "4px", color: "#aaa" }}>
-                                            City & Pincode
+                                    <div className={styles.fieldGroup}>
+                                        <label htmlFor="profile-city" className={styles.label}>
+                                            City and Pincode
                                         </label>
-                                        <div style={{ display: "flex", gap: "6px" }}>
+                                        <div className={styles.cityPinRow}>
                                             <input
+                                                id="profile-city"
                                                 type="text"
                                                 required
+                                                aria-label="City"
                                                 value={city}
                                                 onChange={(e) => setCity(e.target.value)}
-                                                style={{ width: "60%", padding: "10px", backgroundColor: "#262626", border: "1px solid #444", borderRadius: "8px", color: "#fff", fontSize: "13px" }}
+                                                className={`${styles.input} ${styles.cityInput}`}
                                             />
                                             <input
+                                                id="profile-pincode"
                                                 type="text"
                                                 required
+                                                aria-label="Pincode"
                                                 value={pincode}
                                                 onChange={(e) => setPincode(e.target.value)}
-                                                style={{ width: "40%", padding: "10px", backgroundColor: "#262626", border: "1px solid #444", borderRadius: "8px", color: "#fff", fontSize: "13px" }}
+                                                className={`${styles.input} ${styles.pinInput}`}
                                             />
                                         </div>
                                     </div>
@@ -318,45 +307,26 @@ export default function ProfilePage() {
                         <button
                             type="submit"
                             disabled={saving}
-                            style={{
-                                marginTop: "8px",
-                                padding: "14px",
-                                backgroundColor: "#ff8c00",
-                                color: "#000",
-                                border: "none",
-                                borderRadius: "8px",
-                                fontSize: "15px",
-                                fontWeight: "700",
-                                cursor: saving ? "not-allowed" : "pointer",
-                                opacity: saving ? 0.7 : 1,
-                            }}
+                            className={styles.primaryBtn}
                         >
                             {saving ? "Saving Changes..." : "Save Profile Details"}
                         </button>
                     </form>
                 </div>
 
-                {/* Sign Out Button */}
                 <button
+                    type="button"
                     onClick={() => {
                         signOut();
                         router.push("/");
                     }}
-                    style={{
-                        width: "100%",
-                        padding: "14px",
-                        backgroundColor: "rgba(255, 68, 68, 0.15)",
-                        border: "1px solid #ff4444",
-                        color: "#ff6b6b",
-                        borderRadius: "12px",
-                        fontSize: "15px",
-                        fontWeight: "700",
-                        cursor: "pointer",
-                    }}
+                    className={styles.dangerBtn}
                 >
-                    Sign Out
+                    <FontAwesomeIcon icon={faRightFromBracket} width={16} height={16} />
+                    <span>Sign Out</span>
                 </button>
-            </div>
+            </main>
+            <LandingFooter />
         </div>
     );
 }

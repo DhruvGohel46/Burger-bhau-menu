@@ -21,8 +21,8 @@ export default function StickyHeader() {
 
     const handleShare = async () => {
         const shareData = {
-            title: `${STORE.name} Menu`,
-            text: `Check out ${STORE.name} Menu: freshly made burgers, pizzas, and snacks in Kothariya, Rajkot.`,
+            title: `${STORE.shortName || STORE.name} Menu`,
+            text: `Check out ${STORE.name} Menu: freshly made pure veg burgers, pizzas, and snacks in Kothariya, Rajkot.`,
             url: STORE.websiteUrl,
         };
 
@@ -33,7 +33,6 @@ export default function StickyHeader() {
                 // User cancelled share
             }
         } else {
-            // Fallback: copy to clipboard
             try {
                 await navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`);
                 setCopied(true);
@@ -47,15 +46,13 @@ export default function StickyHeader() {
     return (
         <header className={`${styles.header} safe-top`}>
             <div className={styles.inner}>
-                {/* Left Side: Prominent Back Button & Brand */}
+                {/* Left Side: Back Button & Brand */}
                 <div className={styles.leftGroup}>
-                    {/* Primary Back Button */}
                     <Link href="/" className={styles.backBtn} aria-label="Back to home page">
                         <FontAwesomeIcon icon={faArrowLeft} className={styles.backIcon} />
                         <span className={styles.backText}>Home</span>
                     </Link>
 
-                    {/* Brand Link matching LandingNav */}
                     <Link href="/" className={styles.brandLink} aria-label="Burger Bhau Kothariya Home">
                         <div className={styles.brandWrap}>
                             <img
@@ -77,7 +74,6 @@ export default function StickyHeader() {
 
                 {/* Right Side Actions */}
                 <div className={styles.actions}>
-                    {/* Directions link */}
                     <a
                         href={STORE.mapsDirectionsUrl}
                         target="_blank"
@@ -90,14 +86,13 @@ export default function StickyHeader() {
                         <span className={styles.directionsText}>Directions</span>
                     </a>
 
-                    {/* Profile / Login */}
                     <Link
                         href={user ? "/profile/" : "/login/"}
                         className={styles.actionBtn}
                         aria-label={user ? "My profile" : "Customer login"}
                         rel="nofollow"
                     >
-                        <FontAwesomeIcon icon={faUser} width={13} height={13} />
+                        <FontAwesomeIcon icon={faUser} width={14} height={14} />
                         <span className={styles.actionLabel}>{user ? "Profile" : "Login"}</span>
                     </Link>
 
@@ -108,19 +103,18 @@ export default function StickyHeader() {
                             aria-label="My orders"
                             rel="nofollow"
                         >
-                            <FontAwesomeIcon icon={faBoxOpen} width={13} height={13} />
+                            <FontAwesomeIcon icon={faBoxOpen} width={14} height={14} />
                             <span className={styles.actionLabel}>Orders</span>
                         </Link>
                     )}
 
-                    {/* Share */}
                     <button
                         type="button"
                         onClick={handleShare}
                         className={`${styles.actionBtn} ${styles.shareBtn}`}
                         aria-label="Share menu"
                     >
-                        <FontAwesomeIcon icon={faShareNodes} width={13} height={13} />
+                        <FontAwesomeIcon icon={faShareNodes} width={14} height={14} />
                         <span className={styles.actionLabel}>Share</span>
                         {copied && <span className={styles.copiedToast}>Copied</span>}
                     </button>

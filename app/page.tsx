@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/siteConfig";
-import { STORE } from "@/app/data/storeConfig";
 import { getDynamicCategories, getDynamicMenuItems } from "@/app/data/menu";
 import { buildRestaurantJsonLd, buildFaqJsonLd, buildWebSiteJsonLd } from "@/lib/restaurantSchema";
 import storedReviews from "@/public/data/reviews.json";
@@ -8,24 +6,30 @@ import { GoogleReviewsData } from "@/lib/types";
 import LandingNav from "@/app/components/landing/LandingNav";
 import HeroSection from "@/app/components/landing/HeroSection";
 import TrustStrip from "@/app/components/landing/TrustStrip";
+import IraniMenuBoard3D from "@/app/components/landing/IraniMenuBoard3D";
 import MostLovedSection from "@/app/components/landing/MostLovedSection";
+import ReviewsSection from "@/app/components/landing/ReviewsSection";
 import FindUsSection from "@/app/components/landing/FindUsSection";
 import FaqSection from "@/app/components/landing/FaqSection";
-import ReviewsSection from "@/app/components/landing/ReviewsSection";
 import LandingFooter from "@/app/components/landing/LandingFooter";
 import StickyActionBar from "@/app/components/StickyActionBar";
+import FloatingCartBar from "@/app/components/FloatingCartBar";
+import CartDrawer from "@/app/components/CartDrawer";
+import GlobalItemPreview from "@/app/components/GlobalItemPreview";
 
 export const metadata: Metadata = {
-    title: "Burger Bhau Kothariya | Burgers, Pizza & Fast Food in Rajkot",
+    title: {
+        absolute: "Burger Bhau Kothariya | Pure Veg Burgers, Pizza in Rajkot",
+    },
     description:
-        "Order fresh handcrafted burgers, pizzas and sandwiches from Burger Bhau, Kothariya, Rajkot. See the full menu, prices and call or WhatsApp to order.",
+        "100% pure veg burgers, 7-inch pizzas, loaded fries & sandwiches in Kothariya, Rajkot. Open daily 11 AM to 11 PM. Order on WhatsApp, call or pick up.",
     alternates: {
         canonical: "https://burgerbhaukothariya.in/",
     },
     openGraph: {
-        title: "Burger Bhau Kothariya | Burgers, Pizza & Fast Food in Rajkot",
+        title: "Burger Bhau Kothariya | Pure Veg Burgers, Pizza in Rajkot",
         description:
-            "Order fresh handcrafted burgers, pizzas and sandwiches from Burger Bhau, Kothariya, Rajkot. See the full menu, prices and call or WhatsApp to order.",
+            "100% pure veg burgers, 7-inch pizzas, loaded fries & sandwiches in Kothariya, Rajkot. Open daily 11 AM to 11 PM. Order on WhatsApp, call or pick up.",
         url: "https://burgerbhaukothariya.in/",
         type: "website",
         locale: "en_IN",
@@ -34,15 +38,15 @@ export const metadata: Metadata = {
                 url: "/og-image.jpg",
                 width: 1200,
                 height: 630,
-                alt: "Burger Bhau Kothariya | Burgers, Pizza & Fast Food in Rajkot",
+                alt: "Burger Bhau Kothariya | Pure Veg Burgers, Pizza in Rajkot",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Burger Bhau Kothariya | Burgers, Pizza & Fast Food in Rajkot",
+        title: "Burger Bhau Kothariya | Pure Veg Burgers, Pizza in Rajkot",
         description:
-            "Order fresh handcrafted burgers, pizzas and sandwiches from Burger Bhau, Kothariya, Rajkot. See the full menu, prices and call or WhatsApp to order.",
+            "100% pure veg burgers, 7-inch pizzas, loaded fries & sandwiches in Kothariya, Rajkot. Open daily 11 AM to 11 PM. Order on WhatsApp, call or pick up.",
         images: ["/og-image.jpg"],
     },
 };
@@ -61,7 +65,7 @@ export default async function HomePage() {
                 as="image"
                 type="image/webp"
                 imageSrcSet="/hero-400.webp 400w, /hero-600.webp 600w, /hero-800.webp 800w, /hero-1200.webp 1200w"
-                imageSizes="(max-width: 768px) 100vw, 560px"
+                imageSizes="(max-width: 768px) 100vw, 460px"
                 fetchPriority="high"
             />
             <script
@@ -76,17 +80,21 @@ export default async function HomePage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
             />
+            <LandingNav />
             <main>
-                <LandingNav />
                 <HeroSection />
                 <TrustStrip />
+                <IraniMenuBoard3D items={items} />
                 <MostLovedSection items={items} />
                 <ReviewsSection initialData={storedReviews as unknown as GoogleReviewsData} />
                 <FindUsSection />
                 <FaqSection />
-                <LandingFooter />
-                <StickyActionBar />
             </main>
+            <LandingFooter />
+            <StickyActionBar />
+            <FloatingCartBar />
+            <CartDrawer />
+            <GlobalItemPreview />
         </>
     );
 }

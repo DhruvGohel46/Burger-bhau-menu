@@ -1,4 +1,4 @@
-/* Hallmark · polish · app/components/landing/FindUsSection · store location and map */
+/* Vintage Mumbai / Irani Café store location and map */
 
 @media (prefers-reduced-motion: reduce) {
   .section,
@@ -11,8 +11,8 @@
 .section {
   padding: 56px 16px 64px 16px;
   background: var(--bg-secondary);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .container {
@@ -30,7 +30,7 @@
   font-weight: 600;
   color: var(--text);
   line-height: 1.15;
-  margin: 0 0 6px 0;
+  margin: 0 0 8px 0;
   letter-spacing: -0.015em;
 }
 
@@ -42,13 +42,13 @@
 }
 
 .aboutStory {
-  margin-top: 18px;
-  max-width: 800px;
+  margin-top: 16px;
+  max-width: 78ch;
 }
 
 .aboutParagraph {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.65;
   color: var(--text-secondary);
   margin: 0 0 12px 0;
@@ -63,49 +63,34 @@
   align-items: center;
   gap: 8px;
   margin-top: 12px;
-  padding: 6px 14px;
+  padding: 8px 14px;
   background: var(--card);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-xs);
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 13px;
   color: var(--text);
   box-shadow: var(--shadow-xs);
 }
 
-.pulseDot {
-  width: 7px;
-  height: 7px;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  display: inline-block;
+.liveDistanceIcon {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+  color: var(--accent-ink);
   flex-shrink: 0;
-  animation: pulseFindUs 2s infinite var(--ease-out);
-}
-
-@keyframes pulseFindUs {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(1.2);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(0.9);
-    opacity: 0.7;
-  }
 }
 
 .liveDistanceText strong {
-  color: var(--accent);
-  font-weight: 700;
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .walkSub {
   color: var(--muted);
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 .grid {
@@ -116,7 +101,7 @@
 
 @media (min-width: 900px) {
   .grid {
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 32px;
   }
 }
@@ -126,7 +111,7 @@
   min-height: 360px;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-sm);
   background: var(--card);
 }
@@ -154,11 +139,12 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 
 .card {
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   padding: 20px;
   box-shadow: var(--shadow-xs);
@@ -191,7 +177,7 @@
   height: 32px;
   border-radius: var(--radius-sm);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -218,7 +204,8 @@
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 12px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .addressText {
@@ -250,6 +237,7 @@
 .phoneBlock {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 14px;
@@ -258,7 +246,7 @@
 }
 
 .phoneIcon {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 14px;
 }
 
@@ -268,15 +256,21 @@
 }
 
 .phoneLink {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .phoneLink:hover {
-  color: var(--accent-hover);
+  color: var(--text);
   text-decoration: underline;
+}
+
+.phoneLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .visitNote {
@@ -293,7 +287,7 @@
 }
 
 .noteIcon {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 15px;
 }
 
@@ -308,7 +302,8 @@
 .secondaryBtn {
   flex: 1;
   min-width: 130px;
-  height: 42px;
+  min-height: 44px;
+  padding: 0 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -321,8 +316,7 @@
   cursor: pointer;
   white-space: nowrap;
   transition: background-color var(--duration-fast) var(--ease-out),
-              border-color var(--duration-fast) var(--ease-out),
-              transform var(--duration-fast) var(--ease-out);
+              border-color var(--duration-fast) var(--ease-out);
 }
 
 .primaryBtn {
@@ -333,35 +327,24 @@
 
 .primaryBtn:hover {
   background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
-.primaryBtn:focus-visible {
+.primaryBtn:focus-visible,
+.secondaryBtn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.primaryBtn:active {
-  transform: scale(0.98);
-}
-
 .secondaryBtn {
-  background: var(--card);
+  background: var(--bg);
   color: var(--text);
   border: 1px solid var(--border-strong);
 }
 
 .secondaryBtn:hover {
   background: var(--card-hover);
-  border-color: var(--text-secondary);
-}
-
-.secondaryBtn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.secondaryBtn:active {
-  transform: scale(0.98);
+  border-color: var(--brass);
 }
 
 /* Hours Table */
@@ -388,12 +371,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .todayPill {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
   background: var(--accent);
   color: var(--accent-text);
@@ -412,13 +396,12 @@
 }
 
 .specialPill {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
   border-radius: var(--radius-xs);
   background: var(--accent);
   color: var(--accent-text);
-  margin-left: 6px;
 }
 
 .specialNotice {
@@ -437,5 +420,8 @@
 
 .specialNoticeIcon {
   font-size: 14px;
+  width: 14px;
+  height: 14px;
+  color: var(--accent-ink);
   flex-shrink: 0;
 }

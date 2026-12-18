@@ -22,17 +22,13 @@ interface FormattedLine {
 
 const STORAGE_KEY_LAST_LINE = "burger_bhau_last_distance_line";
 
-/**
- * Straight-line Haversine distance formula in meters.
- * Calculated strictly on the visitor's device; no coordinates are sent to servers.
- */
 function calculateHaversineDistance(
     lat1: number,
     lon1: number,
     lat2: number,
     lon2: number
 ): number {
-    const R = 6371000; // Earth mean radius in meters
+    const R = 6371000;
     const toRad = (deg: number) => (deg * Math.PI) / 180;
     const dLat = toRad(lat2 - lat1);
     const dLon = toRad(lon2 - lon1);
@@ -46,11 +42,6 @@ function calculateHaversineDistance(
     return R * c;
 }
 
-/**
- * Format distance according to requirements:
- * Under 1 km: meters rounded to nearest 10 (e.g., "120 meters")
- * From 1 km: kilometres with one decimal (e.g., "1.4 km")
- */
 function formatDistance(meters: number): string {
     if (meters < 1000) {
         const rounded = Math.max(10, Math.round(meters / 10) * 10);
@@ -59,18 +50,11 @@ function formatDistance(meters: number): string {
     return `${(meters / 1000).toFixed(1)} km`;
 }
 
-/**
- * Format walking time (used only for distances under 500 meters).
- * Default speed: 80 meters per minute, rounded up.
- */
 function formatWalkTime(meters: number, speed = 80): string {
     const mins = Math.max(1, Math.ceil(meters / speed));
     return `${mins} minute${mins === 1 ? "" : "s"}`;
 }
 
-/**
- * Identify distance band (1 through 8).
- */
 function getBand(meters: number): { bandNumber: number; key: keyof typeof linesData } | null {
     if (meters < 100) return { bandNumber: 1, key: "band1" };
     if (meters < 200) return { bandNumber: 2, key: "band2" };
@@ -83,16 +67,13 @@ function getBand(meters: number): { bandNumber: number; key: keyof typeof linesD
     return null;
 }
 
-/**
- * Shuffle helper: picks a random line from list, ensuring no immediate repetition on device.
- */
 function pickLineWithoutImmediateRepeat(candidates: string[]): string {
     if (!candidates || candidates.length === 0) return "";
     let lastLine = "";
     try {
         lastLine = localStorage.getItem(STORAGE_KEY_LAST_LINE) || "";
     } catch {
-        // localStorage unavailable (e.g. private browsing restriction)
+        // localStorage unavailable
     }
 
     const available = candidates.filter((l) => l !== lastLine);
@@ -124,17 +105,18 @@ export default function DistanceCard() {
     const storeLng = STORE.coordinates?.lng;
     const cardConfig = STORE.distanceCard;
 
-    const [status, setStatus] = useState<CardStatus>("loading");
+    const [status, setStatus] = useState<CardStatus>("fallback");
     const [lineInfo, setLineInfo] = useState<FormattedLine | null>(null);
-    const [fallbackLine, setFallbackLine] = useState<string>("");
+    const [fallbackLine, setFallbackLine] = useState<string>(
+        "Besides Axis Bank, Surbhi Possible 3, Rolex Road — 100% Pure Veg Kitchen"
+    );
 
     const watchIdRef = useRef<number | null>(null);
-    const timeoutIdRef = useRef<NodeJS.Timeout | null>(null);
+    const timeoutIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const activeBandRef = useRef<number | null>(null);
     const activeTemplateRef = useRef<string>("");
     const hasTrackedShownRef = useRef<boolean>(false);
 
-    // Apply distance template
     const interpolateLine = useCallback(
         (template: string, meters: number, bandNum: number): FormattedLine => {
             const distStr = formatDistance(meters);
@@ -153,7 +135,6 @@ export default function DistanceCard() {
         [cardConfig?.walkingSpeedMetersPerMinute]
     );
 
-    // Trigger soft fallback state
     const triggerFallback = useCallback(() => {
         if (timeoutIdRef.current) clearTimeout(timeoutIdRef.current);
         const picked = pickLineWithoutImmediateRepeat(linesData.fallback);
@@ -165,7 +146,6 @@ export default function DistanceCard() {
         }
     }, []);
 
-    // Directly ask the browser for position on load (browser shows native permission dialog)
     useEffect(() => {
         if (!storeLat || !storeLng || !cardConfig?.enabled) {
             return;
@@ -176,7 +156,6 @@ export default function DistanceCard() {
             return;
         }
 
-        // 8-second safety timeout
         timeoutIdRef.current = setTimeout(() => {
             triggerFallback();
         }, 8000);
@@ -213,7 +192,6 @@ export default function DistanceCard() {
                         return;
                     }
 
-                    // Only reshuffle template when entering a new band or on first fix
                     if (activeBandRef.current !== bandInfo.bandNumber) {
                         activeBandRef.current = bandInfo.bandNumber;
                         const candidateLines = linesData[bandInfo.key] as string[];
@@ -265,34 +243,18 @@ export default function DistanceCard() {
         triggerFallback,
     ]);
 
-    // If store coordinates are missing, gracefully hide card without layout jump
     if (!storeLat || !storeLng || !cardConfig?.enabled) {
         return null;
     }
 
     return (
         <aside className={styles.card} aria-label="Distance to Burger Bhau" aria-live="polite">
-            {/* Loading / Checking State */}
-            {status === "loading" && (
-                <div className={styles.loadingWrap}>
-                    <div className={styles.metaRow}>
-                        <div className={styles.metaLeft}>
-                            <span className={styles.pulseDot} aria-hidden="true" />
-                            <span className={styles.metaLabel}>Checking how close you are to Burger Bhau...</span>
-                        </div>
-                    </div>
-                    <div className={styles.skeletonLine} />
-                    <div className={styles.skeletonShort} />
-                </div>
-            )}
-
-            {/* Within 2 km (Located) */}
             {status === "located" && lineInfo && (
                 <div className={styles.contentWrap}>
                     <div className={styles.metaRow}>
                         <div className={styles.metaLeft}>
-                            <span className={styles.pulseDot} aria-hidden="true" />
-                            <span className={styles.metaLabel}>Live Distance · {lineInfo.distanceText}</span>
+                            <FontAwesomeIcon icon={faLocationDot} className={styles.metaIcon} aria-hidden="true" />
+                            <span className={styles.metaLabel}>Live distance, {lineInfo.distanceText}</span>
                         </div>
                         {lineInfo.walkText && (
                             <span className={styles.walkBadge}>
@@ -308,18 +270,17 @@ export default function DistanceCard() {
                 </div>
             )}
 
-            {/* Fallback State (Over 2 km, Permission Denied, or Unavailable) */}
             {status === "fallback" && (
                 <div className={styles.contentWrap}>
                     <div className={styles.metaRow}>
                         <div className={styles.metaLeft}>
                             <FontAwesomeIcon icon={faLocationDot} className={styles.metaIcon} aria-hidden="true" />
-                            <span className={styles.metaLabel}>Burger Bhau · Kothariya, Rajkot</span>
+                            <span className={styles.metaLabel}>Burger Bhau, Kothariya, Rajkot</span>
                         </div>
                     </div>
 
                     <p className={styles.headline}>
-                        {fallbackLine || "Aavo ne bhau, Burger Bhau Kothariya ma tamari raah joi rahyu chhe!"}
+                        {fallbackLine || "Aavo ne bhau, Burger Bhau Kothariya ma tamari raah joi rahyu chhe."}
                     </p>
                 </div>
             )}

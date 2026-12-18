@@ -37,10 +37,9 @@ export default function CategoryNav({ categories: navCategories = categories }: 
     const scrollRef = useRef<HTMLDivElement>(null);
     const itemRefs = useRef<Record<string, HTMLElement | null>>({});
 
-    // Scroll spy: highlight category based on viewport position
     useEffect(() => {
         const handleScroll = () => {
-            const scrollPosition = window.scrollY + 175; // offset for compact fixed stack (header + category + search)
+            const scrollPosition = window.scrollY + 136;
 
             for (let i = navCategories.length - 1; i >= 0; i--) {
                 const section = document.getElementById(`section-${navCategories[i].id}`);
@@ -55,7 +54,6 @@ export default function CategoryNav({ categories: navCategories = categories }: 
         return () => window.removeEventListener("scroll", handleScroll);
     }, [navCategories]);
 
-    // Auto-scroll the chip bar to keep active category visible
     useEffect(() => {
         const activeItem = itemRefs.current[activeCategory];
         if (activeItem && scrollRef.current) {
@@ -71,7 +69,7 @@ export default function CategoryNav({ categories: navCategories = categories }: 
     const scrollToCategory = (id: string) => {
         const element = document.getElementById(`section-${id}`);
         if (element) {
-            const yOffset = -120; // height of header + category bar
+            const yOffset = -132;
             const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
             window.scrollTo({ top: y, behavior: "smooth" });
             setActiveCategory(id);
@@ -79,40 +77,40 @@ export default function CategoryNav({ categories: navCategories = categories }: 
     };
 
     return (
-        <div className={styles.wrap}>
-            <div
-                ref={scrollRef}
-                className={styles.scroller}
-            >
+        <nav className={styles.wrap} aria-label="Menu categories">
+            <div ref={scrollRef} className={styles.scroller}>
                 {navCategories.map((cat) => {
                     const isActive = activeCategory === cat.id;
                     return (
                         <a
                             key={cat.id}
                             href={`#section-${cat.id}`}
-                            ref={(el) => { itemRefs.current[cat.id] = el; }}
+                            ref={(el) => {
+                                itemRefs.current[cat.id] = el;
+                            }}
                             onClick={(e) => {
                                 e.preventDefault();
                                 scrollToCategory(cat.id);
                             }}
                             className={`${styles.pill} ${isActive ? styles.pillActive : ""}`}
+                            aria-current={isActive ? "true" : undefined}
                         >
                             {isActive && (
                                 <motion.div
                                     layoutId="activeCategoryPill"
                                     className={styles.activeBg}
                                     initial={false}
-                                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                                 />
                             )}
                             <span className={styles.icon} aria-hidden="true">
                                 <FontAwesomeIcon icon={categoryIcon(cat.icon)} width={14} height={14} />
                             </span>
-                            {cat.name}
+                            <span>{cat.name}</span>
                         </a>
                     );
                 })}
             </div>
-        </div>
+        </nav>
     );
 }

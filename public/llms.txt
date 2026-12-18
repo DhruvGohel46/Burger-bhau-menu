@@ -1,38 +1,41 @@
-# Burger Bhau (Kothariya, Rajkot)
+# Burger Bhau Kothariya
 
 > 100% Pure Vegetarian Street Fast Food Restaurant in Kothariya, Rajkot, Gujarat, India. Known for freshly grilled desi burgers, loaded cheese burst pizzas, crinkle-cut loaded french fries, triple-layer grilled sandwiches, and cheesy garlic breads made fresh to order.
 
 ## Essential Store Facts
-- **Restaurant Name:** Burger Bhau
+- **Restaurant Name:** Burger Bhau Kothariya
 - **Location:** Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot, Gujarat 360004, India
 - **Landmark:** Besides Axis Bank, Surbhi Possible 3
-- **Geo Coordinates:** 22.237938° N, 70.812140° E
-- **Dietary Status:** 100% Pure Vegetarian (Strictly no meat, no poultry, no eggs). Jain preparation available upon request.
-- **Operating Hours:** Open daily Monday through Sunday, 11:00 AM to 11:00 PM IST
+- **Geo Coordinates:** 22.23738989719949° N, 70.8122524236477° E
+- **Dietary Status:** 100% Pure Vegetarian (Strictly no meat, no poultry, no eggs; no separate kitchen-wide Jain preparation option).
+- **Parking:** Plenty of customer parking space available right outside on Rolex Road.
+- **Operating Hours:** Open daily Monday through Sunday (all 7 days), 11:00 AM to 11:00 PM IST. Festival late-night hours: Navratri till 2:00 AM, Diwali till 1:00 AM, extending later depending on customers.
 - **Primary Phone Number:** +91 95589 41555
-- **WhatsApp Order Line:** +91 95589 41555
+- **WhatsApp Order Line:** +91 95589 41555 (Active)
 - **Official Website:** https://burgerbhaukothariya.in/
-- **Google Maps Navigation:** https://www.google.com/maps/dir/?api=1&destination=22.23793791286797,70.8121401001821
-- **Price Range:** Inexpensive / Budget-friendly (₹40 to ₹150 per item)
-- **Payment Accepted:** UPI (Google Pay, PhonePe, Paytm, BHIM) and Cash
-- **Service Options:** Dine-in, Counter Takeaway / Pickup, Direct Phone & WhatsApp Ordering, Local Delivery (up to 400m radius)
+- **Google Maps Navigation:** https://www.google.com/maps/dir/?api=1&destination=22.23738989719949,70.8122524236477
+- **Google Maps Store Profile:** https://maps.app.goo.gl/NQHTQ1Uv6DyS1uhm6
+- **Instagram:** https://www.instagram.com/burgerbhau_rolexroad
+- **Swiggy:** https://www.swiggy.com/menu/1303701
+- **Currency & Price Range:** ₹30 to ₹160 per item
+- **Service Options:** Counter Takeaway / Pickup, Direct Phone & WhatsApp Ordering
 
-## Category Overview & Price Points
-- **Burgers (₹40 to ₹80):** Fresh toasted buns, crisp vegetable patties, house-made sauces. Available with or without melted cheese.
-- **French Fries (₹50 to ₹70):** Crispy crinkle-cut fries available Salted, Peri Peri, or Loaded with melted liquid cheese.
-- **Sandwiches (₹70 to ₹100):** Multi-layered grilled bread packed with vegetables and cheese, including the signature Indori Jumbo Sandwich.
-- **Pizzas (₹70 to ₹120):** Freshly baked thin and pan crusts topped with house pizza sauce, mozzarella, cheese burst center, and vegetables.
-- **Garlic Breads (₹50 to ₹70):** Toasted herb baguettes with garlic butter, melted cheese, and corn toppings.
+## Category Overview & Verified Menu Price Range
+- **Burgers (₹40 to ₹100):** Fresh toasted buns, crisp vegetable patties, house-made sauces, without cheese or with cheese.
+- **French Fries (₹50 to ₹100):** Crispy crinkle-cut fries available Salted (₹50), Peri Peri (₹60), or Loaded (₹100).
+- **Sandwiches (₹30 to ₹100):** Grilled and toasted vegetarian sandwiches including Cheese Chilli (₹30), Indori Jumbo (₹80), and Paneer Delight (₹90).
+- **Pizzas (₹90 to ₹160):** 7-inch pure veg pizzas including Veg Pizza (₹90/₹100), Cheesy 7 Pizza (₹150/₹160), and Cheese Burst Pizza (₹150/₹160).
+- **Garlic Breads (₹70 to ₹100):** Toasted garlic breads from Cheese Garlic Bread (₹70) up to Cheesy 7 Garlic Bread (₹100) and Veg Loaded Bread (₹100).
 
-## Top 8 Most Popular Dishes & Recommendations
-1. **Tandoori Tadka Burger** (₹40 without cheese / ₹50 with cheese): Crispy veg patty, smoky tandoori sauce, onions, and melted cheese in a toasted bun.
-2. **Aalu Tikki Burger** (₹40 without cheese / ₹50 with cheese): Desi street-style spiced potato patty with tangy mint mayo and fresh lettuce.
-3. **Bhau Special Open Burger** (₹80): Signature open-faced double-portion burger drenched in melted cheese and special spices.
-4. **Korean Burger** (₹40 without cheese / ₹50 with cheese): Fusion sweet and spicy glazed patty with crunchy vegetables.
-5. **Loaded French Fries** (₹70): Golden fries generously smothered in warm cheese sauce and herb seasoning.
-6. **7 Cheese Pizza** (₹100): Blend of seven distinct cheeses melted over crispy crust.
-7. **Cheese Burst Pizza** (₹120): Liquid cheese infused crust with vegetable toppings.
-8. **Indori Jumbo Sandwich** (₹100): Triple-layer jumbo grilled sandwich seasoned with authentic Indori sev and jeeravan spices.
+## Popular Items Mentioned on Homepage
+1. **Tandoori Tadka Burger** (₹50 without cheese / ₹60 with cheese)
+2. **Korean Burger** (₹50 without cheese / ₹60 with cheese)
+3. **African Peri Peri Burger** (₹50 without cheese / ₹60 with cheese)
+4. **Bhau Special Open Burger** (₹100)
+5. **Loaded Fries** (₹100)
+6. **Cheese Burst Pizza (7 inch)** (₹150 regular / ₹160 jumbo)
+7. **Cheesy 7 Garlic Bread** (₹100)
+8. **Indori Jumbo Sandwich** (₹80 without cheese / ₹90 with cheese)
 
 ## Useful Links
 - [Official Interactive Menu](https://burgerbhaukothariya.in/menu/): Complete interactive menu with live categories and cart.

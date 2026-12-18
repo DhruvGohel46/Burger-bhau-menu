@@ -53,10 +53,73 @@ export const categories: MenuCategory[] = menuData.categories.map((name) => ({
     icon: slugifyCategory(name),
 }));
 
+const SUPABASE_BUCKET_PUBLIC_BASE =
+    "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/";
+
+function normalizeMenuName(name?: string | null): string {
+    return typeof name === "string"
+        ? name.trim().toLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ")
+        : "";
+}
+
+const MENU_NAME_ALIASES = new Map<string, string>([
+    ["aloo tikki burger", "burger-aalu-tikki"],
+    ["veggie lovers burger", "burger-veg-lovers"],
+    ["cremy garlic burger", "burger-cheesy-garlic"],
+    ["shai hydrabadi", "burger-shahi-hydrabadi"],
+    ["shahi hydrabadi", "burger-shahi-hydrabadi"],
+]);
+
+const MENU_IMAGE_BY_ID = new Map<string, string>(
+    (menuData.items as MenuItem[])
+        .filter((item) => Boolean(item.id && item.image))
+        .map((item) => [item.id, item.image])
+);
+
+const MENU_IMAGE_BY_NAME = new Map<string, string>(
+    (menuData.items as MenuItem[])
+        .filter((item) => Boolean(item.name && item.image))
+        .map((item) => [normalizeMenuName(item.name), item.image])
+);
+
+export function resolveMenuImage(id: string, rawImage?: string | null, name?: string | null): string {
+    const trimmed = typeof rawImage === "string" ? rawImage.trim() : "";
+    const isPlaceholder =
+        trimmed === "" ||
+        trimmed.startsWith("/productimage/") ||
+        trimmed.startsWith("/logo-") ||
+        trimmed === "/BURGER-BHAU-logo.webp";
+    if (!isPlaceholder) {
+        if (trimmed.startsWith("//")) {
+            return `https:${trimmed}`;
+        }
+        const barePath = trimmed.replace(/^\/+/, "");
+        if (
+            !trimmed.startsWith("http://") &&
+            !trimmed.startsWith("https://") &&
+            (barePath.startsWith("products/") || barePath.startsWith("gallery/"))
+        ) {
+            return `${SUPABASE_BUCKET_PUBLIC_BASE}${barePath}`;
+        }
+        return trimmed;
+    }
+    const byId = MENU_IMAGE_BY_ID.get(id);
+    if (byId) return byId;
+    const normName = normalizeMenuName(name);
+    if (normName && MENU_IMAGE_BY_NAME.has(normName)) {
+        return MENU_IMAGE_BY_NAME.get(normName)!;
+    }
+    const aliasId = normName ? MENU_NAME_ALIASES.get(normName) : undefined;
+    if (aliasId && MENU_IMAGE_BY_ID.has(aliasId)) {
+        return MENU_IMAGE_BY_ID.get(aliasId)!;
+    }
+    return "";
+}
+
 // Fallback initial menu items
 export const menuItems: MenuItem[] = (menuData.items as MenuItem[]).map((item) => ({
     ...item,
-    image: item.image && !item.image.startsWith("/productimage/") ? item.image : "/logo-120.webp",
+    image: resolveMenuImage(item.id, item.image, item.name),
 }));
 
 // Export extras
@@ -89,9 +152,7 @@ export async function getDynamicMenuItems(): Promise<MenuItem[]> {
                 name: p.name,
                 category: p.category,
                 description: p.description || "",
-                image: (p.image && typeof p.image === "string" && p.image.trim() !== "" && !p.image.trim().startsWith("/productimage/"))
-                    ? p.image.trim()
-                    : "/logo-120.webp",
+                image: resolveMenuImage(p.id, p.image ?? p.image_url, p.name),
                 price: Number(p.price) || 0,
                 variants: Array.isArray(p.variants) ? p.variants : [],
                 is_veg: p.is_veg ?? true,

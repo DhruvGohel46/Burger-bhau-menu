@@ -1,18 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMoon } from "@fortawesome/free-solid-svg-icons";
 import { getStoreStatus, StoreStatusResult } from "@/app/data/storeConfig";
 import { supabase } from "@/lib/supabase";
 import styles from "./StoreStatusBadge.module.css";
 
+const SSR_DEFAULT_STATUS: StoreStatusResult = {
+    isOpen: true,
+    statusText: "Daily 11:00 AM to 11:00 PM IST",
+};
+
 export default function StoreStatusBadge() {
-    const [status, setStatus] = useState<StoreStatusResult>(() => getStoreStatus());
+    const [status, setStatus] = useState<StoreStatusResult>(SSR_DEFAULT_STATUS);
+    const [hasLiveStatus, setHasLiveStatus] = useState(false);
 
     useEffect(() => {
-        // Initial compute
         setStatus(getStoreStatus());
+        setHasLiveStatus(true);
 
-        // Fetch latest special hours from Supabase in background
         async function syncSpecialHours() {
             try {
                 const { data } = await supabase
@@ -34,7 +41,6 @@ export default function StoreStatusBadge() {
         }
         syncSpecialHours();
 
-        // Listen for admin changes dispatched in same or other tabs
         const handleAdminUpdate = (e?: Event) => {
             const detail = (e as CustomEvent)?.detail;
             setStatus(getStoreStatus(detail !== undefined ? detail : undefined));
@@ -43,7 +49,6 @@ export default function StoreStatusBadge() {
         window.addEventListener("bb_special_hours_updated", handleAdminUpdate);
         window.addEventListener("storage", handleAdminUpdate);
 
-        // Update every 30 seconds to react to minute rollovers
         const timer = setInterval(() => {
             setStatus(getStoreStatus());
         }, 30000);
@@ -57,19 +62,24 @@ export default function StoreStatusBadge() {
 
     if (!status.statusText) return null;
 
-    const isSpecial = Boolean(status.isSpecialHours);
+    const isSpecial = hasLiveStatus && Boolean(status.isSpecialHours);
     const badgeStyle = `${styles.badge} ${
-        status.isOpen
-            ? isSpecial
-                ? styles.openSpecial
-                : styles.open
-            : styles.closed
+        !hasLiveStatus
+            ? styles.neutral
+            : status.isOpen
+              ? isSpecial
+                  ? styles.openSpecial
+                  : styles.open
+              : styles.closed
     }`;
 
     return (
         <div className={badgeStyle} role="status" aria-live="polite">
-            {isSpecial && <span className={styles.moonIcon} aria-hidden="true">🌙</span>}
-            <span className={styles.dot} aria-hidden="true" />
+            {isSpecial ? (
+                <FontAwesomeIcon icon={faMoon} className={styles.moonIcon} aria-hidden="true" />
+            ) : (
+                <span className={styles.dot} aria-hidden="true" />
+            )}
             <span className={styles.text}>{status.statusText}</span>
         </div>
     );

@@ -13,8 +13,8 @@
       "id": "burger-aalu-tikki",
       "name": "Aalu Tikki Burger",
       "category": "Burger",
-      "description": "Crispy aloo tikki inside soft bun with fresh onion, lettuce and tangy sauce. Proper desi street burger, garma garam and full mast flavour.",
-      "image": "",
+      "description": "Crispy aloo tikki inside a soft bun with fresh onion, lettuce, and tangy sauce. Classic desi street-style burger served hot.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1792924466025-jfucb38vq7d.webp",
       "variants": [
         {
           "id": "regular",
@@ -32,8 +32,8 @@
       "id": "burger-schezwan",
       "name": "Schezwan Burger",
       "category": "Burger",
-      "description": "Spicy schezwan sauce with crunchy veggies and juicy veg patty inside toasted bun. Slight Indo-Chinese kick, perfect for spice lovers.",
-      "image": "",
+      "description": "Spicy schezwan sauce with crunchy vegetables and a crisp veg patty inside a toasted bun for spice lovers.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793519328288-6l8xdej05l5.webp",
       "variants": [
         {
           "id": "regular",
@@ -51,8 +51,8 @@
       "id": "burger-cheesy-garlic",
       "name": "Cheesy Garlic Burger",
       "category": "Burger",
-      "description": "Soft burger bun filled with juicy patty, creamy garlic mayo and melted cheese. Rich aroma, buttery taste, ekdum cheesy satisfaction.",
-      "image": "",
+      "description": "Soft burger bun filled with a crisp veg patty, creamy garlic mayo, and melted cheese for a rich buttery taste.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793519437676-2zmqsmsyvjr.webp",
       "variants": [
         {
           "id": "regular",
@@ -70,7 +70,7 @@
       "id": "burger-manchurian",
       "name": "Manchurian Burger",
       "category": "Burger",
-      "description": "Fusion style burger with crispy manchurian patty, tangy sauce and crunchy veggies. Indo-Chinese street flavour packed inside soft toasted bun.",
+      "description": "Fusion-style burger with a crispy veg manchurian patty, tangy sauce, and crunchy vegetables inside a soft toasted bun.",
       "image": "",
       "variants": [
         {
@@ -89,8 +89,8 @@
       "id": "burger-veg-lovers",
       "name": "Veg Lovers Burger",
       "category": "Burger",
-      "description": "Loaded burger with fresh vegetables, crunchy lettuce and balanced sweet-spicy sauce. Light yet full flavour, perfect for veggie lovers.",
-      "image": "",
+      "description": "Loaded burger layered with fresh vegetables, crisp lettuce, and balanced sweet-tangy sauce.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793881697653-64xvssklw8j.webp",
       "variants": [
         {
           "id": "regular",
@@ -108,8 +108,8 @@
       "id": "burger-korean",
       "name": "Korean Burger",
       "category": "Burger",
-      "description": "Juicy patty coated with spicy sweet Korean style sauce, fresh lettuce and crunchy veggies. Unique flavour twist with addictive street taste.",
-      "image": "",
+      "description": "Crisp veg patty coated with spicy-sweet Korean-style sauce, fresh lettuce, and crunchy vegetables.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793870552155-5xqcpvterl3.webp",
       "variants": [
         {
           "id": "regular",
@@ -127,8 +127,8 @@
       "id": "burger-african-peri-peri",
       "name": "African Peri Peri Burger",
       "category": "Burger",
-      "description": "Fiery peri peri sauce layered over juicy patty with fresh vegetables. Spicy, tangy and bold flavour that wakes up your taste buds.",
-      "image": "",
+      "description": "Fiery peri peri seasoning layered over a crisp veg patty with fresh vegetables for a bold, tangy flavour.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793882911843-i2bhyb1bdec.webp",
       "variants": [
         {
           "id": "regular",
@@ -146,8 +146,8 @@
       "id": "burger-la-mexicano",
       "name": "La Mexicano Burger",
       "category": "Burger",
-      "description": "Mexican style burger with spicy seasoning, crunchy veggies and zesty sauce. Slight tangy kick with bold flavour in every bite.",
-      "image": "",
+      "description": "Mexican-style burger with zesty seasoning, crunchy vegetables, and a tangy house sauce.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793883135702-1vos2rs08vui.webp",
       "variants": [
         {
           "id": "regular",
@@ -165,8 +165,8 @@
       "id": "burger-tandoori-tadka",
       "name": "Tandoori Tadka Burger",
       "category": "Burger",
-      "description": "Smoky tandoori masala patty with creamy tadka sauce and fresh vegetables. Desi flavour explosion inside soft bun, warm and satisfying.",
-      "image": "",
+      "description": "Smoky tandoori masala patty paired with creamy tadka sauce and crisp vegetables inside a soft bun.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793519641142-48m37u1zne.webp",
       "variants": [
         {
           "id": "regular",
@@ -184,8 +184,8 @@
       "id": "burger-jain-chipotle",
       "name": "Jain Chipotle Burger",
       "category": "Burger",
-      "description": "Jain friendly burger with smoky chipotle flavour and crunchy vegetables. Simple ingredients but bold taste, clean and satisfying bite.",
-      "image": "",
+      "description": "Simple pure veg burger prepared with smoky chipotle seasoning and crunchy vegetables.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793519503691-v3v78ahfy1c.webp",
       "variants": [
         {
           "id": "regular",
@@ -203,8 +203,8 @@
       "id": "burger-punjabi-makni",
       "name": "Punjabi Makni Burger",
       "category": "Burger",
-      "description": "Rich buttery makni sauce layered over juicy patty with fresh veggies. Creamy Punjabi flavour giving proper comfort food feeling.",
-      "image": "",
+      "description": "Rich buttery makhni-style sauce layered over a crisp veg patty with fresh crunchy vegetables.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793884517997-6c7hnkfem2u.webp",
       "variants": [
         {
           "id": "regular",
@@ -222,8 +222,8 @@
       "id": "burger-hot-like-hill",
       "name": "Hot Like Hill Burger",
       "category": "Burger",
-      "description": "Super spicy burger with fiery lava style sauce and crunchy vegetables. Heat lovers favourite, bold flavour with thrilling spicy punch.",
-      "image": "",
+      "description": "Extra spicy burger coated with fiery lava-style sauce and crunchy vegetables for heat lovers.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793883664008-uwg2ozyec9i.webp",
       "variants": [
         {
           "id": "regular",
@@ -241,8 +241,8 @@
       "id": "burger-shahi-hydrabadi",
       "name": "Shahi Hydrabadi Burger",
       "category": "Burger",
-      "description": "Premium style burger with rich creamy sauce, soft bun and cheesy layers. Smooth royal flavour inspired by classic Hyderabadi taste.",
-      "image": "",
+      "description": "Rich creamy sauce layered over a crisp veg patty inside a soft toasted bun with cheese.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1792924057910-jz5sv3v0uz.webp",
       "variants": [
         {
           "id": "regular",
@@ -260,103 +260,103 @@
       "id": "burger-bhau-special",
       "name": "Bhau Special Open Burger",
       "category": "Burger",
-      "description": "House special open burger with double tikki, melted cheese and signature sauce. Big portion, full flavour and proper street food satisfaction.",
-      "image": "",
+      "description": "Signature open burger loaded with double aloo tikki patties, melted cheese, and house special sauce.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793884310915-cipnf0t1t5.webp",
       "price": 100
     },
     {
       "id": "fries-classic",
       "name": "Classic Salted Fries",
       "category": "French Fries",
-      "description": "Golden crispy potato fries sprinkled with perfect salt. Crunchy outside, soft inside, garma garam snack that goes perfectly with ketchup or mayo.",
-      "image": "",
+      "description": "Golden crispy potato fries lightly tossed with salt and served hot as a classic crunchy snack.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793884659650-0h3wqsv4nils.webp",
       "price": 50
     },
     {
       "id": "fries-peri-peri",
       "name": "Peri Peri Fries",
       "category": "French Fries",
-      "description": "Hot crispy fries tossed in spicy peri peri seasoning. Tangy, fiery and slightly chatpata flavour that makes every bite exciting.",
-      "image": "",
+      "description": "Hot crispy potato fries tossed in tangy, spicy peri peri seasoning.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793884794149-g8i0sqzjwg.webp",
       "price": 60
     },
     {
       "id": "fries-loaded",
       "name": "Loaded Fries",
       "category": "French Fries",
-      "description": "Fresh crispy fries topped with creamy sauces and melted cheese. Messy, cheesy and fully satisfying street style snack for true fast-food lovers.",
-      "image": "",
+      "description": "Crispy golden fries topped with creamy sauces and melted cheese for a rich street-style snack.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793885146495-s75ug7bdjvd.webp",
       "price": 100
     },
     {
       "id": "sandwich-cheese-chilli",
       "name": "Cheese Chilli Sandwich",
       "category": "Sandwich",
-      "description": "Toasted bread stuffed with creamy cheese and spicy green chilli chutney. Crunchy outside, melty inside, perfect street style sandwich.",
-      "image": "",
+      "description": "Toasted bread stuffed with creamy cheese and spicy green chilli chutney.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793885588497-ni761ry4yxj.webp",
       "price": 30
     },
     {
       "id": "sandwich-schezwan-chilli",
       "name": "Schezwan Chilli Sandwich",
       "category": "Sandwich",
-      "description": "Crispy toasted sandwich with fiery schezwan chutney and crunchy vegetables. Spicy Indo-Chinese flavour with bold street food kick.",
-      "image": "",
+      "description": "Crispy toasted sandwich filled with fiery schezwan chutney and crunchy vegetables.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1794590359234-gzf8b8pnvck.webp",
       "price": 40
     },
     {
       "id": "sandwich-cheese-corn",
       "name": "Cheese Corn Sandwich",
       "category": "Sandwich",
-      "description": "Sweet corn mixed with creamy cheese inside toasted sandwich. Light, cheesy and comforting snack with smooth balanced taste.",
-      "image": "",
+      "description": "Sweet corn mixed with creamy melted cheese inside a crisp toasted sandwich.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793885654398-17qde9tkb6k.webp",
       "price": 50
     },
     {
       "id": "sandwich-cheese-garlic",
       "name": "Cheese Garlic Sandwich",
       "category": "Sandwich",
-      "description": "Toasted sandwich layered with buttery garlic flavour and melted cheese. Aroma is amazing and every bite feels rich and satisfying.",
-      "image": "",
+      "description": "Toasted sandwich layered with buttery garlic spread and melted cheese.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793885922678-zswhgrrgf3m.webp",
       "price": 50
     },
     {
       "id": "sandwich-masala-tikki",
       "name": "Masala Tikki Sandwich",
       "category": "Sandwich",
-      "description": "Spicy aloo tikki with chutneys and crunchy vegetables inside grilled sandwich. Proper desi street food flavour in every bite.",
-      "image": "",
+      "description": "Spiced aloo tikki paired with house chutneys and crunchy vegetables inside grilled sandwich bread.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793973920765-phi4c4c3d3h.webp",
       "price": 60
     },
     {
       "id": "sandwich-paneer-delight",
       "name": "Paneer Delight Sandwich",
       "category": "Sandwich",
-      "description": "Soft paneer cubes mixed with spices inside crispy toasted bread. Rich, filling and perfect for paneer lovers.",
-      "image": "",
+      "description": "Soft paneer cubes seasoned with spices inside crisp toasted sandwich bread.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793974717869-5jwnztqpi0r.webp",
       "price": 60
     },
     {
       "id": "sandwich-veg-grill",
       "name": "Veg Grill Sandwich",
       "category": "Sandwich",
-      "description": "Grilled sandwich filled with fresh vegetables and chutney. Light, crunchy and refreshing flavour with classic Indian street taste.",
-      "image": "",
+      "description": "Grilled sandwich filled with fresh vegetables and tangy green chutney.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793974544471-om0ubq4ab78.webp",
       "price": 70
     },
     {
       "id": "sandwich-indori-jumbo",
       "name": "Indori Jumbo Sandwich",
       "category": "Sandwich",
-      "description": "Big jumbo sandwich packed with spicy Indori style filling and crunchy toast. Heavy portion with bold masala flavour.",
-      "image": "",
+      "description": "A 3-layer jumbo sandwich with a spicy Indori-style filling and paneer, served on crunchy toast.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1793974167351-f0togtempm.webp",
       "price": 80
     },
     {
       "id": "sandwich-bhau-manchurian-cheese",
       "name": "Bhau Special Manchurian Cheese Sandwich",
       "category": "Sandwich",
-      "description": "Special sandwich stuffed with manchurian filling and melted cheese. Indo-Chinese fusion taste with crispy toasted bread.",
+      "description": "House special toasted sandwich stuffed with veg manchurian filling and melted cheese.",
       "image": "",
       "price": 100
     },
@@ -364,8 +364,8 @@
       "id": "pizza-veg",
       "name": "Veg Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Fresh vegetables layered on soft pizza base with melted cheese and rich tomato sauce. Light, colourful and garma garam classic veggie delight.",
-      "image": "",
+      "description": "Fresh vegetables layered on a 7-inch pizza base with tomato sauce and melted cheese.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764343201-n3ze7da4uq.webp",
       "variants": [
         {
           "id": "regular",
@@ -383,8 +383,8 @@
       "id": "pizza-double-cheese-veg",
       "name": "Double Cheese Veg Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Extra cheese loaded pizza with fresh vegetables and creamy mozzarella layer. Every bite stretchy, cheesy and fully satisfying for cheese lovers.",
-      "image": "",
+      "description": "Extra-cheese 7-inch pizza topped with fresh vegetables and a generous mozzarella layer.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1794591901942-80d955ohr9.webp",
       "variants": [
         {
           "id": "regular",
@@ -402,7 +402,7 @@
       "id": "pizza-margherita",
       "name": "Margherita Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Classic Italian style pizza with rich tomato base, melted mozzarella and herbs. Simple, cheesy and comforting taste everyone enjoys.",
+      "description": "Classic 7-inch pizza with tomato herb sauce and melted mozzarella cheese.",
       "image": "",
       "variants": [
         {
@@ -421,7 +421,7 @@
       "id": "pizza-italian",
       "name": "Italian Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Herb seasoned pizza topped with vegetables and melted cheese on crispy base. Aromatic Italian flavour with soft centre and crunchy crust.",
+      "description": "Herb-seasoned 7-inch pizza topped with mixed vegetables and melted cheese on a crisp base.",
       "image": "",
       "variants": [
         {
@@ -440,7 +440,7 @@
       "id": "pizza-4-cheese",
       "name": "4 Cheese Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Premium pizza loaded with four rich cheeses melting together beautifully. Creamy texture, bold flavour and super indulgent bite for true cheese fans.",
+      "description": "Four-cheese blend melted over a crisp 7-inch pizza crust for cheese lovers.",
       "image": "",
       "variants": [
         {
@@ -459,8 +459,8 @@
       "id": "pizza-cheese-corn",
       "name": "Cheese Corn Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Sweet corn and melted cheese layered on crispy pizza base. Slight sweet taste with creamy cheese giving balanced and comforting flavour.",
-      "image": "",
+      "description": "Sweet corn kernels and melted cheese baked on a crisp 7-inch pizza crust.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785755845724-9qfj409dup6.webp",
       "variants": [
         {
           "id": "regular",
@@ -478,7 +478,7 @@
       "id": "pizza-tandoori-paneer",
       "name": "Tandoori Paneer Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Smoky tandoori paneer cubes on cheesy pizza base with Indian spices. Proper desi twist with spicy aroma and bold flavour.",
+      "description": "Smoky tandoori-spiced paneer cubes baked on a cheesy 7-inch pizza base.",
       "image": "",
       "variants": [
         {
@@ -497,7 +497,7 @@
       "id": "pizza-makhni-paneer",
       "name": "Makhni Paneer Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Paneer cubes coated in buttery makhni sauce on cheesy crust. Creamy, rich and full Punjabi flavour in every bite.",
+      "description": "Paneer cubes coated in buttery makhni-style sauce over a cheesy 7-inch pizza crust.",
       "image": "",
       "variants": [
         {
@@ -516,7 +516,7 @@
       "id": "pizza-peri-peri-paneer",
       "name": "Peri Peri Paneer Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Spicy peri peri paneer cubes layered on melted cheese pizza base. Bold flavour with fiery kick and soft cheesy texture.",
+      "description": "Spicy peri peri paneer cubes layered on melted mozzarella over a crisp 7-inch pizza crust.",
       "image": "",
       "variants": [
         {
@@ -535,8 +535,8 @@
       "id": "pizza-cheese-burst",
       "name": "Cheese Burst Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Pizza base filled with molten cheese inside crust and topped with extra cheese. Super creamy, stretchy and perfect for hardcore cheese lovers.",
-      "image": "",
+      "description": "7-inch pizza filled with molten cheese inside the crust and topped with extra mozzarella.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1794996325331-9p51041j5wu.webp",
       "variants": [
         {
           "id": "regular",
@@ -554,8 +554,8 @@
       "id": "pizza-cheesy-7",
       "name": "Cheesy 7 Pizza (7 inch)",
       "category": "Pizza",
-      "description": "Premium pizza loaded with seven rich cheeses creating deep creamy flavour. Smooth texture and luxurious cheesy taste in every bite.",
-      "image": "",
+      "description": "Seven-cheese blend baked over a crisp 7-inch crust for a rich, creamy cheese finish.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/products/1794905324119-egqb055pw0u.webp",
       "variants": [
         {
           "id": "regular",
@@ -573,15 +573,15 @@
       "id": "garlic-cheese",
       "name": "Cheese Garlic Bread",
       "category": "Garlic Bread",
-      "description": "Crispy toasted bread topped with buttery garlic spread and melted cheese. Amazing aroma with crunchy bite and soft cheesy centre.",
-      "image": "",
+      "description": "Crisp toasted garlic bread topped with buttery garlic spread and melted cheese.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764524698-hjvupc4xpbl.webp",
       "price": 50
     },
     {
       "id": "garlic-schezwan",
       "name": "Schezwan Garlic Bread",
       "category": "Garlic Bread",
-      "description": "Garlic bread layered with spicy schezwan sauce and herbs. Slight Indo-Chinese heat with crispy bread and bold flavour.",
+      "description": "Toasted garlic bread layered with spicy schezwan sauce and herbs.",
       "image": "",
       "price": 70
     },
@@ -589,7 +589,7 @@
       "id": "garlic-peri-peri",
       "name": "Peri Peri Garlic Bread",
       "category": "Garlic Bread",
-      "description": "Toasted garlic bread sprinkled with peri peri seasoning. Tangy, spicy and crunchy snack perfect with burgers or fries.",
+      "description": "Crisp toasted garlic bread dusted with tangy, spicy peri peri seasoning.",
       "image": "",
       "price": 70
     },
@@ -597,7 +597,7 @@
       "id": "garlic-makni",
       "name": "Makni Garlic Bread",
       "category": "Garlic Bread",
-      "description": "Garlic bread topped with creamy makhni style sauce and herbs. Rich buttery flavour with warm desi twist.",
+      "description": "Toasted garlic bread topped with creamy makhni-style sauce and aromatic herbs.",
       "image": "",
       "price": 80
     },
@@ -605,7 +605,7 @@
       "id": "garlic-cheesy-7",
       "name": "Cheesy 7 Garlic Bread",
       "category": "Garlic Bread",
-      "description": "Premium garlic bread loaded with rich cheese layers. Super creamy, extra cheesy and perfect indulgent snack.",
+      "description": "Toasted garlic bread loaded with a seven-cheese blend.",
       "image": "",
       "price": 100
     },
@@ -613,8 +613,8 @@
       "id": "garlic-veg-loaded",
       "name": "Veg Loaded Bread",
       "category": "Garlic Bread",
-      "description": "Garlic bread topped with vegetables, cheese and sauces. Colourful, crunchy and full street style flavour in every bite.",
-      "image": "",
+      "description": "Toasted garlic bread topped with fresh vegetables, melted cheese, and house sauces.",
+      "image": "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764284462-6ff832o0uis.webp",
       "price": 100
     }
   ]

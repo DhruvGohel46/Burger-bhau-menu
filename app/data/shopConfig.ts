@@ -3,10 +3,11 @@
 // This file re-exports them for backward compatibility and adds business logic.
 import { STORE } from "./storeConfig";
 import type { CartItem } from "@/app/store/cartStore";
+import type { DeliveryMethod } from "@/lib/types";
 
 // ─── Shop Details (from storeConfig.ts) ─────────────────
 export const SHOP_PHONE = STORE.phone;
-export const SHOP_NAME = `${STORE.name} (${STORE.branch})`;
+export const SHOP_NAME = STORE.name;
 export const SHOP_TAGLINE = STORE.tagline;
 export const WEBSITE_URL = STORE.websiteUrl;
 
@@ -40,49 +41,91 @@ export function getHaversineDistance(
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-// ─── WhatsApp Message Builder ───────────────────────────
+function formatFulfillmentLabel(deliveryMethod?: DeliveryMethod): string {
+    switch (deliveryMethod) {
+        case "pickup":
+            return "Self Pickup at Counter";
+        case "local_delivery":
+            return "Local Delivery (By Burger Bhau)";
+        case "rapido":
+            return "Rapido Parcel (Book Own Rider)";
+        case "contact":
+            return "Contact Store";
+        default:
+            return "Self Pickup at Counter";
+    }
+}
+
+// ─── WhatsApp Message Builder (Irani Café Bill Docket) ──
 export function buildWhatsAppMessage(
     cartItems: CartItem[],
     cartTotal: number,
     customerName?: string,
     customerAddress?: string,
-    customerPhone?: string
+    customerPhone?: string,
+    deliveryMethod?: DeliveryMethod,
+    notes?: string
 ): string {
     const now = new Date();
-    const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-    const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
-
-    const itemLines = cartItems.map((item) => {
-        const line = `• *${item.quantity}x* ${item.name}`;
-        const sub = item.variantLabel ? ` _(${item.variantLabel})_ ` : "";
-        const price = ` ... *₹${item.price * item.quantity}*`;
-        return `${line}${sub}${price}`;
+    const dateStr = now.toLocaleDateString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+    });
+    const timeStr = now.toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
     });
 
-    let msg = `━━━━━━━━━━━━━━━\n`;
-    msg += `      🍔 *NEW ORDER*      \n`;
-    msg += `━━━━━━━━━━━━━━━\n\n`;
-    
-    msg += `🏢 *${SHOP_NAME.toUpperCase()}*\n`;
-    msg += `📅 *Date:* ${dateStr}\n`;
-    msg += `⏰ *Time:* ${timeStr}\n\n`;
+    const itemLines = cartItems.map((item) => {
+        const variant = item.variantLabel ? ` (${item.variantLabel})` : "";
+        const extras =
+            item.extras && item.extras.length > 0
+                ? ` [${item.extras.map((e) => e.name).join(", ")}]`
+                : "";
+        return `- *${item.quantity}x* ${item.name}${variant}${extras} — *₹${item.price * item.quantity}*`;
+    });
 
-    msg += `📜 *ORDER SUMMARY:*\n`;
-    msg += `──────────────────\n`;
-    msg += `${itemLines.join("\n")}\n`;
-    msg += `──────────────────\n`;
-    msg += `💰 *TOTAL AMOUNT: ₹${cartTotal}*\n\n`;
-    
-    msg += `👤 *CUSTOMER DETAILS:*\n`;
-    msg += `──────────────────\n`;
-    if (customerName) msg += `👤 *Name:* ${customerName}\n`;
-    if (customerPhone) msg += `📱 *Phone:* ${customerPhone}\n`;
-    if (customerAddress) msg += `📍 *Address:* ${customerAddress}\n`;
-    
-    msg += `\n──────────────────\n`;
-    msg += `🚀 *Please confirm my order. Thank you!*`;
-    
-    return msg;
+    const lines: string[] = [
+        `========================`,
+        `*${SHOP_NAME.toUpperCase()}*`,
+        `100% Pure Vegetarian Kitchen`,
+        `========================`,
+        `*Date:* ${dateStr}`,
+        `*Time:* ${timeStr}`,
+        `*Fulfillment:* ${formatFulfillmentLabel(deliveryMethod)}`,
+        ``,
+        `*ORDER SUMMARY*`,
+        `------------------------`,
+        ...itemLines,
+        `------------------------`,
+        `*TOTAL AMOUNT: ₹${cartTotal}*`,
+    ];
+
+    const hasCustomerDetails =
+        Boolean(customerName?.trim()) ||
+        Boolean(customerPhone?.trim()) ||
+        Boolean(customerAddress?.trim()) ||
+        Boolean(notes?.trim());
+
+    if (hasCustomerDetails) {
+        lines.push(``);
+        lines.push(`*CUSTOMER DETAILS*`);
+        lines.push(`------------------------`);
+        if (customerName?.trim()) lines.push(`*Name:* ${customerName.trim()}`);
+        if (customerPhone?.trim()) lines.push(`*Phone:* ${customerPhone.trim()}`);
+        if (customerAddress?.trim()) lines.push(`*Address:* ${customerAddress.trim()}`);
+        if (notes?.trim()) lines.push(`*Notes:* ${notes.trim()}`);
+    }
+
+    lines.push(``);
+    lines.push(`------------------------`);
+    lines.push(`Please confirm my order. Thank you.`);
+
+    return lines.join("\n");
 }
 
 export function buildWhatsAppUrl(
@@ -91,13 +134,23 @@ export function buildWhatsAppUrl(
     customerName?: string,
     customerAddress?: string,
     customerPhone?: string,
-    whatsappNumber?: string
+    whatsappNumber?: string,
+    deliveryMethod?: DeliveryMethod,
+    notes?: string
 ): string {
     const targetNum = (whatsappNumber || SHOP_PHONE).replace(/[^0-9]/g, "");
     if (cartItems.length === 0) {
-        return `https://wa.me/${targetNum}?text=${encodeURIComponent(`Hello ${SHOP_NAME}!`)}`;
+        return `https://wa.me/${targetNum}?text=${encodeURIComponent(`Hello ${SHOP_NAME}, I would like to place an order.`)}`;
     }
-    const message = buildWhatsAppMessage(cartItems, cartTotal, customerName, customerAddress, customerPhone);
+    const message = buildWhatsAppMessage(
+        cartItems,
+        cartTotal,
+        customerName,
+        customerAddress,
+        customerPhone,
+        deliveryMethod,
+        notes
+    );
     return `https://wa.me/${targetNum}?text=${encodeURIComponent(message)}`;
 }
 

@@ -1,0 +1,912 @@
+/* Vintage Mumbai / Irani Cafe Kitchen Order Docket Styles */
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .page * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.pageWrap {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+
+.page {
+  flex: 1;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-claude-sans), "Inter", system-ui, sans-serif;
+  padding: 16px 16px 64px;
+  overflow-x: clip;
+  border-top: 3px solid var(--brass);
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Header */
+.headerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 16px;
+  border-bottom: 1px dashed var(--border-strong);
+  margin-bottom: 20px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headerNavRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.backLink:hover {
+  background-color: var(--card-hover);
+  border-color: var(--accent);
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.navBtn:hover {
+  background-color: var(--card-hover);
+}
+
+.backLink:focus-visible,
+.navBtn:focus-visible,
+.orderCard:focus-visible,
+.primaryBtn:focus-visible,
+.whatsappBtn:focus-visible,
+.callBtn:focus-visible,
+.copyBtn:focus-visible,
+.mapsBtn:focus-visible,
+.footerLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pageTitle {
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+/* Loading & Empty / Error States */
+.centerShell {
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-family: var(--font-claude-sans), "Inter", system-ui, sans-serif;
+}
+
+.stateCard {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--cafe-green);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.stateIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 22px;
+}
+
+.stateIconDanger {
+  background-color: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.stateTitle {
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 8px 0;
+}
+
+.stateBody {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 auto 24px;
+  max-width: 340px;
+  line-height: 1.5;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.primaryBtn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Order History List */
+.ordersList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.orderCard {
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-xs);
+  text-decoration: none;
+  color: var(--text);
+  display: block;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.orderCard:hover {
+  background-color: var(--card-hover);
+  border-color: var(--accent);
+}
+
+.orderCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.orderNumber {
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+  margin-bottom: 4px;
+}
+
+.orderDate {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.orderItemsBox {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  border-top: 1px dashed var(--border-strong);
+  border-bottom: 1px dashed var(--border-strong);
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orderItemRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.orderItemPrice {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.moreItems {
+  font-size: 12px;
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.orderCardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.methodTag {
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.methodIcon {
+  color: var(--accent-ink);
+}
+
+.orderTotalWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.orderTotal {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.chevron {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Status Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.badgeSuccess {
+  color: var(--cafe-green);
+  background-color: var(--cafe-green-soft);
+  border-color: rgba(30, 77, 59, 0.3);
+}
+
+.badgeAccent {
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.badgeBrass {
+  color: var(--brass);
+  background-color: var(--brass-soft);
+  border-color: rgba(143, 99, 25, 0.35);
+}
+
+.badgeDanger {
+  color: var(--danger);
+  background-color: var(--danger-soft);
+  border-color: rgba(185, 28, 28, 0.3);
+}
+
+/* Order Tracking Docket Cards */
+.docketCard {
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--cafe-green);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.docketHeroTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.docketOrderId {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+}
+
+.docketHeroTitle {
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 8px 0;
+  line-height: 1.25;
+}
+
+.docketHeroSub {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 16px 0;
+  line-height: 1.5;
+}
+
+.metaPillsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.metaPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.metaPillIcon {
+  color: var(--accent-ink);
+}
+
+.actionButtonsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 440px) {
+  .actionButtonsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.whatsappBtn {
+  min-height: 48px;
+  padding: 12px 14px;
+  background-color: var(--cafe-green);
+  color: var(--accent-text);
+  border: 1px solid var(--cafe-green);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.whatsappBtn:hover {
+  background-color: var(--cafe-green-hover);
+}
+
+.callBtn {
+  min-height: 48px;
+  padding: 12px 14px;
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-ink);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.callBtn:hover {
+  background-color: var(--card-hover);
+  border-color: var(--accent);
+}
+
+.noticeBox {
+  background-color: var(--brass-soft);
+  border: 1px solid rgba(143, 99, 25, 0.35);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.noticeBoxReady {
+  background-color: var(--cafe-green-soft);
+  border-color: rgba(30, 77, 59, 0.35);
+}
+
+.noticeIcon {
+  font-size: 18px;
+  color: var(--brass);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.noticeBoxReady .noticeIcon {
+  color: var(--cafe-green);
+}
+
+.noticeTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 4px 0;
+}
+
+.noticeBody {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Section Title inside Docket */
+.sectionTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sectionTitle {
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionIcon {
+  color: var(--accent-ink);
+  font-size: 15px;
+}
+
+/* Stepper */
+.stepperList {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepRow {
+  display: flex;
+  gap: 14px;
+  position: relative;
+}
+
+.stepRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stepNode {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg);
+  border: 2px solid var(--border-strong);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.stepNodeDone {
+  background-color: var(--cafe-green-soft);
+  border-color: var(--cafe-green);
+  color: var(--cafe-green);
+}
+
+.stepNodeCurrent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.stepLine {
+  width: 2px;
+  flex: 1;
+  min-height: 32px;
+  background-color: var(--border);
+  margin: 4px 0;
+}
+
+.stepLineDone {
+  background-color: var(--cafe-green);
+}
+
+.stepContent {
+  flex: 1;
+  padding-bottom: 20px;
+}
+
+.stepContentLast {
+  padding-bottom: 0;
+}
+
+.stepHeadRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.stepTitleDone {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.stepTitleCurrent {
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.stepTime {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.stepDesc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+.stepDescDone {
+  color: var(--text-secondary);
+}
+
+.inProgressTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  margin-top: 6px;
+}
+
+/* UTR Box */
+.utrBox {
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.utrMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.utrLabel {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.utrValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.copyBtn {
+  min-height: 44px;
+  padding: 8px 14px;
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-ink);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.copyBtn:hover {
+  background-color: var(--card-hover);
+  border-color: var(--accent);
+}
+
+.copyBtnDone {
+  background-color: var(--cafe-green);
+  border-color: var(--cafe-green);
+  color: var(--accent-text);
+}
+
+.copyBtnDone:hover {
+  background-color: var(--cafe-green-hover);
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.totalLabel {
+  color: var(--text-secondary);
+}
+
+.totalValue {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+}
+
+/* Itemized list */
+.itemsLedger {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ledgerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.ledgerName {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.variantPill {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+}
+
+.ledgerPrice {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.customerInfoBox {
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.customerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text);
+}
+
+.customerKey {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.customerVal {
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Store Location Card */
+.storeRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.storeIconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-ink);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.storeTitle {
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 4px 0;
+}
+
+.storeAddress {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.storeHours {
+  font-size: 13px;
+  color: var(--cafe-green);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+
+.mapsBtn {
+  min-height: 46px;
+  padding: 10px 14px;
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.mapsBtn:hover {
+  background-color: var(--card-hover);
+  border-color: var(--accent);
+}
+
+.footerReturn {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  color: var(--accent-ink);
+}

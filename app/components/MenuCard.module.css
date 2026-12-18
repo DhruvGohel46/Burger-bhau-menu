@@ -1,4 +1,4 @@
-/* Hallmark · polish · app/components/MenuCard · editorial menu card */
+/* MenuCard — Vintage Irani café ledger dish card */
 
 @media (prefers-reduced-motion: reduce) {
   .card,
@@ -10,9 +10,10 @@
 
 .card {
   display: flex;
+  align-items: flex-start;
   gap: 12px;
   padding: 12px;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: var(--card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-xs);
@@ -27,20 +28,21 @@
 @media (hover: hover) {
   .card:hover {
     box-shadow: var(--shadow-sm);
-    border-color: var(--border-strong);
+    border-color: var(--brass);
     background: var(--card-hover);
   }
 }
 
-.card:active {
-  background: var(--card-hover);
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .imageWrap {
   position: relative;
   width: 76px;
   height: 76px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   flex: 0 0 auto;
   background: var(--bg-secondary);
@@ -49,33 +51,111 @@
 
 .imageWrap :global(img) {
   object-fit: cover;
+  display: block;
 }
 
-.centerContent {
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--bg);
+  color: var(--brass);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xs);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.placeholderIcon {
+  opacity: 0.9;
+}
+
+.placeholderLabel {
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--muted-2);
+}
+
+.body {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 0;
+  gap: 6px;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 2px 8px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+  line-height: 1.3;
+}
+
+.tagAccent {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-border);
+}
+
+.titleLedgerRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
 }
 
 .title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
   margin: 0;
   color: var(--text);
-  font-family: var(--font-claude-serif), 'Lora', Georgia, serif;
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
   letter-spacing: 0;
 }
 
+.leaderLine {
+  flex: 1 1 16px;
+  min-width: 12px;
+  border-bottom: 1px dotted var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.price {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
+  line-height: 1.25;
+  text-align: right;
+  white-space: nowrap;
+}
+
 .desc {
-  margin-top: 4px;
+  margin: 0;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--text-secondary);
-  font-family: var(--font-claude-sans), 'Inter', sans-serif;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
   overflow: hidden;
   display: -webkit-box;
   line-clamp: 2;
@@ -83,30 +163,24 @@
   -webkit-box-orient: vertical;
 }
 
-.actionColumn {
-  flex: 0 0 auto;
+.bottomRow {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding-left: 8px;
+  margin-top: 4px;
 }
 
-.price {
-  font-size: 14px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  font-family: var(--font-claude-sans), 'Inter', sans-serif;
-  letter-spacing: 0;
-  line-height: 1.2;
-  text-align: right;
+.variantHint {
+  font-size: 12px;
+  color: var(--muted-2);
+  font-weight: 400;
 }
 
 .addButton {
-  height: 32px;
-  padding: 0 12px;
+  min-height: 44px;
+  min-width: 84px;
+  padding: 0 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--accent);
   background: var(--accent);
@@ -120,9 +194,8 @@
   white-space: nowrap;
   transition:
     background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
-  font-family: var(--font-claude-sans), 'Inter', sans-serif;
+    border-color var(--duration-fast) var(--ease-out);
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
 }
 
 @media (hover: hover) {
@@ -132,12 +205,13 @@
   }
 }
 
-.addButton:active {
-  transform: scale(0.97);
+.addButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .qty {
-  height: 32px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   border-radius: var(--radius-sm);
@@ -147,8 +221,8 @@
 }
 
 .qtyBtn {
-  width: 28px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -161,21 +235,23 @@
 
 @media (hover: hover) {
   .qtyBtn:hover {
-    background: var(--border);
+    background: var(--accent-hover);
   }
 }
 
-.qtyBtn:active {
-  background: var(--border-strong);
+.qtyBtn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
 }
 
 .qtyVal {
-  min-width: 20px;
-  padding: 0 3px;
+  min-width: 24px;
+  padding: 0 4px;
   text-align: center;
-  font-weight: 800;
-  font-size: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-text);
   background: transparent;
-  font-family: var(--font-claude-sans), 'Inter', sans-serif;
+  font-family: var(--font-claude-sans), "Inter", sans-serif;
 }
