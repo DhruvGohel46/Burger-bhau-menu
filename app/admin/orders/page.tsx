@@ -114,7 +114,7 @@ function buildCustomerWhatsAppUrl(order: Order, customText?: string) {
     let text = customText;
     if (!text) {
         if (order.status === "Ready For Pickup") {
-            text = `Hi ${order.customer_name}! Your Burger Bhau Order #${order.order_number || order.id.slice(0, 6)} is FRESH & READY FOR PICKUP at our counter! Pickup location: Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot. See you soon!`;
+            text = `Hi ${order.customer_name}! Your Burger Bhau Order #${order.order_number || order.id.slice(0, 6)} is FRESH & READY FOR PICKUP at our counter! Pickup location: Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot. See you soon!`;
         } else if (order.status === "Accepted") {
             text = `Hi ${order.customer_name}! Your Burger Bhau Order #${order.order_number || order.id.slice(0, 6)} has been ACCEPTED by our kitchen. We are preparing it fresh for you!`;
         } else if (order.status === "Preparing") {

@@ -5,9 +5,8 @@ import storedReviews from "@/public/data/reviews.json";
 import { GoogleReviewsData } from "@/lib/types";
 import LandingNav from "@/app/components/landing/LandingNav";
 import HeroSection from "@/app/components/landing/HeroSection";
-import TrustStrip from "@/app/components/landing/TrustStrip";
-import TastingMenuBoard3D from "@/app/components/landing/TastingMenuBoard3D";
-import MostLovedSection from "@/app/components/landing/MostLovedSection";
+import BhauNiKahani from "@/app/components/landing/BhauNiKahani";
+import FoodShowcaseSections from "@/app/components/landing/FoodShowcaseSections";
 import ReviewsSection from "@/app/components/landing/ReviewsSection";
 import FindUsSection from "@/app/components/landing/FindUsSection";
 import FaqSection from "@/app/components/landing/FaqSection";
@@ -65,7 +64,7 @@ export default async function HomePage() {
                 as="image"
                 type="image/webp"
                 imageSrcSet="/hero-400.webp 400w, /hero-600.webp 600w, /hero-800.webp 800w, /hero-1200.webp 1200w"
-                imageSizes="(max-width: 768px) 100vw, 460px"
+                imageSizes="(max-width: 768px) 86vw, 460px"
                 fetchPriority="high"
             />
             <script
@@ -83,9 +82,8 @@ export default async function HomePage() {
             <LandingNav />
             <main>
                 <HeroSection />
-                <TrustStrip />
-                <TastingMenuBoard3D items={items} />
-                <MostLovedSection items={items} />
+                <FoodShowcaseSections items={items} />
+                <BhauNiKahani items={items} />
                 <ReviewsSection initialData={storedReviews as unknown as GoogleReviewsData} />
                 <FindUsSection />
                 <FaqSection />

@@ -908,7 +908,7 @@ export default function CheckoutPage() {
                                                             <span className={styles.radioContent}>
                                                                 <span className={styles.radioTitle}>Self Pickup at Counter</span>
                                                                 <span className={styles.radioDesc}>
-                                                                    Collect directly from Burger Bhau, Besides Axis Bank, Rolex Road. No minimum order.
+                                                                    Collect directly from Burger Bhau, Beside Axis Bank, Rolex Road. No minimum order.
                                                                 </span>
                                                             </span>
                                                         </label>

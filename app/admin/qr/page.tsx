@@ -104,7 +104,7 @@ export default function AdminQrPage() {
 
                                 <div className={styles.scanNotice}>
                                     <strong>Scan to view menu & directions</strong>
-                                    <span>Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya</span>
+                                    <span>Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya</span>
                                 </div>
                             </div>
 

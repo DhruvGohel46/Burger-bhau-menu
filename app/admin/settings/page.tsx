@@ -62,7 +62,7 @@ export default function AdminSettingsPage() {
         gst_number: "",
         shop_phone: "919558941555",
         whatsapp_number: "919558941555",
-        address: "Besides Axis Bank, Surbhi Possible 3, Rolex road, Kothariya, Rajkot",
+        address: "Beside Axis Bank, Surbhi Possible 3, Rolex road, Kothariya, Rajkot",
         google_maps_url: "https://maps.app.goo.gl/NQHTQ1Uv6DyS1uhm6",
         upi_id: "",
         upi_name: "Burger Bhau Kothariya",

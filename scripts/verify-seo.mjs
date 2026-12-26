@@ -139,7 +139,7 @@ try {
         'tel link not found in homepage HTML'
     );
     assert(
-        indexHtml.includes('Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya') &&
+        indexHtml.includes('Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya') &&
         indexHtml.includes('360004'),
         'Full street address, landmark, and postal code 360004 are visible in out/index.html',
         'Address components missing in homepage HTML'

@@ -1,0 +1,312 @@
+/* Horizontal Snap Product Slider */
+
+.sliderSection {
+  width: 100%;
+  padding: 6px 0 24px 0;
+  overflow: hidden;
+}
+
+.topControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.arrowBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.arrowBtn:hover:not(:disabled) {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.arrowBtn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.positionPill {
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* Stage holding center + side cards */
+@keyframes staggeredEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.trackStage {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  min-height: 490px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+  user-select: none;
+  animation: staggeredEnter 0.32s var(--ease-out) both;
+}
+
+.slideCard {
+  position: absolute;
+  width: min(86vw, 390px);
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  will-change: transform, opacity;
+  box-shadow: var(--shadow-md);
+}
+
+.centerCard {
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(200, 67, 20, 0.32);
+}
+
+.sideCard {
+  cursor: pointer;
+}
+
+.cardImgWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.cardImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vegDotWrap {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--card);
+  border: 1.5px solid var(--cafe-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vegDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cafe-green);
+}
+
+.cardBody {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.itemTitle {
+  font-family: var(--font-funky);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  margin: 0;
+}
+
+.priceText {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.itemDesc {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.variantRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.variantChip {
+  flex: 1 1 auto;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.variantChip strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.variantChipActive {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.actionWrap {
+  margin-top: 2px;
+}
+
+.addBtn {
+  width: 100%;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.addBtn:hover {
+  background: var(--accent-hover);
+}
+
+.addBtn:active {
+  transform: scale(0.97);
+}
+
+.addIcon {
+  font-size: 14px;
+}
+
+.qtyControl {
+  width: 100%;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--cafe-green);
+  color: #FAF6E8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.qtyBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-xs);
+  background: rgba(250, 246, 232, 0.16);
+  border: none;
+  color: #FAF6E8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.qtyValue {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .topControls {
+    margin-bottom: 8px;
+  }
+
+  .trackStage {
+    min-height: 405px;
+  }
+
+  .cardImgWrap {
+    aspect-ratio: 16 / 9;
+  }
+
+  .cardBody {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trackStage,
+  .slideCard {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -14,7 +14,7 @@ export const FAQ_ITEMS: FaqEntry[] = [
     {
         id: "location",
         question: "Where is Burger Bhau Kothariya located in Rajkot?",
-        answer: "Burger Bhau Kothariya is located Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot, Gujarat 360004, with plenty of parking space available outside for visitors. Use the Get Directions link on our website to open turn-by-turn navigation directly to our store pin on Google Maps.",
+        answer: "Burger Bhau Kothariya is located Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot, Gujarat 360004, with plenty of parking space available outside for visitors. Use the Get Directions link on our website to open turn-by-turn navigation directly to our store pin on Google Maps.",
     },
     {
         id: "hours",

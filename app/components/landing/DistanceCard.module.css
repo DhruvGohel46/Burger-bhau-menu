@@ -1,4 +1,4 @@
-/* Burger Bhau live distance card */
+/* Burger Bhau live distance card — compact semi-transparent glass style */
 
 @media (prefers-reduced-motion: reduce) {
   .card,
@@ -10,36 +10,29 @@
 
 .card {
   position: relative;
-  background: var(--card);
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--brass);
+  background: rgba(20, 16, 13, 0.46);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(250, 246, 232, 0.22);
+  border-left: 3px solid #DFBA6B;
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-xs);
-  padding: 14px 16px;
-  min-height: 84px;
+  padding: 9px 12px;
+  min-height: 54px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
   box-sizing: border-box;
-  margin: 2px 0 4px 0;
+  margin: 0;
   transition: border-color var(--duration-fast) var(--ease-out),
               background-color var(--duration-fast) var(--ease-out);
-}
-
-@media (max-width: 480px) {
-  .card {
-    padding: 12px 14px;
-    min-height: 80px;
-    gap: 6px;
-  }
 }
 
 .contentWrap,
 .loadingWrap {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   width: 100%;
 }
 
@@ -61,16 +54,16 @@
 
 .metaLabel {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  color: var(--muted);
+  color: #E4D8B0;
 }
 
 .metaIcon {
-  font-size: 12px;
-  width: 12px;
-  height: 12px;
-  color: var(--accent-ink);
+  font-size: 11px;
+  width: 11px;
+  height: 11px;
+  color: #DFBA6B;
   flex-shrink: 0;
 }
 
@@ -78,58 +71,58 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
+  padding: 2px 7px;
+  background: rgba(250, 246, 232, 0.12);
+  border: 1px solid rgba(250, 246, 232, 0.20);
   border-radius: var(--radius-xs);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: #FAF6E8;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
 .badgeIcon {
-  font-size: 11px;
-  width: 11px;
-  height: 11px;
-  color: var(--cafe-green);
+  font-size: 10px;
+  width: 10px;
+  height: 10px;
+  color: #DFBA6B;
 }
 
 .headline {
   margin: 0;
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: 16px;
-  line-height: 1.38;
-  color: var(--text);
+  font-size: 14px;
+  line-height: 1.35;
+  color: #FAF6E8;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .distanceHighlight {
-  color: var(--accent-ink);
+  color: #DFBA6B;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  border-bottom: 1.5px solid var(--accent-ink);
+  border-bottom: 1.5px solid #DFBA6B;
 }
 
 @media (min-width: 600px) {
   .headline {
-    font-size: 17px;
+    font-size: 15px;
   }
 }
 
 .skeletonLine {
-  height: 18px;
-  width: 88%;
-  background: var(--bg-secondary);
+  height: 14px;
+  width: 82%;
+  background: rgba(250, 246, 232, 0.16);
   border-radius: var(--radius-xs);
 }
 
 .skeletonShort {
-  height: 14px;
-  width: 58%;
-  background: var(--bg-secondary);
+  height: 11px;
+  width: 52%;
+  background: rgba(250, 246, 232, 0.12);
   border-radius: var(--radius-xs);
 }

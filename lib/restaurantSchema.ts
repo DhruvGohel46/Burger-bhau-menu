@@ -53,7 +53,7 @@ function buildBaseLocalBusinessFields() {
             suitableForDiet: "https://schema.org/VegetarianDiet",
             address: {
                 "@type": "PostalAddress",
-                streetAddress: "Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya",
+                streetAddress: "Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya",
                 addressLocality: "Rajkot",
                 addressRegion: "Gujarat",
                 postalCode: "360004",

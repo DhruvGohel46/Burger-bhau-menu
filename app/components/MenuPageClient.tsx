@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import Link from "next/link";
 import { STORE } from "@/app/data/storeConfig";
 import { getDynamicCategories, getDynamicMenuItems, MenuItem, MenuCategory } from "@/app/data/menu";
 import Header from "@/app/components/Header";
 import CategoryNav from "@/app/components/CategoryNav";
 import MenuSection from "@/app/components/MenuSection";
+import CategoryWheel from "@/app/components/menu/CategoryWheel";
+import ProductSlider from "@/app/components/menu/ProductSlider";
 import FloatingCartBar from "@/app/components/FloatingCartBar";
 import FloatingActions from "@/app/components/FloatingActions";
 import CartDrawer from "@/app/components/CartDrawer";
@@ -17,7 +19,7 @@ import { useCartStore } from "@/app/store/cartStore";
 import StoreStatusBadge from "@/app/components/StoreStatusBadge";
 import LandingFooter from "@/app/components/landing/LandingFooter";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSearch, faCamera, faTimes } from "@fortawesome/free-solid-svg-icons";
+import { faSearch, faCamera, faTimes, faList, faCompass } from "@fortawesome/free-solid-svg-icons";
 
 export default function MenuPageClient({
     initialCategories,
@@ -31,15 +33,16 @@ export default function MenuPageClient({
     const previewItem = useCartStore((s) => s.previewItem);
     const setPreviewItem = useCartStore((s) => s.setPreviewItem);
 
-    // Initialized from build-time SSR server props
     const [allCategories, setAllCategories] = useState<MenuCategory[]>(initialCategories);
     const [allItems, setAllItems] = useState<MenuItem[]>(initialItems);
     const [searchQuery, setSearchQuery] = useState("");
+    const [showAllList, setShowAllList] = useState(false);
+    const [activeCatIndex, setActiveCatIndex] = useState(0);
+    const [isWheelSticky, setIsWheelSticky] = useState(false);
 
-    // Refs to track previous overlay states
     const lastOverlayRef = useRef(false);
 
-    // Silent background refresh for real-time Supabase updates without blocking initial static render
+    // Silent background refresh for real-time Supabase updates
     useEffect(() => {
         async function refreshMenu() {
             try {
@@ -48,20 +51,20 @@ export default function MenuPageClient({
                 if (cats && cats.length > 0) setAllCategories(cats);
                 if (items && items.length > 0) setAllItems(items);
             } catch {
-                // Ignore refresh errors, initial static items are already rendered
+                // Keep initial static items
             }
         }
         refreshMenu();
     }, []);
 
-    // Handle Mobile Hardware Back Button safely without triggering programmatic router conflicts
+    // Handle Mobile Hardware Back Button safely
     useEffect(() => {
         const isAnyOpen = isCartOpen || !!previewItem;
         if (isAnyOpen && !lastOverlayRef.current) {
             try {
                 window.history.pushState({ overlay: true }, "");
             } catch {
-                // Ignore history error in restricted environments
+                // Ignore history error
             }
             lastOverlayRef.current = true;
         } else if (!isAnyOpen) {
@@ -69,64 +72,112 @@ export default function MenuPageClient({
         }
     }, [isCartOpen, previewItem]);
 
-    // Listener for hardware back button popstate
     useEffect(() => {
         const handlePopState = () => {
             setIsCartOpen(false);
             setPreviewItem(null);
             lastOverlayRef.current = false;
         };
-
         window.addEventListener("popstate", handlePopState);
         return () => window.removeEventListener("popstate", handlePopState);
     }, [setIsCartOpen, setPreviewItem]);
 
-    // Filter items based on Search Query
-    const filteredItems = allItems.filter((item) => {
-        return (
-            item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            item.description.toLowerCase().includes(searchQuery.toLowerCase())
-        );
-    });
+    // Group items by category
+    const activeCategories = useMemo(() => {
+        const categoriesMap = new Map<string, MenuCategory>();
+        allCategories.forEach((c) => categoriesMap.set(c.name.trim().toLowerCase(), c));
+        allItems.forEach((item) => {
+            const catKey = item.category?.trim().toLowerCase();
+            if (catKey && !categoriesMap.has(catKey)) {
+                const slug = item.category.trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+                categoriesMap.set(catKey, {
+                    id: slug,
+                    name: item.category.trim(),
+                    icon: slug,
+                });
+            }
+        });
+        return Array.from(categoriesMap.values());
+    }, [allCategories, allItems]);
 
-    // Group items by category (case-insensitive & trimmed)
-    const categoriesMap = new Map<string, MenuCategory>();
-    allCategories.forEach((c) => categoriesMap.set(c.name.trim().toLowerCase(), c));
+    const categoriesWithCounts = useMemo(() => {
+        return activeCategories
+            .map((cat) => ({
+                ...cat,
+                count: allItems.filter(
+                    (it) => it.category?.trim().toLowerCase() === cat.name?.trim().toLowerCase()
+                ).length,
+            }))
+            .filter((cat) => cat.count > 0);
+    }, [activeCategories, allItems]);
 
-    // Ensure any category attached to items is recognized
-    allItems.forEach((item) => {
-        const catKey = item.category?.trim().toLowerCase();
-        if (catKey && !categoriesMap.has(catKey)) {
-            categoriesMap.set(catKey, {
-                id: item.category.trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
-                name: item.category.trim(),
-                icon: item.category.trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
-            });
+    // Deep-link support for /menu/#section-pizza etc.
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const hash = window.location.hash;
+        if (hash && hash.startsWith("#section-")) {
+            const targetId = hash.replace("#section-", "");
+            const idx = categoriesWithCounts.findIndex((c) => c.id === targetId);
+            if (idx >= 0) {
+                setActiveCatIndex(idx);
+            }
         }
-    });
+    }, [categoriesWithCounts]);
 
-    const activeCategories = Array.from(categoriesMap.values());
+    // Shrink wheel into sticky category bar on scroll
+    useEffect(() => {
+        const onScroll = () => {
+            setIsWheelSticky(window.scrollY > 210);
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
-    const groupedItems = activeCategories
-        .map((cat) => ({
-            ...cat,
-            items: filteredItems.filter(
-                (item) => item.category?.trim().toLowerCase() === cat.name?.trim().toLowerCase()
-            ),
-        }))
-        .filter((group) => group.items.length > 0);
+    const isSearching = searchQuery.trim().length > 0;
+    const isListMode = showAllList || isSearching;
+
+    const filteredItems = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return allItems;
+        return allItems.filter(
+            (item) =>
+                item.name.toLowerCase().includes(q) ||
+                item.description.toLowerCase().includes(q)
+        );
+    }, [allItems, searchQuery]);
+
+    const groupedItems = useMemo(() => {
+        return activeCategories
+            .map((cat) => ({
+                ...cat,
+                items: filteredItems.filter(
+                    (item) => item.category?.trim().toLowerCase() === cat.name?.trim().toLowerCase()
+                ),
+            }))
+            .filter((group) => group.items.length > 0);
+    }, [activeCategories, filteredItems]);
+
+    const safeCatIdx = Math.min(activeCatIndex, Math.max(0, categoriesWithCounts.length - 1));
+    const currentCategory = categoriesWithCounts[safeCatIdx] || categoriesWithCounts[0];
+    const currentCategoryItems = useMemo(() => {
+        if (!currentCategory) return [];
+        return allItems.filter(
+            (it) => it.category?.trim().toLowerCase() === currentCategory.name?.trim().toLowerCase()
+        );
+    }, [allItems, currentCategory]);
 
     return (
         <main className={styles.main}>
-            {/* Fixed Top Stack (Header + Categories only) */}
+            {/* Fixed Top Stack */}
             <div className={styles.topFixedStack}>
                 <Header />
-                <CategoryNav categories={activeCategories} />
+                {isListMode && <CategoryNav categories={activeCategories} />}
             </div>
 
             {/* Main Content */}
-            <div className={styles.content}>
-                {/* Search & Gallery Controls */}
+            <div className={`${styles.content} ${!isListMode ? styles.contentWheelMode : ""}`}>
+                {/* Search, See All & Gallery Controls */}
                 <div className={styles.searchFixedWrap}>
                     <div className={styles.searchRow}>
                         <div className={styles.searchBox}>
@@ -156,6 +207,20 @@ export default function MenuPageClient({
                             )}
                         </div>
 
+                        <button
+                            type="button"
+                            onClick={() => setShowAllList((prev) => !prev)}
+                            className={styles.galleryBtn}
+                            aria-pressed={showAllList}
+                        >
+                            <span className={styles.galleryIconWrap} aria-hidden="true">
+                                <FontAwesomeIcon icon={showAllList ? faCompass : faList} />
+                            </span>
+                            <span className={styles.galleryText}>
+                                {showAllList ? "Wheel view" : "See all"}
+                            </span>
+                        </button>
+
                         <Link
                             href="/gallery/"
                             className={styles.galleryBtn}
@@ -169,7 +234,48 @@ export default function MenuPageClient({
                     </div>
                 </div>
 
-                {/* Store Context & Signboard Banner */}
+                {/* Primary View: Wheel + Product Slider OR Simple List */}
+                {isListMode ? (
+                    groupedItems.length === 0 ? (
+                        <div className={styles.emptySearch}>
+                            <h2 className={styles.emptySearchTitle}>No items found</h2>
+                            <p className={styles.emptySearchText}>
+                                Try searching for another dish on the menu.
+                            </p>
+                            {searchQuery && (
+                                <button
+                                    type="button"
+                                    onClick={() => setSearchQuery("")}
+                                    className={styles.emptySearchBtn}
+                                >
+                                    Reset search
+                                </button>
+                            )}
+                        </div>
+                    ) : (
+                        groupedItems.map((group, index) => (
+                            <MenuSection key={group.id} category={group} items={group.items} index={index} />
+                        ))
+                    )
+                ) : (
+                    <>
+                        <CategoryWheel
+                            categories={categoriesWithCounts}
+                            activeIndex={safeCatIdx}
+                            onSelect={setActiveCatIndex}
+                            isSticky={isWheelSticky}
+                        />
+                        {currentCategory && (
+                            <ProductSlider
+                                categoryId={currentCategory.id}
+                                categoryName={currentCategory.name}
+                                items={currentCategoryItems}
+                            />
+                        )}
+                    </>
+                )}
+
+                {/* Kitchen Menu Info Box moved cleanly to bottom so food shows first */}
                 <div className={styles.menuHeroBanner}>
                     <div className={styles.menuSignboardTop}>
                         <span className={`${styles.cornerTick} ${styles.cornerTL}`} aria-hidden="true" />
@@ -196,7 +302,7 @@ export default function MenuPageClient({
                                 <span className={styles.menuHeroCount}>{allItems.length} pure veg items</span>
                             </div>
                             <p className={styles.menuHeroLead}>
-                                100% Pure Vegetarian street-style burgers, 7-inch pizzas, loaded fries, grilled sandwiches, and garlic bread prepared fresh on order at Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot 360004. Open daily 11:00 AM to 11:00 PM IST.
+                                100% Pure Vegetarian street-style burgers, 7-inch pizzas, loaded fries, grilled sandwiches, and garlic bread prepared fresh on order at Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot 360004. Open daily 11:00 AM to 11:00 PM IST.
                             </p>
                             <div className={styles.menuHeroBadges}>
                                 <span className={styles.menuHeroBadge}>Made Fresh on Order</span>
@@ -206,28 +312,6 @@ export default function MenuPageClient({
                         </div>
                     </div>
                 </div>
-
-                {groupedItems.length === 0 ? (
-                    <div className={styles.emptySearch}>
-                        <h2 className={styles.emptySearchTitle}>No items found</h2>
-                        <p className={styles.emptySearchText}>
-                            Try searching for another dish on the menu.
-                        </p>
-                        {searchQuery && (
-                            <button
-                                type="button"
-                                onClick={() => setSearchQuery("")}
-                                className={styles.emptySearchBtn}
-                            >
-                                Reset search
-                            </button>
-                        )}
-                    </div>
-                ) : (
-                    groupedItems.map((group, index) => (
-                        <MenuSection key={group.id} category={group} items={group.items} index={index} />
-                    ))
-                )}
 
                 {/* Featured Photo Gallery Teaser */}
                 <section className={styles.galleryTeaser} aria-labelledby="menu-gallery-teaser-heading">
@@ -248,19 +332,10 @@ export default function MenuPageClient({
                 </section>
             </div>
 
-            {/* Connected Store Footer */}
             <LandingFooter />
-
-            {/* Floating Action Buttons (Call + WhatsApp) */}
             <FloatingActions />
-
-            {/* Floating Cart Bar */}
             <FloatingCartBar />
-
-            {/* Full-screen Cart Drawer */}
             <CartDrawer />
-
-            {/* Global Item Preview Modal */}
             <GlobalItemPreview />
         </main>
     );

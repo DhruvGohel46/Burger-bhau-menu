@@ -1,14 +1,16 @@
-/* Burger Bhau top navigation */
+/* Burger Bhau top navigation — dark smoked espresso matching the hero page */
 .header {
   position: sticky;
   top: 0;
   left: 0;
   right: 0;
   z-index: 50;
-  background: var(--card);
-  border-top: 3px solid var(--brass);
-  border-bottom: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-xs);
+  background: rgba(18, 14, 11, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 2px solid #DFBA6B;
+  border-bottom: 1px solid rgba(223, 186, 107, 0.18);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -61,7 +63,7 @@
   font-size: 19px;
   font-weight: 600;
   line-height: 1.1;
-  color: var(--text);
+  color: #FAF6E8;
   letter-spacing: -0.015em;
   white-space: nowrap;
   overflow: hidden;
@@ -69,14 +71,14 @@
 }
 
 .brandAccent {
-  color: var(--accent-ink);
+  color: #DFBA6B;
 }
 
 .brandBranch {
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 12px;
   font-weight: 500;
-  color: var(--muted);
+  color: #E4D8B0;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -111,29 +113,29 @@
 }
 
 .menuLink {
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
+  background: rgba(250, 246, 232, 0.10);
+  border: 1px solid rgba(250, 246, 232, 0.22);
+  color: #FAF6E8;
 }
 
 .menuLink:hover {
-  background: var(--card-hover);
-  border-color: var(--brass);
-  color: var(--accent-ink);
+  background: rgba(223, 186, 107, 0.18);
+  border-color: #DFBA6B;
+  color: #DFBA6B;
 }
 
 .cartBtn {
-  background: var(--cafe-green-soft);
-  border: 1px solid rgba(30, 77, 59, 0.34);
-  color: var(--cafe-green);
+  background: #1E4D3B;
+  border: 1px solid rgba(223, 186, 107, 0.42);
+  color: #FAF6E8;
   padding: 0 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .cartBtn:hover {
-  background: var(--cafe-green);
-  border-color: var(--cafe-green);
-  color: var(--accent-text);
+  background: #163A2C;
+  border-color: #DFBA6B;
+  color: #FAF6E8;
 }
 
 .cartCount {

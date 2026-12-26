@@ -291,7 +291,7 @@ export default function OrderTrackingClient({ params }: { params: Promise<{ id: 
                 subtitle:
                     order.delivery_method === "rapido"
                         ? "Freshly packed and ready. You can now book your Rapido Parcel rider for collection."
-                        : "Your order is ready and waiting at our counter (Besides Axis Bank, Rolex Road).",
+                        : "Your order is ready and waiting at our counter (Beside Axis Bank, Rolex Road).",
                 badgeClass: `${styles.badge} ${styles.badgeSuccess}`,
                 badge: "Ready Now",
             };

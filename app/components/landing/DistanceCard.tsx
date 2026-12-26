@@ -108,7 +108,7 @@ export default function DistanceCard() {
     const [status, setStatus] = useState<CardStatus>("fallback");
     const [lineInfo, setLineInfo] = useState<FormattedLine | null>(null);
     const [fallbackLine, setFallbackLine] = useState<string>(
-        "Besides Axis Bank, Surbhi Possible 3, Rolex Road — 100% Pure Veg Kitchen"
+        "Beside Axis Bank, Surbhi Possible 3, Rolex Road — 100% Pure Veg Kitchen"
     );
 
     const watchIdRef = useRef<number | null>(null);

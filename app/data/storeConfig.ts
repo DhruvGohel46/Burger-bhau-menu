@@ -44,13 +44,13 @@ export const STORE = {
 
     // ─── Address ────────────────────────────────────────────
     address: {
-        street: "Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya",
+        street: "Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya",
         city: "Rajkot",
         state: "Gujarat",
         postalCode: "360004",
         country: "IN",
         // Add a landmark to help visitors find you, e.g. "Near XYZ Circle"
-        landmark: "Besides Axis Bank, Surbhi Possible 3",
+        landmark: "Beside Axis Bank, Surbhi Possible 3",
     },
 
     // ─── Location ───────────────────────────────────────────

@@ -24,6 +24,14 @@ const inter = localFont({
     display: 'swap',
 });
 
+const fredoka = localFont({
+    src: '../public/fonts/fredoka-latin.woff2',
+    weight: '600 700',
+    style: 'normal',
+    variable: '--font-funky',
+    display: 'swap',
+});
+
 export const viewport: Viewport = {
     width: 'device-width',
     initialScale: 1,
@@ -116,7 +124,7 @@ import AnalyticsScript from '@/app/components/AnalyticsScript';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en-IN" className={`${lora.variable} ${inter.variable}`}>
+        <html lang="en-IN" className={`${lora.variable} ${inter.variable} ${fredoka.variable}`}>
             <head>
                 <link rel="ard" href="/.well-known/ard.json" type="application/json" />
                 <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context Summary" />

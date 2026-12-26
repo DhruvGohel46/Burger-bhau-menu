@@ -27,14 +27,14 @@ export const metadata: Metadata = {
         absolute: "Visit & Store Hours | Burger Bhau Kothariya, Rajkot",
     },
     description:
-        "Directions and store details for Burger Bhau Kothariya (Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot). Open daily 11 AM to 11 PM.",
+        "Directions and store details for Burger Bhau Kothariya (Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot). Open daily 11 AM to 11 PM.",
     alternates: {
         canonical: `${SITE_URL}/visit/`,
     },
     openGraph: {
         title: "Visit & Store Hours | Burger Bhau Kothariya, Rajkot",
         description:
-            "Find Burger Bhau Kothariya at Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot 360004. Open daily 11 AM to 11 PM.",
+            "Find Burger Bhau Kothariya at Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot 360004. Open daily 11 AM to 11 PM.",
         url: `${SITE_URL}/visit/`,
         type: "website",
         locale: "en_IN",
@@ -126,7 +126,7 @@ export default async function VisitPage() {
                             Visit Our Kothariya Store
                         </h1>
                         <p className={styles.heroSub}>
-                            Freshly prepared 100% pure vegetarian burgers, 7-inch pizzas and grilled sandwiches made on order. Besides Axis Bank, Surbhi Possible 3, Rolex Road, Rajkot.
+                            Freshly prepared 100% pure vegetarian burgers, 7-inch pizzas and grilled sandwiches made on order. Beside Axis Bank, Surbhi Possible 3, Rolex Road, Rajkot.
                         </p>
 
                         <div className={styles.actionRow}>

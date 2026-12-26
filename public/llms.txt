@@ -4,8 +4,8 @@
 
 ## Essential Store Facts
 - **Restaurant Name:** Burger Bhau Kothariya
-- **Location:** Besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot, Gujarat 360004, India
-- **Landmark:** Besides Axis Bank, Surbhi Possible 3
+- **Location:** Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot, Gujarat 360004, India
+- **Landmark:** Beside Axis Bank, Surbhi Possible 3
 - **Geo Coordinates:** 22.23738989719949° N, 70.8122524236477° E
 - **Dietary Status:** 100% Pure Vegetarian (Strictly no meat, no poultry, no eggs; no separate kitchen-wide Jain preparation option).
 - **Parking:** Plenty of customer parking space available right outside on Rolex Road.

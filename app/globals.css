@@ -16,6 +16,7 @@
   /* Typography System */
   --font-claude-serif: var(--font-newsreader, 'Lora', Georgia, serif);
   --font-claude-sans: var(--font-inter, 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --font-funky: var(--font-funky, 'Fredoka', var(--font-claude-sans));
   /* Legacy admin compatibility aliases — forbidden in customer CSS */
   --font-playfair: var(--font-claude-serif);
   --font-jakarta: var(--font-claude-sans);

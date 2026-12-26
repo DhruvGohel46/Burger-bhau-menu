@@ -21,7 +21,7 @@ const TRUST_POINTS = [
     {
         icon: faLocationDot,
         title: "Easy to reach",
-        desc: "Besides Axis Bank, Rolex Road with quick counter service",
+        desc: "Beside Axis Bank, Rolex Road with quick counter service",
     },
 ];
 
