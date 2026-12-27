@@ -32,7 +32,7 @@
   gap: 6px;
   border-radius: var(--radius-sm);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -82,9 +82,9 @@
 }
 
 .icon {
-  font-size: 14px;
-  width: 14px;
-  height: 14px;
+  font-size: 17px;
+  width: 17px;
+  height: 17px;
 }
 
 @media (prefers-reduced-motion: reduce) {

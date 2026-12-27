@@ -180,8 +180,12 @@ export default function HeroSection() {
                     </div>
 
                     <h1 id="hero-heading" className={styles.headline}>
-                        Burger Bhau Kothariya
-                        <span className="sr-only"> — Pure Veg Fast Food in Rajkot</span>
+                        <span className={styles.headlineLockup} aria-hidden="true">
+                            <span className={styles.headlineLine}>Burger</span>
+                            <span className={styles.headlineLine}>Bhau</span>
+                            <span className={styles.headlineSub}>Kothariya</span>
+                        </span>
+                        <span className="sr-only">Burger Bhau Kothariya — Pure Veg Fast Food in Rajkot</span>
                     </h1>
 
                     <p className={styles.locationLine}>

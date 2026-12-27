@@ -65,7 +65,7 @@
   border: 1px solid var(--border-strong);
   background: var(--bg);
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
@@ -89,7 +89,7 @@
   .pill {
     padding: 0 12px;
     gap: 6px;
-    font-size: 13px;
+    font-size: 16px;
   }
 }
 

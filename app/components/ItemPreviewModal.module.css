@@ -75,7 +75,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 19px;
   box-shadow: var(--shadow-sm);
   transition:
     background-color var(--duration-fast) var(--ease-out),
@@ -142,7 +142,7 @@
   border: 1px solid var(--border);
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.25;
 }
@@ -155,7 +155,7 @@
 
 .title {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: 24px;
+  font-size: 29px;
   font-weight: 600;
   line-height: 1.2;
   color: var(--text);
@@ -163,7 +163,7 @@
 }
 
 .desc {
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--text-secondary);
   margin: 0;
@@ -184,7 +184,7 @@
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-strong);
   background: var(--card);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -201,7 +201,7 @@
 
 .sectionTitle {
   font-family: var(--font-claude-sans), "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-secondary);
   margin: 0;
@@ -268,13 +268,13 @@
 }
 
 .chipLabel {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   color: var(--text);
 }
 
 .chipPrice {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
@@ -297,12 +297,12 @@
 }
 
 .priceLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 
 .priceAmount {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -318,7 +318,7 @@
   background: var(--accent);
   color: var(--accent-text);
   font-weight: 500;
-  font-size: 15px;
+  font-size: 18px;
   cursor: pointer;
   display: flex;
   align-items: center;

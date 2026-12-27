@@ -14,7 +14,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(250, 246, 232, 0.22);
-  border-left: 3px solid #DFBA6B;
+  border-left: 3px solid #F5D10B;
   border-radius: var(--radius-sm);
   padding: 9px 12px;
   min-height: 54px;
@@ -54,16 +54,16 @@
 
 .metaLabel {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   color: #E4D8B0;
 }
 
 .metaIcon {
-  font-size: 11px;
+  font-size: 13px;
   width: 11px;
   height: 11px;
-  color: #DFBA6B;
+  color: #F5D10B;
   flex-shrink: 0;
 }
 
@@ -76,7 +76,7 @@
   border: 1px solid rgba(250, 246, 232, 0.20);
   border-radius: var(--radius-xs);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   color: #FAF6E8;
   font-variant-numeric: tabular-nums;
@@ -84,16 +84,16 @@
 }
 
 .badgeIcon {
-  font-size: 10px;
+  font-size: 12px;
   width: 10px;
   height: 10px;
-  color: #DFBA6B;
+  color: #F5D10B;
 }
 
 .headline {
   margin: 0;
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.35;
   color: #FAF6E8;
   font-weight: 500;
@@ -101,15 +101,15 @@
 }
 
 .distanceHighlight {
-  color: #DFBA6B;
+  color: #F5D10B;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  border-bottom: 1.5px solid #DFBA6B;
+  border-bottom: 1.5px solid #F5D10B;
 }
 
 @media (min-width: 600px) {
   .headline {
-    font-size: 15px;
+    font-size: 18px;
   }
 }
 

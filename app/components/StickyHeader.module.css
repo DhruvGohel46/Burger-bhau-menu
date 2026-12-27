@@ -74,7 +74,7 @@
   color: var(--text);
   text-decoration: none;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   flex-shrink: 0;
   touch-action: manipulation;
@@ -97,7 +97,7 @@
 }
 
 .backIcon {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--accent-ink);
   flex-shrink: 0;
 }
@@ -111,6 +111,11 @@
     width: 44px;
     height: 44px;
     padding: 0;
+  }
+  .backIcon {
+    font-size: 23px;
+    width: 23px;
+    height: 23px;
   }
   .backText {
     display: none;
@@ -156,7 +161,7 @@
 
 .brandName {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.15;
   color: var(--text);
@@ -172,7 +177,7 @@
 
 .brandBranch {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--muted);
   line-height: 1.2;
@@ -184,7 +189,7 @@
     display: none;
   }
   .brandName {
-    font-size: 15px;
+    font-size: 18px;
   }
   .logoImage {
     width: 32px;
@@ -229,7 +234,7 @@
   border: 1px solid var(--accent);
   text-decoration: none;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   touch-action: manipulation;
   user-select: none;
@@ -250,7 +255,7 @@
 }
 
 .btnIcon {
-  font-size: 13px;
+  font-size: 16px;
 }
 
 @media (max-width: 560px) {
@@ -261,6 +266,11 @@
     width: 44px;
     height: 44px;
     padding: 0;
+  }
+  .btnIcon {
+    font-size: 23px;
+    width: 23px;
+    height: 23px;
   }
 }
 
@@ -279,7 +289,7 @@
   color: var(--text);
   text-decoration: none;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
   touch-action: manipulation;
@@ -301,6 +311,13 @@
   outline-offset: 2px;
 }
 
+.actionSvg {
+  font-size: 17px;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
 .actionLabel {
   line-height: 1;
 }
@@ -314,6 +331,11 @@
     height: 44px;
     padding: 0;
   }
+  .actionSvg {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
 }
 
 .shareBtn {
@@ -326,7 +348,7 @@
   right: 0;
   background: var(--text);
   color: var(--card);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   padding: 4px 8px;
   border-radius: var(--radius-xs);

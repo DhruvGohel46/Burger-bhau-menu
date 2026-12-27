@@ -114,8 +114,8 @@
   align-items: center;
   text-align: center;
   gap: 6px;
-  padding-top: 34vh;
-  padding-bottom: 58px;
+  padding-top: 30vh;
+  padding-bottom: 62px;
   will-change: transform, opacity;
 }
 
@@ -128,7 +128,7 @@
   background: rgba(18, 14, 11, 0.72);
   border: 1px solid rgba(250, 246, 232, 0.24);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: #FAF6E8;
   letter-spacing: 0.01em;
@@ -151,19 +151,39 @@
 }
 
 .headline {
-  font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: clamp(27px, 4.4vw, 50px);
-  font-weight: 600;
-  line-height: 1.08;
+  font-family: var(--font-hey-gotcha, var(--font-funky)), var(--font-claude-sans), sans-serif;
+  font-weight: 400;
   color: #FAF6E8;
-  letter-spacing: -0.02em;
   margin: 0;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.78);
+}
+
+.headlineLockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-transform: uppercase;
+  line-height: 0.84;
+}
+
+.headlineLine {
+  display: block;
+  font-size: clamp(72px, 10.56vw, 132px);
+  letter-spacing: 0.03em;
+}
+
+.headlineSub {
+  display: block;
+  margin-top: 5px;
+  font-size: clamp(36px, 5.28vw, 65px);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: #F5D10B;
 }
 
 .locationLine {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   color: #E4D8B0;
   margin: 0;
@@ -185,22 +205,22 @@
   padding: 5px 11px;
   border-radius: var(--radius-sm);
   background: rgba(250, 246, 232, 0.12);
-  border: 1px solid rgba(223, 186, 107, 0.44);
+  border: 1px solid rgba(245, 209, 11, 0.62);
   color: #FAF6E8;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .uspPill strong {
-  color: #DFBA6B;
+  color: #F5D10B;
   font-weight: 700;
 }
 
 .uspIcon {
-  font-size: 11px;
-  color: #DFBA6B;
+  font-size: 13px;
+  color: #F5D10B;
 }
 
 .distanceWrap {
@@ -228,7 +248,7 @@
   gap: 8px;
   border-radius: var(--radius-sm);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -267,12 +287,12 @@
 
 .primaryBtn:focus-visible,
 .secondaryBtn:focus-visible {
-  outline: 2px solid #DFBA6B;
+  outline: 2px solid #F5D10B;
   outline-offset: 2px;
 }
 
 .btnIcon {
-  font-size: 13px;
+  font-size: 16px;
 }
 
 /* Desktop: continuous 16:9 scene with BIG shop sharp on the right, text on the left */
@@ -329,7 +349,7 @@
   }
 
   .contentWrap {
-    max-width: 500px;
+    max-width: 560px;
     padding-top: 0;
     padding-bottom: 0;
     align-items: flex-start;
@@ -337,8 +357,12 @@
     gap: 13px;
   }
 
+  .headlineLockup {
+    align-items: flex-start;
+  }
+
   .locationLine {
-    font-size: 16px;
+    font-size: 19px;
   }
 
   .uspRow,
@@ -347,14 +371,14 @@
   }
 
   .uspPill {
-    font-size: 13px;
+    font-size: 16px;
     padding: 6px 13px;
   }
 
   .primaryBtn,
   .secondaryBtn {
     height: 46px;
-    font-size: 15px;
+    font-size: 18px;
     padding: 0 22px;
   }
 }

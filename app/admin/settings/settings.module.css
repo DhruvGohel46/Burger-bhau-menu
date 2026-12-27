@@ -20,7 +20,7 @@
 }
 
 .title {
-  font-size: 32px;
+  font-size: 38px;
   font-weight: 700;
   margin: 0;
   color: var(--settings-ink);
@@ -29,7 +29,7 @@
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--settings-ink-muted);
   margin-top: 8px;
   margin-bottom: 0;
@@ -39,7 +39,7 @@
 .messageBanner {
   padding: 16px 20px;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   margin-bottom: 20px;
   border-width: 1px;
@@ -84,21 +84,21 @@
 }
 
 .sectionTitle {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--settings-accent);
   margin: 0;
 }
 
 .sectionTitleWhatsApp {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--settings-whatsapp);
   margin: 0;
 }
 
 .sectionDescription {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--settings-ink-subtle);
   margin: 4px 0 0 0;
   line-height: 1.4;
@@ -125,7 +125,7 @@
 }
 
 .fileInput {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--settings-ink-muted);
 }
 
@@ -135,7 +135,7 @@
 }
 
 .helperText {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--settings-ink-subtle);
   margin-top: 8px;
   margin-bottom: 0;
@@ -160,7 +160,7 @@
 
 .label {
   display: block;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--settings-ink-muted);
   margin-bottom: 4px;
@@ -168,7 +168,7 @@
 
 .labelSubtle {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--settings-ink-subtle);
   margin-bottom: 4px;
@@ -182,7 +182,7 @@
   border: 1px solid var(--settings-input-border);
   border-radius: 8px;
   color: var(--settings-ink);
-  font-size: 14px;
+  font-size: 17px;
   box-sizing: border-box;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -206,7 +206,7 @@
   border: 1px solid var(--settings-accent);
   color: var(--settings-accent);
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
@@ -237,7 +237,7 @@
   border: 1px solid var(--settings-whatsapp);
   color: var(--settings-whatsapp);
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
@@ -282,7 +282,7 @@
   color: var(--settings-danger-ink);
   border-radius: 8px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 16px;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 
@@ -313,7 +313,7 @@
   border: none;
   border-radius: 10px;
   font-weight: 800;
-  font-size: 15px;
+  font-size: 18px;
   cursor: pointer;
   transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
 }
@@ -382,20 +382,20 @@
 }
 
 .heroCurrentLabel {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--settings-ink);
 }
 
 .heroCurrentPath {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--settings-ink-subtle);
   word-break: break-all;
   font-family: monospace;
 }
 
 .presetSubhead {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--settings-accent);
   margin: 8px 0 4px 0;
@@ -441,7 +441,7 @@
 }
 
 .presetName {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--settings-ink);
   line-height: 1.2;
@@ -449,7 +449,7 @@
 
 .loadingText {
   color: var(--settings-ink-muted);
-  font-size: 15px;
+  font-size: 18px;
 }
 
 /* ─── Featured Products Selector on Landing Page ─────────── */
@@ -483,7 +483,7 @@
   color: var(--settings-accent);
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -496,7 +496,7 @@
 }
 
 .featuredRecText {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--settings-ink-subtle);
 }
 
@@ -512,7 +512,7 @@
   color: var(--settings-ink-muted);
   padding: 6px 12px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
@@ -537,7 +537,7 @@
   color: var(--settings-ink);
   padding: 8px 12px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 16px;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -568,7 +568,7 @@
   color: var(--settings-ink-muted);
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -610,7 +610,7 @@
 }
 
 .selectedStripTitle {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--settings-accent);
 }
@@ -640,7 +640,7 @@
   border-radius: 4px;
   background-color: var(--settings-accent);
   color: var(--settings-btn-ink);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -654,7 +654,7 @@
 }
 
 .selectedChipName {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--settings-ink);
   max-width: 130px;
@@ -669,7 +669,7 @@
   color: var(--settings-ink-subtle);
   cursor: pointer;
   padding: 2px 4px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1;
   border-radius: 4px;
   transition: color 0.15s ease, background-color 0.15s ease;
@@ -749,13 +749,13 @@
 }
 
 .productPickCategory {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--settings-accent);
 }
 
 .productPickName {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--settings-ink);
   line-height: 1.25;
@@ -765,7 +765,7 @@
 }
 
 .productPickPrice {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--settings-ink-muted);
   font-variant-numeric: tabular-nums;
@@ -784,13 +784,13 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--settings-accent);
 }
 
 .productPickActionLabel {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--settings-ink-subtle);
 }
@@ -826,7 +826,7 @@
 }
 
 .specialTitle {
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--settings-accent);
   margin: 0;
@@ -836,7 +836,7 @@
 }
 
 .specialDescription {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--settings-ink-subtle);
   margin: 4px 0 0 0;
   line-height: 1.45;
@@ -848,7 +848,7 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   border-width: 1px;
@@ -894,7 +894,7 @@
 .presetChip {
   padding: 5px 10px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   background-color: var(--settings-input-bg);
   border: 1px solid var(--settings-input-border);
@@ -926,7 +926,7 @@
   border: 1px solid var(--settings-card-border);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--settings-ink);
   display: flex;
@@ -945,7 +945,7 @@
 }
 
 .simulationTitle {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--settings-accent);
   margin: 0;
@@ -978,13 +978,13 @@
 }
 
 .simTimeLabel {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--settings-ink-muted);
 }
 
 .simPillOpen {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 4px;
@@ -994,7 +994,7 @@
 }
 
 .simPillClosed {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 4px;
@@ -1004,7 +1004,7 @@
 }
 
 .simStatusText {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--settings-ink);
   font-weight: 600;
   line-height: 1.35;
@@ -1014,7 +1014,7 @@
   align-self: flex-start;
   padding: 6px 12px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   background: transparent;
   border: 1px solid var(--settings-subcard-border);

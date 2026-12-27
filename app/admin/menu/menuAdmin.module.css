@@ -29,7 +29,7 @@
 }
 
 .pageTitle {
-  font-size: 28px;
+  font-size: 34px;
   font-weight: 700;
   margin: 0;
   color: var(--text);
@@ -41,7 +41,7 @@
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--muted);
   margin-top: 6px;
   margin-bottom: 0;
@@ -61,7 +61,7 @@
   border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 17px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -117,7 +117,7 @@
   top: 50%;
   transform: translateY(-50%);
   color: var(--muted);
-  font-size: 14px;
+  font-size: 17px;
   pointer-events: none;
 }
 
@@ -128,7 +128,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text);
-  font-size: 14px;
+  font-size: 17px;
   font-family: inherit;
   transition: border-color 140ms ease, box-shadow 140ms ease;
   box-sizing: border-box;
@@ -150,7 +150,7 @@
   color: var(--muted);
   cursor: pointer;
   padding: 4px;
-  font-size: 13px;
+  font-size: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -170,7 +170,7 @@
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -194,7 +194,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -227,7 +227,7 @@
 .tabCount {
   padding: 1px 7px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   background: var(--accent-soft);
   color: inherit;
@@ -270,11 +270,11 @@
   align-items: center;
   justify-content: center;
   color: var(--accent);
-  font-size: 16px;
+  font-size: 19px;
 }
 
 .sectionTitle {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
   color: var(--text);
   margin: 0;
@@ -286,7 +286,7 @@
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
 }
@@ -297,7 +297,7 @@
   color: var(--accent);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
@@ -382,7 +382,7 @@
 .badgePill {
   padding: 3px 8px;
   border-radius: var(--radius-xs);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -448,7 +448,7 @@
 }
 
 .cardTitle {
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--text);
   margin: 0;
@@ -456,7 +456,7 @@
 }
 
 .cardDesc {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--muted);
   margin: 0 0 12px 0;
   line-height: 1.45;
@@ -484,13 +484,13 @@
 }
 
 .priceLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
 }
 
 .priceValue {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -509,7 +509,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-secondary);
   background: var(--card);
   padding: 4px 8px;
@@ -535,7 +535,7 @@
   border: 1px solid var(--border);
   color: var(--text);
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -563,7 +563,7 @@
   border: 1px solid var(--danger);
   color: var(--danger);
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -590,7 +590,7 @@
   border: 1px solid var(--border);
   color: var(--muted);
   border-radius: var(--radius-sm);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -618,7 +618,7 @@
   border: 1px solid var(--accent);
   color: var(--accent);
   border-radius: var(--radius-sm);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   display: flex;
@@ -649,14 +649,14 @@
 }
 
 .emptyStateTitle {
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--text);
   margin: 8px 0 4px 0;
 }
 
 .emptyStateText {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--muted);
   margin-bottom: 16px;
 }
@@ -699,7 +699,7 @@
 }
 
 .modalTitle {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
   color: var(--text);
   margin: 0;
@@ -710,7 +710,7 @@
   border: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 18px;
+  font-size: 22px;
   padding: 4px;
   display: flex;
   align-items: center;
@@ -740,7 +740,7 @@
 
 .modalLabel {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: 4px;
@@ -753,7 +753,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 16px;
   font-family: inherit;
   box-sizing: border-box;
 }
@@ -771,7 +771,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 16px;
   font-family: inherit;
   box-sizing: border-box;
 }
@@ -802,7 +802,7 @@
 }
 
 .variantHeadingLabel {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--accent);
   display: flex;
@@ -817,7 +817,7 @@
   border: 1px solid var(--accent);
   border-radius: var(--radius-xs);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
   font-family: inherit;
   transition: transform 140ms ease;
@@ -845,7 +845,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xs);
   color: var(--text);
-  font-size: 12.5px;
+  font-size: 15px;
   font-family: inherit;
 }
 
@@ -856,7 +856,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xs);
   color: var(--text);
-  font-size: 12.5px;
+  font-size: 15px;
   font-family: inherit;
 }
 
@@ -867,7 +867,7 @@
   color: var(--danger);
   border-radius: var(--radius-xs);
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   transition: transform 140ms ease;
 }
 
@@ -904,7 +904,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text);
   cursor: pointer;
 }
@@ -913,7 +913,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 16px;
   color: var(--accent);
   font-weight: 600;
   cursor: pointer;
@@ -934,7 +934,7 @@
   border-radius: var(--radius-sm);
   font-weight: 700;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 17px;
   font-family: inherit;
   transition: transform 140ms ease;
 }
@@ -957,7 +957,7 @@
   border-radius: var(--radius-sm);
   font-weight: 600;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 17px;
   font-family: inherit;
   transition: background-color 140ms ease, border-color 140ms ease;
 }

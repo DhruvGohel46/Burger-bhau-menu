@@ -92,7 +92,7 @@ export default function StickyHeader() {
                         aria-label={user ? "My profile" : "Customer login"}
                         rel="nofollow"
                     >
-                        <FontAwesomeIcon icon={faUser} width={14} height={14} />
+                        <FontAwesomeIcon icon={faUser} className={styles.actionSvg} />
                         <span className={styles.actionLabel}>{user ? "Profile" : "Login"}</span>
                     </Link>
 
@@ -103,7 +103,7 @@ export default function StickyHeader() {
                             aria-label="My orders"
                             rel="nofollow"
                         >
-                            <FontAwesomeIcon icon={faBoxOpen} width={14} height={14} />
+                            <FontAwesomeIcon icon={faBoxOpen} className={styles.actionSvg} />
                             <span className={styles.actionLabel}>Orders</span>
                         </Link>
                     )}
@@ -114,7 +114,7 @@ export default function StickyHeader() {
                         className={`${styles.actionBtn} ${styles.shareBtn}`}
                         aria-label="Share menu"
                     >
-                        <FontAwesomeIcon icon={faShareNodes} width={14} height={14} />
+                        <FontAwesomeIcon icon={faShareNodes} className={styles.actionSvg} />
                         <span className={styles.actionLabel}>Share</span>
                         {copied && <span className={styles.copiedToast}>Copied</span>}
                     </button>

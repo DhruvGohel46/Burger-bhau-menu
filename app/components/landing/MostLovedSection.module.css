@@ -29,7 +29,7 @@
 
 .title {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: clamp(26px, 3.5vw, 38px);
+  font-size: clamp(31px, 4.2vw, 46px);
   font-weight: 600;
   color: var(--text);
   line-height: 1.15;
@@ -39,7 +39,7 @@
 
 .lead {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--text-secondary);
   margin: 0;
 }
@@ -51,7 +51,7 @@
   padding: 0 4px;
   gap: 6px;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--accent-ink);
   text-decoration: none;
@@ -89,7 +89,7 @@
   background: var(--card);
   color: var(--text-secondary);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
@@ -182,7 +182,7 @@
   background: var(--overlay-dark);
   color: var(--accent-text);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   z-index: 2;
 }
@@ -209,7 +209,7 @@
 
 .itemName {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
   color: var(--text);
   margin: 0;
@@ -224,7 +224,7 @@
 
 .price {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
@@ -234,7 +234,7 @@
 
 .itemDesc {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-secondary);
   line-height: 1.48;
   margin: 0;
@@ -266,7 +266,7 @@
   border: 1px solid var(--accent);
   color: var(--accent-text);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-out),
@@ -308,14 +308,14 @@
   min-width: 24px;
   text-align: center;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .btnIcon {
-  font-size: 12px;
+  font-size: 14px;
   width: 12px;
   height: 12px;
 }
@@ -326,7 +326,7 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--accent-ink);
   text-decoration: none;
@@ -355,7 +355,7 @@
   border: 1px solid var(--border-strong);
   color: var(--text);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
   text-decoration: none;
   box-shadow: var(--shadow-xs);

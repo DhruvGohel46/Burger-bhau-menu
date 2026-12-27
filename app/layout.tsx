@@ -8,11 +8,11 @@ import { SITE_URL } from '@/lib/siteConfig';
 
 config.autoAddCss = false;
 
-const lora = localFont({
-    src: '../public/fonts/lora-latin.woff2',
-    weight: '500 600',
+const rumRaisin = localFont({
+    src: '../public/fonts/rum-raisin-latin.woff2',
+    weight: '400 700',
     style: 'normal',
-    variable: '--font-newsreader',
+    variable: '--font-rum-raisin',
     display: 'swap',
 });
 
@@ -21,14 +21,6 @@ const inter = localFont({
     weight: '400 600',
     style: 'normal',
     variable: '--font-inter',
-    display: 'swap',
-});
-
-const fredoka = localFont({
-    src: '../public/fonts/fredoka-latin.woff2',
-    weight: '600 700',
-    style: 'normal',
-    variable: '--font-funky',
     display: 'swap',
 });
 
@@ -124,7 +116,7 @@ import AnalyticsScript from '@/app/components/AnalyticsScript';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en-IN" className={`${lora.variable} ${inter.variable} ${fredoka.variable}`}>
+        <html lang="en-IN" className={`${rumRaisin.variable} ${inter.variable}`}>
             <head>
                 <link rel="ard" href="/.well-known/ard.json" type="application/json" />
                 <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context Summary" />

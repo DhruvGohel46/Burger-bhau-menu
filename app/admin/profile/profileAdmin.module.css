@@ -20,7 +20,7 @@
 }
 
 .title {
-  font-size: 28px;
+  font-size: 34px;
   font-weight: 700;
   font-family: var(--font-claude-serif), Georgia, serif;
   color: var(--text);
@@ -29,7 +29,7 @@
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--muted);
   margin-top: 6px;
   margin-bottom: 0;
@@ -42,7 +42,7 @@
   color: var(--success);
   padding: 12px 16px;
   border-radius: var(--radius-sm);
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 600;
   margin-bottom: 16px;
 }
@@ -53,7 +53,7 @@
   color: var(--danger);
   padding: 12px 16px;
   border-radius: var(--radius-sm);
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 600;
   margin-bottom: 16px;
 }
@@ -76,7 +76,7 @@
 
 .label {
   display: block;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: 6px;
@@ -89,7 +89,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   color: var(--muted);
-  font-size: 14px;
+  font-size: 17px;
   font-family: inherit;
   box-sizing: border-box;
   cursor: not-allowed;
@@ -102,7 +102,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text);
-  font-size: 14px;
+  font-size: 17px;
   font-family: inherit;
   box-sizing: border-box;
   transition: border-color 140ms ease, box-shadow 140ms ease;
@@ -121,7 +121,7 @@
   border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 17px;
   cursor: pointer;
   font-family: inherit;
   margin-top: 8px;

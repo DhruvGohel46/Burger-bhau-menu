@@ -604,7 +604,7 @@ export default function AdminOrdersPage() {
                                             #{o.order_number || o.id.slice(0, 6)}
                                         </span>
                                     </td>
-                                    <td className={styles.td} style={{ fontSize: "12px", color: "var(--muted)" }}>
+                                    <td className={styles.td} style={{ fontSize: "14px", color: "var(--muted)" }}>
                                         {new Date(o.created_at).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })}
                                     </td>
                                     <td className={styles.td}>
@@ -618,7 +618,7 @@ export default function AdminOrdersPage() {
                                                 : o.delivery_method}
                                         </span>
                                     </td>
-                                    <td className={styles.td} style={{ fontFamily: "monospace", fontSize: "13px", color: "var(--muted)" }}>
+                                    <td className={styles.td} style={{ fontFamily: "monospace", fontSize: "16px", color: "var(--muted)" }}>
                                         {o.utr}
                                     </td>
                                     <td className={styles.td}>
@@ -672,7 +672,7 @@ export default function AdminOrdersPage() {
                                                         borderRadius: "var(--radius-xs)",
                                                         fontWeight: "600",
                                                         cursor: "pointer",
-                                                        fontSize: "11px",
+                                                        fontSize: "13px",
                                                     }}
                                                 >
                                                     <FontAwesomeIcon icon={faVolumeMute} />
@@ -708,7 +708,7 @@ export default function AdminOrdersPage() {
                                         border: "1px solid var(--danger)",
                                         borderRadius: "6px",
                                         color: "var(--danger)",
-                                        fontSize: "11px",
+                                        fontSize: "13px",
                                         fontWeight: "700",
                                         display: "inline-flex",
                                         alignItems: "center",

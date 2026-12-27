@@ -70,7 +70,7 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
                 alignItems: "center",
                 justifyContent: "center",
                 fontFamily: "var(--font-claude-sans), Inter, sans-serif",
-                fontSize: "15px",
+                fontSize: "18px",
                 fontWeight: 600,
             }}>
                 <p>Verifying Admin Access…</p>

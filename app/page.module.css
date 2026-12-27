@@ -26,7 +26,37 @@
 }
 
 .contentWheelMode {
-  padding-top: 76px;
+  max-width: none;
+  padding-top: 70px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.contentWheelMode .searchFixedWrap {
+  max-width: 1200px;
+  margin: 0 auto 6px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.contentWheelMode .galleryTeaser,
+.contentWheelMode .menuHeroBanner {
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+  width: calc(100% - 24px);
+}
+
+@media (max-width: 480px) {
+  .contentWheelMode .searchRow {
+    gap: 6px;
+  }
+
+  .contentWheelMode .galleryBtn {
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 360px) {
@@ -35,6 +65,12 @@
     padding-left: 12px;
     padding-right: 12px;
     padding-bottom: calc(96px + var(--safe-bottom));
+  }
+
+  .contentWheelMode {
+    padding-top: 68px;
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 
@@ -46,7 +82,19 @@
   }
 
   .contentWheelMode {
-    padding-top: 84px;
+    padding-top: 78px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .contentWheelMode .searchFixedWrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .contentWheelMode .galleryTeaser,
+  .contentWheelMode .menuHeroBanner {
+    width: calc(100% - 48px);
   }
 }
 
@@ -114,7 +162,7 @@
   left: 12px;
   color: var(--muted);
   pointer-events: none;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .searchInput {
@@ -125,7 +173,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 400;
   font-family: var(--font-claude-sans), "Inter", sans-serif;
   outline: none;
@@ -137,7 +185,7 @@
 .searchInput::placeholder {
   color: var(--muted);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .searchInput:hover {
@@ -160,7 +208,7 @@
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 17px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -188,7 +236,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   font-family: var(--font-claude-sans), "Inter", sans-serif;
   text-decoration: none;
@@ -205,7 +253,7 @@
   align-items: center;
   justify-content: center;
   color: var(--text-secondary);
-  font-size: 16px;
+  font-size: 19px;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
@@ -274,7 +322,7 @@
 
 .signboardLabel {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   color: var(--brass-on-board);
 }
@@ -284,7 +332,7 @@
 }
 
 .menuHeroCount {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent-ink);
@@ -310,7 +358,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-claude-sans), "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .breadcrumbHome {
@@ -359,7 +407,7 @@
 
 .menuHeroTitle {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: clamp(24px, 3.2vw, 32px);
+  font-size: clamp(29px, 3.84vw, 38px);
   font-weight: 600;
   color: var(--text);
   line-height: 1.2;
@@ -369,7 +417,7 @@
 
 .menuHeroLead {
   font-family: var(--font-claude-sans), "Inter", sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-secondary);
   line-height: 1.5;
   margin: 0;
@@ -387,7 +435,7 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-claude-sans), "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-secondary);
   background: var(--bg-secondary);
@@ -406,7 +454,7 @@
 }
 
 .emptySearchTitle {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 500;
   color: var(--text);
   margin: 0 0 8px 0;
@@ -414,7 +462,7 @@
 }
 
 .emptySearchText {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-secondary);
   margin: 0 0 16px 0;
 }
@@ -426,7 +474,7 @@
   border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--accent-text);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -453,7 +501,7 @@
 }
 
 .galleryTeaserTitle {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 500;
   color: var(--text);
   margin: 0;
@@ -464,12 +512,12 @@
 }
 
 .galleryTeaserIcon {
-  font-size: 18px;
+  font-size: 22px;
   color: var(--accent-ink);
 }
 
 .galleryTeaserLead {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-secondary);
   margin: 4px 0 0 0;
   font-family: var(--font-claude-sans), "Inter", sans-serif;
@@ -481,7 +529,7 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 20px;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   color: var(--accent-text);
   text-decoration: none;

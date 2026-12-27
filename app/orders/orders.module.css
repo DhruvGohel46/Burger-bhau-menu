@@ -64,7 +64,7 @@
   background-color: var(--card);
   border: 1px solid var(--border-strong);
   color: var(--accent-ink);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   text-decoration: none;
   transition: background-color var(--duration-fast) var(--ease-out),
@@ -86,7 +86,7 @@
   background-color: var(--card);
   border: 1px solid var(--border-strong);
   color: var(--text);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   text-decoration: none;
   transition: background-color var(--duration-fast) var(--ease-out);
@@ -111,7 +111,7 @@
 
 .pageTitle {
   font-family: var(--font-claude-serif), "Lora", Georgia, serif;
-  font-size: 24px;
+  font-size: 29px;
   font-weight: 600;
   color: var(--text);
   margin: 0;
@@ -154,7 +154,7 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto 16px;
-  font-size: 22px;
+  font-size: 26px;
 }
 
 .stateIconDanger {
@@ -165,14 +165,14 @@
 
 .stateTitle {
   font-family: var(--font-claude-serif), "Lora", Georgia, serif;
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 600;
   color: var(--text);
   margin: 0 0 8px 0;
 }
 
 .stateBody {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-secondary);
   margin: 0 auto 24px;
   max-width: 340px;
@@ -190,7 +190,7 @@
   color: var(--accent-text);
   border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
   text-decoration: none;
   transition: background-color var(--duration-fast) var(--ease-out);
@@ -235,7 +235,7 @@
 
 .orderNumber {
   font-family: var(--font-claude-serif), "Lora", Georgia, serif;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent-ink);
@@ -243,13 +243,13 @@
 }
 
 .orderDate {
-  font-size: 13px;
+  font-size: 16px;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
 .orderItemsBox {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-secondary);
   margin-bottom: 12px;
   border-top: 1px dashed var(--border-strong);
@@ -274,7 +274,7 @@
 }
 
 .moreItems {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent-ink);
   font-weight: 500;
 }
@@ -287,7 +287,7 @@
 }
 
 .methodTag {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
@@ -305,14 +305,14 @@
 }
 
 .orderTotal {
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
 .chevron {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -323,7 +323,7 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: var(--radius-xs);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.3;
   white-space: nowrap;
@@ -375,7 +375,7 @@
 }
 
 .docketOrderId {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent-ink);
@@ -383,7 +383,7 @@
 
 .docketHeroTitle {
   font-family: var(--font-claude-serif), "Lora", Georgia, serif;
-  font-size: 24px;
+  font-size: 29px;
   font-weight: 600;
   color: var(--text);
   margin: 0 0 8px 0;
@@ -391,7 +391,7 @@
 }
 
 .docketHeroSub {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-secondary);
   margin: 0 0 16px 0;
   line-height: 1.5;
@@ -414,7 +414,7 @@
   border: 1px solid var(--border-strong);
   padding: 6px 12px;
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--text);
@@ -444,7 +444,7 @@
   color: var(--accent-text);
   border: 1px solid var(--cafe-green);
   border-radius: var(--radius-sm);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   text-decoration: none;
   display: flex;
@@ -465,7 +465,7 @@
   border: 1px solid var(--border-strong);
   color: var(--accent-ink);
   border-radius: var(--radius-sm);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   text-decoration: none;
   display: flex;
@@ -498,7 +498,7 @@
 }
 
 .noticeIcon {
-  font-size: 18px;
+  font-size: 22px;
   color: var(--brass);
   margin-top: 2px;
   flex-shrink: 0;
@@ -509,14 +509,14 @@
 }
 
 .noticeTitle {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text);
   margin: 0 0 4px 0;
 }
 
 .noticeBody {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-secondary);
   line-height: 1.45;
   margin: 0;
@@ -534,7 +534,7 @@
 
 .sectionTitle {
   font-family: var(--font-claude-serif), "Lora", Georgia, serif;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 600;
   color: var(--text);
   margin: 0;
@@ -545,7 +545,7 @@
 
 .sectionIcon {
   color: var(--accent-ink);
-  font-size: 15px;
+  font-size: 18px;
 }
 
 /* Stepper */
@@ -576,7 +576,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   flex-shrink: 0;
 }
@@ -623,7 +623,7 @@
 }
 
 .stepTitle {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   color: var(--muted);
 }
@@ -639,7 +639,7 @@
 }
 
 .stepTime {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent-ink);
@@ -649,7 +649,7 @@
 }
 
 .stepDesc {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--muted);
   margin-top: 2px;
   line-height: 1.45;
@@ -663,7 +663,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--accent-ink);
   margin-top: 6px;
@@ -688,14 +688,14 @@
 }
 
 .utrLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 2px;
 }
 
 .utrValue {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text);
@@ -710,7 +710,7 @@
   border: 1px solid var(--border-strong);
   color: var(--accent-ink);
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
@@ -740,7 +740,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 14px;
+  font-size: 17px;
   padding-top: 10px;
   border-top: 1px dashed var(--border-strong);
 }
@@ -750,7 +750,7 @@
 }
 
 .totalValue {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent-ink);
@@ -769,7 +769,7 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .ledgerName {
@@ -780,7 +780,7 @@
 .variantPill {
   display: inline-block;
   margin-left: 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent-ink);
   background-color: var(--accent-soft);
   padding: 1px 6px;
@@ -800,7 +800,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .customerRow {
@@ -841,26 +841,26 @@
   align-items: center;
   justify-content: center;
   color: var(--accent-ink);
-  font-size: 16px;
+  font-size: 19px;
   flex-shrink: 0;
 }
 
 .storeTitle {
   font-family: var(--font-claude-serif), "Lora", Georgia, serif;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
   color: var(--text);
   margin: 0 0 4px 0;
 }
 
 .storeAddress {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-secondary);
   line-height: 1.45;
 }
 
 .storeHours {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--cafe-green);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -875,7 +875,7 @@
   border-radius: var(--radius-sm);
   color: var(--text);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -902,7 +902,7 @@
   min-height: 44px;
   padding: 8px 16px;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   text-decoration: none;
 }

@@ -863,7 +863,7 @@ export default function AdminSettingsPage() {
                             {/* Cross-Midnight Explainer */}
                             {simulations?.isCrossMidnight && (
                                 <div className={styles.crossMidnightBanner}>
-                                    <span style={{ fontSize: "15px", color: "var(--settings-accent)" }} aria-hidden="true">
+                                    <span style={{ fontSize: "18px", color: "var(--settings-accent)" }} aria-hidden="true">
                                         <FontAwesomeIcon icon={faLightbulb} />
                                     </span>
                                     <div>

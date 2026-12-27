@@ -69,7 +69,7 @@
 }
 
 .brandTitle {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   font-family: var(--font-claude-serif), Georgia, serif;
   color: var(--text);
@@ -82,7 +82,7 @@
 }
 
 .brandBadge {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   margin-top: 2px;
@@ -98,7 +98,7 @@
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   margin-bottom: 16px;
@@ -131,7 +131,7 @@
   gap: 12px;
   padding: 10px 14px;
   border-radius: var(--radius-md);
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--text-secondary);
   background: transparent;
@@ -165,7 +165,7 @@
 }
 
 .navIcon {
-  font-size: 15px;
+  font-size: 18px;
   width: 18px;
   color: var(--accent);
   flex-shrink: 0;
@@ -195,7 +195,7 @@
 }
 
 .userName {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text);
   font-weight: 600;
   margin-bottom: 2px;
@@ -205,7 +205,7 @@
 }
 
 .userRole {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--accent);
   font-weight: 600;
   margin-bottom: 10px;
@@ -218,7 +218,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -296,7 +296,7 @@
   }
 
   .mobileTitle {
-    font-size: 16px;
+    font-size: 19px;
     font-weight: 700;
     font-family: var(--font-claude-serif), Georgia, serif;
     color: var(--text);
@@ -308,7 +308,7 @@
     background-color: var(--bg);
     border: 1px solid var(--border);
     color: var(--text);
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
     cursor: pointer;
     display: flex;
@@ -362,7 +362,7 @@
     background: var(--bg-secondary);
     border: 1px solid var(--border);
     color: var(--text);
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
     cursor: pointer;
     margin-bottom: 12px;

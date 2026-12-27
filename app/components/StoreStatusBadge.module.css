@@ -15,7 +15,7 @@
   padding: 6px 12px;
   border-radius: var(--radius-xs);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   width: fit-content;
@@ -63,7 +63,7 @@
 }
 
 .moonIcon {
-  font-size: 12px;
+  font-size: 14px;
   width: 12px;
   height: 12px;
   flex-shrink: 0;

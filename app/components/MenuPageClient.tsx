@@ -7,8 +7,7 @@ import { getDynamicCategories, getDynamicMenuItems, MenuItem, MenuCategory } fro
 import Header from "@/app/components/Header";
 import CategoryNav from "@/app/components/CategoryNav";
 import MenuSection from "@/app/components/MenuSection";
-import CategoryWheel from "@/app/components/menu/CategoryWheel";
-import ProductSlider from "@/app/components/menu/ProductSlider";
+import VerticalMenuWheel from "@/app/components/menu/VerticalMenuWheel";
 import FloatingCartBar from "@/app/components/FloatingCartBar";
 import FloatingActions from "@/app/components/FloatingActions";
 import CartDrawer from "@/app/components/CartDrawer";
@@ -38,7 +37,6 @@ export default function MenuPageClient({
     const [searchQuery, setSearchQuery] = useState("");
     const [showAllList, setShowAllList] = useState(false);
     const [activeCatIndex, setActiveCatIndex] = useState(0);
-    const [isWheelSticky, setIsWheelSticky] = useState(false);
 
     const lastOverlayRef = useRef(false);
 
@@ -123,16 +121,6 @@ export default function MenuPageClient({
             }
         }
     }, [categoriesWithCounts]);
-
-    // Shrink wheel into sticky category bar on scroll
-    useEffect(() => {
-        const onScroll = () => {
-            setIsWheelSticky(window.scrollY > 210);
-        };
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
 
     const isSearching = searchQuery.trim().length > 0;
     const isListMode = showAllList || isSearching;
@@ -234,6 +222,15 @@ export default function MenuPageClient({
                     </div>
                 </div>
 
+                {/* Crawlable category anchor links for SEO */}
+                <nav className="sr-only" aria-label="Category links">
+                    {activeCategories.map((c) => (
+                        <a key={`seo-${c.id}`} href={`#section-${c.id}`}>
+                            {c.name}
+                        </a>
+                    ))}
+                </nav>
+
                 {/* Primary View: Wheel + Product Slider OR Simple List */}
                 {isListMode ? (
                     groupedItems.length === 0 ? (
@@ -258,24 +255,35 @@ export default function MenuPageClient({
                         ))
                     )
                 ) : (
-                    <>
-                        <CategoryWheel
+                    currentCategory && (
+                        <VerticalMenuWheel
                             categories={categoriesWithCounts}
-                            activeIndex={safeCatIdx}
-                            onSelect={setActiveCatIndex}
-                            isSticky={isWheelSticky}
+                            activeCatIndex={safeCatIdx}
+                            onSelectCategory={setActiveCatIndex}
+                            items={currentCategoryItems}
                         />
-                        {currentCategory && (
-                            <ProductSlider
-                                categoryId={currentCategory.id}
-                                categoryName={currentCategory.name}
-                                items={currentCategoryItems}
-                            />
-                        )}
-                    </>
+                    )
                 )}
 
-                {/* Kitchen Menu Info Box moved cleanly to bottom so food shows first */}
+                {/* Featured Photo Gallery Teaser */}
+                <section className={styles.galleryTeaser} aria-labelledby="menu-gallery-teaser-heading">
+                    <div className={styles.galleryTeaserInner}>
+                        <div>
+                            <h2 id="menu-gallery-teaser-heading" className={styles.galleryTeaserTitle}>
+                                <FontAwesomeIcon icon={faCamera} className={styles.galleryTeaserIcon} aria-hidden="true" />
+                                <span>Photo Gallery</span>
+                            </h2>
+                            <p className={styles.galleryTeaserLead}>
+                                Real photos of our burgers, kitchen and store in Kothariya
+                            </p>
+                        </div>
+                        <Link href="/gallery/" className={styles.galleryTeaserBtn}>
+                            Explore Gallery
+                        </Link>
+                    </div>
+                </section>
+
+                {/* Kitchen Ledger Info Box moved to the very bottom */}
                 <div className={styles.menuHeroBanner}>
                     <div className={styles.menuSignboardTop}>
                         <span className={`${styles.cornerTick} ${styles.cornerTL}`} aria-hidden="true" />
@@ -312,24 +320,6 @@ export default function MenuPageClient({
                         </div>
                     </div>
                 </div>
-
-                {/* Featured Photo Gallery Teaser */}
-                <section className={styles.galleryTeaser} aria-labelledby="menu-gallery-teaser-heading">
-                    <div className={styles.galleryTeaserInner}>
-                        <div>
-                            <h2 id="menu-gallery-teaser-heading" className={styles.galleryTeaserTitle}>
-                                <FontAwesomeIcon icon={faCamera} className={styles.galleryTeaserIcon} aria-hidden="true" />
-                                <span>Photo Gallery</span>
-                            </h2>
-                            <p className={styles.galleryTeaserLead}>
-                                Real photos of our burgers, kitchen and store in Kothariya
-                            </p>
-                        </div>
-                        <Link href="/gallery/" className={styles.galleryTeaserBtn}>
-                            Explore Gallery
-                        </Link>
-                    </div>
-                </section>
             </div>
 
             <LandingFooter />

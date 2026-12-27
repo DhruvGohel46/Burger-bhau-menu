@@ -430,7 +430,7 @@ export default function AdminMenuPage() {
                 </div>
             ) : filteredProducts.length === 0 ? (
                 <div className={styles.emptyState}>
-                    <FontAwesomeIcon icon={faSearch} style={{ fontSize: "32px", color: "var(--muted)" }} />
+                    <FontAwesomeIcon icon={faSearch} style={{ fontSize: "38px", color: "var(--muted)" }} />
                     <div className={styles.emptyStateTitle}>No Products Found</div>
                     <div className={styles.emptyStateText}>
                         {searchQuery ? `No menu items match "${searchQuery}".` : "No products available in this section."}
@@ -699,7 +699,7 @@ export default function AdminMenuPage() {
                                 </div>
 
                                 {prodVariants.length === 0 ? (
-                                    <p style={{ fontSize: "12px", color: "var(--muted)", margin: 0 }}>No price variants configured. Standard single price (₹{prodPrice || 0}) will apply.</p>
+                                    <p style={{ fontSize: "14px", color: "var(--muted)", margin: 0 }}>No price variants configured. Standard single price (₹{prodPrice || 0}) will apply.</p>
                                 ) : (
                                     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                                         {prodVariants.map((variant, idx) => (
@@ -749,9 +749,9 @@ export default function AdminMenuPage() {
                                             accept="image/*"
                                             onChange={handleProductImageUpload}
                                             disabled={uploadingImg}
-                                            style={{ fontSize: "12px", color: "var(--text-secondary)", display: "block", marginBottom: "4px" }}
+                                            style={{ fontSize: "14px", color: "var(--text-secondary)", display: "block", marginBottom: "4px" }}
                                         />
-                                        {uploadingImg && <span style={{ fontSize: "11px", color: "var(--accent)" }}>Uploading image to Supabase...</span>}
+                                        {uploadingImg && <span style={{ fontSize: "13px", color: "var(--accent)" }}>Uploading image to Supabase...</span>}
                                     </div>
                                 </div>
                             </div>

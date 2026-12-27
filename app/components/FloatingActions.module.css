@@ -18,16 +18,16 @@
   z-index: 47;
   width: 100%;
   margin: 0;
-  padding: 8px 12px calc(8px + var(--safe-bottom));
-  background: var(--card);
-  border-top: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-sheet);
+  padding: 0 12px calc(12px + var(--safe-bottom));
+  background: transparent;
+  border: none;
+  box-shadow: none;
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   box-sizing: border-box;
-  pointer-events: auto;
+  pointer-events: none;
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
@@ -44,11 +44,11 @@
     bottom: calc(16px + var(--safe-bottom));
     width: auto;
     max-width: none;
-    padding: 6px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-lg);
-    gap: 8px;
+    padding: 0;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    gap: 10px;
   }
 }
 
@@ -61,30 +61,36 @@
 .fab {
   pointer-events: auto;
   flex: 1;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   color: var(--accent-text);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   font-family: inherit;
-  box-shadow: var(--shadow-xs);
+  box-shadow: 0 8px 20px rgba(26, 22, 18, 0.22);
   text-decoration: none;
   white-space: nowrap;
   transition:
     background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.fabIcon {
+  flex-shrink: 0;
 }
 
 @media (min-width: 768px) {
   .fab {
     flex: 0 0 auto;
-    padding: 0 14px;
+    padding: 0 20px;
   }
 }
 
@@ -150,7 +156,7 @@
 
 .modalTitle {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 600;
   margin: 0;
   display: flex;
@@ -191,7 +197,7 @@
 }
 
 .modalLead {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-secondary);
   margin: 0 0 16px 0;
   line-height: 1.45;
@@ -216,7 +222,7 @@
   color: var(--text);
   text-decoration: none;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 17px;
   transition:
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out);
@@ -250,14 +256,14 @@
 
 .lineNumPhone {
   color: var(--accent-ink);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .lineNumWa {
   color: var(--cafe-green);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }

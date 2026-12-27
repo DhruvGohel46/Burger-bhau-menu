@@ -73,7 +73,7 @@ export default function PureVegStamp({
                 <span
                     style={{
                         fontFamily: "var(--font-claude-serif, 'Lora', Georgia, serif)",
-                        fontSize: "0.875rem",
+                        fontSize: "1.05rem",
                         fontWeight: 600,
                         lineHeight: 1.2,
                         color: textColor,
@@ -96,7 +96,7 @@ export default function PureVegStamp({
         border: `1px solid ${borderColor}`,
         backgroundColor: bgColor,
         color: textColor,
-        fontSize: "0.8125rem",
+        fontSize: "0.975rem",
         fontWeight: 600,
         lineHeight: 1.25,
         whiteSpace: "nowrap",

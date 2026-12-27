@@ -78,7 +78,7 @@ export default function FloatingActions() {
                     className={`${styles.fab} ${styles.call}`}
                     aria-label="Call Burger Bhau counter"
                 >
-                    <FontAwesomeIcon icon={faPhone} width={16} height={16} aria-hidden="true" />
+                    <FontAwesomeIcon icon={faPhone} width={17} height={17} className={styles.fabIcon} aria-hidden="true" />
                     <span>Call Us</span>
                 </a>
                 <a
@@ -96,7 +96,7 @@ export default function FloatingActions() {
                     className={`${styles.fab} ${styles.whatsapp}`}
                     aria-label="Order on WhatsApp"
                 >
-                    <FontAwesomeIcon icon={faWhatsapp} width={18} height={18} aria-hidden="true" />
+                    <FontAwesomeIcon icon={faWhatsapp} width={20} height={20} className={styles.fabIcon} aria-hidden="true" />
                     <span>WhatsApp</span>
                 </a>
             </div>

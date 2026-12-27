@@ -49,14 +49,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 34px;
-  padding: 0 12px;
+  min-height: 36px;
+  padding: 4px 12px;
   border-radius: var(--radius-full);
   background: var(--bg);
   border: 1px solid var(--border-strong);
   color: var(--text);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -73,7 +73,7 @@
 }
 
 .stickyCount {
-  font-size: 11px;
+  font-size: 13px;
   opacity: 0.85;
   font-variant-numeric: tabular-nums;
 }
@@ -176,7 +176,7 @@
 
 .nodeLabel {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -201,14 +201,14 @@
 
 .hubName {
   font-family: var(--font-funky);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--text);
 }
 
 .hubCount {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--accent-ink);
   font-variant-numeric: tabular-nums;

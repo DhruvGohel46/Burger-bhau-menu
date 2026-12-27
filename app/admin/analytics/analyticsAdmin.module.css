@@ -20,7 +20,7 @@
 }
 
 .title {
-  font-size: 28px;
+  font-size: 34px;
   font-weight: 700;
   font-family: var(--font-claude-serif), Georgia, serif;
   color: var(--text);
@@ -29,7 +29,7 @@
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--muted);
   margin-top: 6px;
   margin-bottom: 0;
@@ -58,14 +58,14 @@
 }
 
 .metricLabel {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--muted);
   margin-bottom: 8px;
   font-weight: 500;
 }
 
 .metricValue {
-  font-size: 28px;
+  font-size: 34px;
   font-weight: 800;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -97,11 +97,11 @@
 
 .crownIcon {
   color: var(--accent);
-  font-size: 18px;
+  font-size: 22px;
 }
 
 .tableTitle {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   font-family: var(--font-claude-serif), Georgia, serif;
   color: var(--text);
@@ -116,7 +116,7 @@
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 13.5px;
+  font-size: 16px;
 }
 
 .th {
@@ -170,7 +170,7 @@
 
 .emptyText {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 17px;
   margin: 10px 0;
 }
 
@@ -180,7 +180,7 @@
   gap: 6px;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   background-color: var(--card);
   border: 1px solid var(--border-strong);

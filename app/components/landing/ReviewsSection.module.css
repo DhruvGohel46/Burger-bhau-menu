@@ -41,7 +41,7 @@
   background-color: var(--card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xs);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: 10px;
@@ -50,12 +50,12 @@
 .googleGIcon {
   font-weight: 600;
   color: var(--accent-ink);
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .title {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: clamp(26px, 3.5vw, 36px);
+  font-size: clamp(31px, 4.2vw, 43px);
   font-weight: 600;
   color: var(--text);
   line-height: 1.15;
@@ -65,7 +65,7 @@
 
 .lead {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--muted);
   margin: 0;
   line-height: 1.45;
@@ -86,7 +86,7 @@
   min-height: 44px;
   padding: 0 16px;
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   text-decoration: none;
   font-family: inherit;
@@ -138,7 +138,7 @@
 
 .ratingBigNumber {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: 30px;
+  font-size: 36px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text);
@@ -149,11 +149,11 @@
   display: flex;
   gap: 3px;
   color: var(--star);
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .reviewCountLabel {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-secondary);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -161,7 +161,7 @@
 
 .verifiedBadge {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -237,19 +237,19 @@
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 17px;
   flex-shrink: 0;
 }
 
 .reviewerName {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text);
   line-height: 1.25;
 }
 
 .reviewDate {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -258,7 +258,7 @@
   display: flex;
   gap: 2px;
   color: var(--star);
-  font-size: 13px;
+  font-size: 16px;
   flex-shrink: 0;
 }
 
@@ -268,7 +268,7 @@
 
 .reviewText {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.55;
   color: var(--text-secondary);
   margin: 0;
@@ -278,7 +278,7 @@
   background: none;
   border: none;
   color: var(--accent-ink);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   min-height: 44px;
@@ -302,7 +302,7 @@
 }
 
 .googleSourceTag {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   display: inline-flex;
   align-items: center;

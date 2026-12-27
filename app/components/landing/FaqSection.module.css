@@ -25,7 +25,7 @@
 
 .title {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: clamp(26px, 3.5vw, 36px);
+  font-size: clamp(31px, 4.2vw, 43px);
   font-weight: 600;
   color: var(--text);
   line-height: 1.2;
@@ -35,7 +35,7 @@
 
 .lead {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--text-secondary);
   margin: 0;
   line-height: 1.5;
@@ -74,7 +74,7 @@
   cursor: pointer;
   text-align: left;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   color: var(--text);
   line-height: 1.35;
@@ -94,7 +94,7 @@
   border-radius: var(--radius-full);
   background: var(--accent-soft);
   color: var(--accent-ink);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
   flex-shrink: 0;
   transition: transform var(--duration-fast) var(--ease-out);
@@ -119,7 +119,7 @@
 .faqAnswer {
   padding: 14px 20px 18px 20px;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.65;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
@@ -133,7 +133,7 @@
 
 .faqInlineLink {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--accent-ink);
   text-decoration: underline;

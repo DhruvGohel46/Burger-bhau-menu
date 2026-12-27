@@ -26,7 +26,7 @@
 
 .title {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: clamp(26px, 3.5vw, 38px);
+  font-size: clamp(31px, 4.2vw, 46px);
   font-weight: 600;
   color: var(--text);
   line-height: 1.15;
@@ -36,7 +36,7 @@
 
 .lead {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--text-secondary);
   margin: 0;
 }
@@ -48,7 +48,7 @@
 
 .aboutParagraph {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.65;
   color: var(--text-secondary);
   margin: 0 0 12px 0;
@@ -68,15 +68,15 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xs);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text);
   box-shadow: var(--shadow-xs);
 }
 
 .liveDistanceIcon {
-  font-size: 13px;
-  width: 13px;
-  height: 13px;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
   color: var(--accent-ink);
   flex-shrink: 0;
 }
@@ -89,7 +89,7 @@
 
 .walkSub {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -181,7 +181,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 17px;
   flex-shrink: 0;
 }
 
@@ -194,7 +194,7 @@
 
 .cardTitle {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   color: var(--text);
   margin: 0;
@@ -202,7 +202,7 @@
 
 .distanceChip {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
@@ -210,7 +210,7 @@
 
 .addressText {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--text-secondary);
   font-style: normal;
@@ -224,7 +224,7 @@
 
 .landmark {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-secondary);
   margin: 0 0 10px 0;
 }
@@ -240,14 +240,14 @@
   flex-wrap: wrap;
   gap: 8px;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-secondary);
   margin: 10px 0 14px 0;
 }
 
 .phoneIcon {
   color: var(--accent-ink);
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .phoneLabel {
@@ -282,13 +282,13 @@
   background: var(--bg-secondary);
   color: var(--text);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   margin-bottom: 16px;
 }
 
 .noteIcon {
   color: var(--accent-ink);
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .btnRow {
@@ -310,7 +310,7 @@
   gap: 8px;
   border-radius: var(--radius-sm);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -352,7 +352,7 @@
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .hourRow,
@@ -375,7 +375,7 @@
 }
 
 .todayPill {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: var(--radius-xs);
@@ -396,7 +396,7 @@
 }
 
 .specialPill {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: var(--radius-xs);
@@ -413,15 +413,15 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text);
   line-height: 1.4;
 }
 
 .specialNoticeIcon {
-  font-size: 14px;
-  width: 14px;
-  height: 14px;
+  font-size: 17px;
+  width: 17px;
+  height: 17px;
   color: var(--accent-ink);
   flex-shrink: 0;
 }

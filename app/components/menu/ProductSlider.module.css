@@ -48,7 +48,7 @@
   background: var(--card);
   border: 1px solid var(--border-strong);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text);
@@ -152,7 +152,7 @@
 
 .itemTitle {
   font-family: var(--font-funky);
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
   color: var(--text);
@@ -161,7 +161,7 @@
 
 .priceText {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
@@ -170,7 +170,7 @@
 
 .itemDesc {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--text-secondary);
   margin: 0;
@@ -191,7 +191,7 @@
   border: 1px solid var(--border-strong);
   color: var(--text);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
@@ -227,7 +227,7 @@
   color: var(--accent-text);
   border: 1px solid var(--accent);
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -248,7 +248,7 @@
 }
 
 .addIcon {
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .qtyControl {
@@ -279,7 +279,7 @@
 
 .qtyValue {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

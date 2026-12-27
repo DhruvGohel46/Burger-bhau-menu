@@ -74,7 +74,7 @@ export default function AdminLoginPage() {
                         backgroundColor: "var(--admin-accent-soft)",
                         border: "1px solid var(--admin-accent-border)",
                         borderRadius: "var(--radius-full)",
-                        fontSize: "11px",
+                        fontSize: "13px",
                         fontWeight: 700,
                         letterSpacing: "0.06em",
                         color: "var(--admin-accent)",
@@ -83,7 +83,7 @@ export default function AdminLoginPage() {
                         ADMINISTRATOR PORTAL
                     </div>
                     <h1 style={{
-                        fontSize: "26px",
+                        fontSize: "31px",
                         fontWeight: 700,
                         fontFamily: "var(--font-claude-serif), Georgia, serif",
                         color: "var(--admin-ink)",
@@ -92,7 +92,7 @@ export default function AdminLoginPage() {
                     }}>
                         Burger Bhau Admin
                     </h1>
-                    <p style={{ fontSize: "13px", color: "var(--admin-ink-subtle)", marginTop: "6px", marginBottom: 0 }}>
+                    <p style={{ fontSize: "16px", color: "var(--admin-ink-subtle)", marginTop: "6px", marginBottom: 0 }}>
                         Sign in to manage orders, menu, and store settings.
                     </p>
                 </div>
@@ -104,7 +104,7 @@ export default function AdminLoginPage() {
                         color: "var(--danger)",
                         padding: "12px",
                         borderRadius: "var(--radius-sm)",
-                        fontSize: "13px",
+                        fontSize: "16px",
                         fontWeight: 500,
                         marginBottom: "20px",
                     }}>
@@ -114,7 +114,7 @@ export default function AdminLoginPage() {
 
                 <form onSubmit={handleAdminLogin} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                     <div>
-                        <label style={{ display: "block", fontSize: "12px", fontWeight: 700, marginBottom: "6px", color: "var(--admin-ink-muted)" }}>
+                        <label style={{ display: "block", fontSize: "14px", fontWeight: 700, marginBottom: "6px", color: "var(--admin-ink-muted)" }}>
                             Admin Email
                         </label>
                         <input
@@ -130,7 +130,7 @@ export default function AdminLoginPage() {
                                 border: "1px solid var(--admin-input-border)",
                                 borderRadius: "var(--radius-sm)",
                                 color: "var(--admin-ink)",
-                                fontSize: "14px",
+                                fontSize: "17px",
                                 fontFamily: "inherit",
                                 outline: "none",
                                 boxSizing: "border-box",
@@ -139,7 +139,7 @@ export default function AdminLoginPage() {
                     </div>
 
                     <div>
-                        <label style={{ display: "block", fontSize: "12px", fontWeight: 700, marginBottom: "6px", color: "var(--admin-ink-muted)" }}>
+                        <label style={{ display: "block", fontSize: "14px", fontWeight: 700, marginBottom: "6px", color: "var(--admin-ink-muted)" }}>
                             Password
                         </label>
                         <input
@@ -155,7 +155,7 @@ export default function AdminLoginPage() {
                                 border: "1px solid var(--admin-input-border)",
                                 borderRadius: "var(--radius-sm)",
                                 color: "var(--admin-ink)",
-                                fontSize: "14px",
+                                fontSize: "17px",
                                 fontFamily: "inherit",
                                 outline: "none",
                                 boxSizing: "border-box",
@@ -173,7 +173,7 @@ export default function AdminLoginPage() {
                             color: "var(--admin-accent-text)",
                             border: "none",
                             borderRadius: "var(--radius-sm)",
-                            fontSize: "15px",
+                            fontSize: "18px",
                             fontWeight: 700,
                             fontFamily: "inherit",
                             cursor: loading ? "not-allowed" : "pointer",
