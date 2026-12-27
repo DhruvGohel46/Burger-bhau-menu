@@ -8,8 +8,8 @@
   background: rgba(18, 14, 11, 0.90);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-top: 2px solid #DFBA6B;
-  border-bottom: 1px solid rgba(223, 186, 107, 0.18);
+  border-top: 2px solid #F5D10B;
+  border-bottom: 1px solid rgba(245, 209, 11, 0.24);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
   -webkit-tap-highlight-color: transparent;
 }
@@ -71,7 +71,7 @@
 }
 
 .brandAccent {
-  color: #DFBA6B;
+  color: #F5D10B;
 }
 
 .brandBranch {
@@ -119,14 +119,14 @@
 }
 
 .menuLink:hover {
-  background: rgba(223, 186, 107, 0.18);
-  border-color: #DFBA6B;
-  color: #DFBA6B;
+  background: rgba(245, 209, 11, 0.16);
+  border-color: #F5D10B;
+  color: #F5D10B;
 }
 
 .cartBtn {
   background: #1E4D3B;
-  border: 1px solid rgba(223, 186, 107, 0.42);
+  border: 1px solid rgba(245, 209, 11, 0.48);
   color: #FAF6E8;
   padding: 0 12px;
   font-variant-numeric: tabular-nums;
@@ -134,7 +134,7 @@
 
 .cartBtn:hover {
   background: #163A2C;
-  border-color: #DFBA6B;
+  border-color: #F5D10B;
   color: #FAF6E8;
 }
 

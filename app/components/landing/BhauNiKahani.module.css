@@ -96,7 +96,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #DFBA6B;
+  color: #F5D10B;
 }
 
 .sectionTitle {
@@ -132,7 +132,7 @@
   padding: 0 15px;
   border-radius: var(--radius-sm);
   background: rgba(250, 246, 232, 0.08);
-  border: 1px solid rgba(223, 186, 107, 0.36);
+  border: 1px solid rgba(245, 209, 11, 0.44);
   color: #FAF6E8;
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 16px;
@@ -146,8 +146,8 @@
 
 .pauseBtn:hover,
 .skipLink:hover {
-  background: rgba(223, 186, 107, 0.16);
-  border-color: #DFBA6B;
+  background: rgba(245, 209, 11, 0.16);
+  border-color: #F5D10B;
   color: #FFFFFF;
 }
 
@@ -155,7 +155,7 @@
 .skipLink:focus-visible,
 .addBtn:focus-visible,
 .spinTarget:focus-visible {
-  outline: 2px solid #DFBA6B;
+  outline: 2px solid #F5D10B;
   outline-offset: 3px;
 }
 
@@ -212,9 +212,9 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 229, 162, 0.94) 0%,
-    rgba(223, 186, 107, 0.42) 55%,
-    rgba(223, 186, 107, 0) 100%
+    rgba(255, 234, 128, 0.94) 0%,
+    rgba(245, 209, 11, 0.42) 55%,
+    rgba(245, 209, 11, 0) 100%
   );
   will-change: transform, opacity;
   animation: particleDrift var(--pt-dur, 14s) ease-in-out var(--pt-delay, 0s) infinite;
@@ -240,7 +240,7 @@
   background: radial-gradient(
     ellipse 64% 58% at 50% 48%,
     rgba(200, 67, 20, 0.20) 0%,
-    rgba(223, 186, 107, 0.11) 42%,
+    rgba(245, 209, 11, 0.11) 42%,
     rgba(14, 10, 8, 0) 74%
   );
   pointer-events: none;
@@ -582,7 +582,7 @@
   font-size: clamp(22px, 2.76vw, 29px);
   font-weight: 600;
   line-height: 1.28;
-  color: #DFBA6B;
+  color: #F5D10B;
   margin: 2px 0 0 0;
 }
 
@@ -618,9 +618,9 @@
   min-height: 44px;
   padding: 0 18px;
   border-radius: var(--radius-full);
-  background: rgba(223, 186, 107, 0.14);
-  border: 1px solid rgba(223, 186, 107, 0.44);
-  color: #F7DFA0;
+  background: rgba(245, 209, 11, 0.12);
+  border: 1px solid rgba(245, 209, 11, 0.56);
+  color: #F5D10B;
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 20px;
   font-weight: 700;
