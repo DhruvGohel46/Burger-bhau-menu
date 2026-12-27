@@ -58,9 +58,9 @@ const SHOWCASE_CATEGORIES: CategoryShowcaseConfig[] = [
         copy: "Double- and triple-layer grilled sandwiches packed with spiced paneer, crunchy sev, fresh veggies, and molten cheese.",
         image400: "/food/sandwich-400.webp",
         image720: "/food/sandwich.webp",
-        imageAlt: "Triple-layer Indori jumbo grilled veg sandwich with paneer and melted cheese at Burger Bhau Kothariya",
+        imageAlt: "Crispy grilled double-layer veg sandwich packed with diced peppers, onions, shredded cabbage, and spicy creamy sauce at Burger Bhau Kothariya",
         width: 720,
-        height: 454,
+        height: 447,
     },
     {
         category: "Pizza",

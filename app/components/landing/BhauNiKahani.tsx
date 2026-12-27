@@ -234,7 +234,7 @@ const STAR_PRODUCTS: StarProductConfig[] = [
         cutout400: "/food/star/sandwich-indori-jumbo-400.webp",
         cutout760: "/food/star/sandwich-indori-jumbo.webp",
         width: 720,
-        height: 448,
+        height: 453,
         floatDur: 7.8,
         floatY: 14,
         floatX: -8,
@@ -741,7 +741,7 @@ export default function BhauNiKahani({ items }: BhauNiKahaniProps) {
                 <div className={styles.headCopy}>
                     <span className={styles.eyebrow}>Star Products</span>
                     <h2 id="kahani-heading" className={styles.sectionTitle}>
-                        Bhau ni Kahani
+                        Stars in Our Galaxy
                     </h2>
                     <p className={styles.sectionLead}>
                         Our 8 signature picks in zero gravity.
