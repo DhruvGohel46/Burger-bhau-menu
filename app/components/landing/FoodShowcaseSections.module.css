@@ -1,14 +1,18 @@
 /* Burger Bhau Kothariya — Alternating Scroll-Linked 3D Food Showcase */
 
 .showcase {
+  position: relative;
   background: var(--bg);
   padding: 56px 16px 64px 16px;
   overflow-x: clip;
 }
 
 .container {
-  max-width: 1120px;
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
   margin: 0 auto;
+  padding-right: 46px;
   display: flex;
   flex-direction: column;
   gap: 72px;
@@ -178,12 +182,13 @@
   }
 
   .container {
+    padding-right: 0;
     gap: 108px;
   }
 
   .row {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 104px;
   }
 
   .rowReversed .visualCol {
@@ -204,6 +209,12 @@
 
   .categoryCopy {
     font-size: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .row {
+    gap: 156px;
   }
 }
 

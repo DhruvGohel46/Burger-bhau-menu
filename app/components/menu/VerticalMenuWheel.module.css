@@ -402,11 +402,11 @@
 
 .prodNameCenter {
   margin: 0;
-  font-family: var(--font-claude-sans), "Inter", sans-serif;
-  font-size: 19px;
-  font-weight: 800;
+  font-family: var(--font-claude-serif), Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
   color: var(--text);
-  line-height: 1.2;
+  line-height: 1.18;
   flex: 1;
   display: -webkit-box;
   -webkit-line-clamp: 2;

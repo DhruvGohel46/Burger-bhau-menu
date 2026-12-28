@@ -1,0 +1,146 @@
+/* Long Continuous Vertical Scroll-Synced Ladder centered inside Food Showcase */
+
+.ladderColumn {
+  position: absolute;
+  top: 24px;
+  bottom: -24px;
+  right: 0px;
+  width: 54px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Centered vertical ladder geometry matched exactly to 68/210 sprite rail ratio */
+.ladderRails {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 20px;
+  margin-left: -10px;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 72px,
+    #000 calc(100% - 88px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 72px,
+    #000 calc(100% - 88px),
+    transparent 100%
+  );
+}
+
+/* Dark espresso-bronze rails with subtle golden sheen for sharp contrast on cream parchment */
+.railLeft,
+.railRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    90deg,
+    #1A140D 0%,
+    #5A4319 42%,
+    #C9A012 72%,
+    #231A10 100%
+  );
+  box-shadow: 0 0 6px rgba(26, 22, 18, 0.16);
+}
+
+.railLeft {
+  left: 0;
+}
+
+.railRight {
+  right: 0;
+}
+
+.rungsRepeat {
+  position: absolute;
+  inset: 0 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 34px,
+    #2B2014 34px,
+    #8A6D14 36.5px,
+    #231A10 39px,
+    transparent 39px
+  );
+}
+
+/* Sticky rear-view climber stays in viewport while rungs glide past on scroll */
+.climberSticky {
+  position: sticky;
+  top: 34vh;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+  z-index: 2;
+}
+
+.climberSprite {
+  width: 54px;
+  aspect-ratio: 210 / 340;
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0% 0%;
+  opacity: 1;
+  filter: drop-shadow(0 8px 14px rgba(26, 22, 18, 0.24));
+}
+
+/* Tablet & Desktop: dead-center vertical ladder between alternating food/text columns */
+@media (min-width: 768px) {
+  .ladderColumn {
+    top: 32px;
+    bottom: -36px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 96px;
+    z-index: 3;
+  }
+
+  .ladderRails {
+    width: 34px;
+    margin-left: -17px;
+    opacity: 0.92;
+  }
+
+  .railLeft,
+  .railRight {
+    width: 4px;
+  }
+
+  .climberSprite {
+    width: 96px;
+    filter: drop-shadow(0 12px 20px rgba(26, 22, 18, 0.28));
+  }
+}
+
+/* Desktop: full-scale center vertical ladder right between alternating rows */
+@media (min-width: 1024px) {
+  .ladderColumn {
+    width: 136px;
+  }
+
+  .ladderRails {
+    width: 49px;
+    margin-left: -24.5px;
+  }
+
+  .railLeft,
+  .railRight {
+    width: 5px;
+  }
+
+  .climberSprite {
+    width: 136px;
+  }
+}

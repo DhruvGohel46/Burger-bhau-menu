@@ -1,398 +1,118 @@
-/* Instagram Community Section — Floating Phone Mockup with Compositor-Only Feed */
+/* Instagram Community Section — Floating Phone, Realistic 3D Bhau & Warm Gradient */
 
 .section {
   position: relative;
   background: var(--bg);
-  padding: 72px 16px 84px 16px;
+  padding: 52px 16px 68px 16px;
   overflow-x: clip;
   border-bottom: 1px solid var(--border);
 }
 
+/* Soft warm gradient wash glowing behind paired phone + copy */
+.warmBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 76% 68% at 50% 52%,
+      rgba(245, 200, 36, 0.34) 0%,
+      rgba(229, 146, 52, 0.16) 46%,
+      rgba(250, 246, 232, 0) 80%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(250, 246, 232, 0) 0%,
+      rgba(245, 224, 152, 0.42) 50%,
+      rgba(250, 246, 232, 0) 100%
+    );
+}
+
 .container {
-  max-width: 1120px;
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
-  gap: 44px;
+  gap: 28px;
 }
 
-/* Visual Phone Column */
-.visualCol {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px 12px;
-}
-
-/* Orbiting Hearts & Likes around the Phone (transform + opacity only) */
-.floatingIcons {
-  position: absolute;
-  inset: 0;
-  max-width: 400px;
-  margin: 0 auto;
-  pointer-events: none;
-  z-index: 4;
-}
-
-@keyframes badgeBobA {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-6deg);
-    opacity: 0.92;
-  }
-  50% {
-    transform: translate3d(4px, -12px, 0) rotate(6deg);
-    opacity: 1;
-  }
-}
-
-@keyframes badgeBobB {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(7deg);
-    opacity: 0.90;
-  }
-  50% {
-    transform: translate3d(-5px, 11px, 0) rotate(-5deg);
-    opacity: 1;
-  }
-}
-
-.floatBadge {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #FAF6E8;
-  border: 2px solid rgba(26, 22, 18, 0.14);
-  box-shadow: 0 10px 24px rgba(26, 22, 18, 0.16);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  will-change: transform, opacity;
-  animation-play-state: paused;
-}
-
-.badgeHeartTop {
-  top: 6%;
-  left: 6%;
-  color: #C84314;
-  animation-name: badgeBobA;
-  animation-duration: 5.4s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-.badgeLikeTop {
-  top: 14%;
-  right: 5%;
-  background: #1A1612;
-  border-color: rgba(245, 209, 11, 0.55);
-  color: #F5D10B;
-  animation-name: badgeBobB;
-  animation-duration: 6.2s;
-  animation-timing-function: ease-in-out;
-  animation-delay: -1.4s;
-  animation-iteration-count: infinite;
-}
-
-.badgeHeartBottom {
-  bottom: 12%;
-  right: 8%;
-  color: #C84314;
-  animation-name: badgeBobA;
-  animation-duration: 6.8s;
-  animation-timing-function: ease-in-out;
-  animation-delay: -2.6s;
-  animation-iteration-count: infinite;
-}
-
-.badgeLikeBottom {
-  bottom: 18%;
-  left: 4%;
-  background: #1E4D3B;
-  border-color: rgba(250, 246, 232, 0.35);
-  color: #FAF6E8;
-  animation-name: badgeBobB;
-  animation-duration: 5.9s;
-  animation-timing-function: ease-in-out;
-  animation-delay: -0.9s;
-  animation-iteration-count: infinite;
-}
-
-.heartIcon,
-.likeIcon {
-  width: 19px;
-  height: 19px;
-}
-
-/* Floating & Tilting Smartphone Frame */
-@keyframes phoneHoverTilt {
-  0%, 100% {
-    transform: perspective(960px) translate3d(0, 0, 0) rotateY(-5deg) rotateX(2.5deg) rotateZ(-1.2deg);
-  }
-  50% {
-    transform: perspective(960px) translate3d(0, -12px, 0) rotateY(4deg) rotateX(-2deg) rotateZ(1.4deg);
-  }
-}
-
-.phoneFloat {
-  position: relative;
-  z-index: 2;
-  width: min(78vw, 312px);
-  transform: perspective(960px) rotateY(-3deg) rotateX(1.5deg);
-  will-change: transform;
-  animation-name: phoneHoverTilt;
-  animation-duration: 6.6s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-play-state: paused;
-}
-
-.phoneBezel {
-  position: relative;
-  background: #1A1612;
-  border: 3px solid rgba(245, 209, 11, 0.36);
-  border-radius: 36px;
-  padding: 12px;
-  box-shadow:
-    0 24px 54px rgba(26, 22, 18, 0.28),
-    0 4px 12px rgba(26, 22, 18, 0.14);
-}
-
-.phoneNotch {
-  display: flex;
-  justify-content: center;
-  padding-bottom: 8px;
-}
-
-.speakerPill {
-  width: 68px;
-  height: 6px;
-  border-radius: var(--radius-full);
-  background: rgba(250, 246, 232, 0.18);
-}
-
-.phoneScreen {
-  background: #FAF6E8;
-  border-radius: 24px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  height: 410px;
-}
-
-.instaHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px;
-  background: #1A1612;
-  color: #FAF6E8;
-  border-bottom: 2px solid #F5D10B;
-  flex-shrink: 0;
-}
-
-.instaAccount {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.instaAvatarRing {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  padding: 2px;
-  background: linear-gradient(135deg, #F5D10B 0%, #C84314 100%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.instaAvatarImg {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #1A1612;
-}
-
-.instaMeta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.instaHandle {
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  color: #FAF6E8;
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.instaLocation {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11px;
-  color: #F5D10B;
-  line-height: 1.15;
-}
-
-.locPin {
-  width: 10px;
-  height: 10px;
-}
-
-.instaChromeGlyph {
-  font-size: 20px;
-  width: 20px;
-  height: 20px;
-  color: #F5D10B;
-  flex-shrink: 0;
-}
-
-/* Scrolling Instagram Feed Viewport */
-@keyframes feedVerticalScroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(0, -50%, 0);
-  }
-}
-
-.feedViewport {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  padding: 8px 10px 0 10px;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 5%,
-    #000 92%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 5%,
-    #000 92%,
-    transparent 100%
-  );
-}
-
-.feedTrack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  will-change: transform;
-  animation-name: feedVerticalScroll;
-  animation-duration: 28s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-play-state: paused;
-}
-
-.feedCloneGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.feedCard {
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(26, 22, 18, 0.06);
-}
-
-.feedImgWrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background: var(--bg-secondary);
-  overflow: hidden;
-}
-
-.feedImg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.feedTag {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  padding: 2px 9px;
-  border-radius: var(--radius-full);
-  background: rgba(26, 22, 18, 0.84);
-  color: #F5D10B;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.feedCardBody {
-  padding: 8px 10px 10px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.feedActionsRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-}
-
-.feedActionIcons {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.feedHeart {
-  color: #C84314;
-  width: 13px;
-  height: 13px;
-}
-
-.feedIconMuted {
-  color: var(--muted);
-  width: 13px;
-  height: 13px;
-}
-
-.feedCaption {
-  margin: 0;
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 13px;
-  line-height: 1.35;
-  color: var(--text);
-}
-
-/* Copy & Animated CTA Column */
+/* Mobile-First Order: Headline + Follow CTA FIRST, Phone + Bhau BELOW */
 .copyCol {
+  order: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 14px;
+  gap: 12px;
+}
+
+.visualCol {
+  order: 2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 94px 16px 6px;
+  max-width: 100%;
+}
+
+/* Clickable @burgerbhau_kothariya Tag + Desktop Perched Bhau (Pose 2) */
+.tagLink {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius-full);
+}
+
+.tagLink:focus-visible,
+.phoneBhauLink:focus-visible,
+.followBtn:focus-visible,
+.phoneLink:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Reclining Bhau resting steadily flush on top of @burgerbhau_kothariya pill (mobile & desktop) */
+.tagBhauWrap {
+  position: relative;
+  display: block;
+  margin-bottom: -1px;
+  z-index: 2;
+}
+
+.tagBhauWrap::after {
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: -2px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(18, 12, 9, 0.38) 0%,
+    rgba(18, 12, 9, 0.14) 58%,
+    rgba(18, 12, 9, 0) 80%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.tagBhauImg {
+  display: block;
+  width: 196px;
+  height: auto;
+  aspect-ratio: 640 / 222;
+  object-fit: contain;
+  transform-origin: center bottom;
+  transform: none;
+  filter: drop-shadow(0 4px 8px rgba(26, 22, 18, 0.18));
 }
 
 .eyebrow {
@@ -405,32 +125,39 @@
   border: 1px solid rgba(245, 209, 11, 0.55);
   color: #F5D10B;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.02em;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.tagLink:hover .eyebrow {
+  background: #2C241B;
+  border-color: #F5D10B;
 }
 
 .eyebrowIcon {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
 .heading {
-  font-family: var(--font-funky);
-  font-size: clamp(36px, 5vw, 54px);
+  font-family: var(--font-claude-serif), Georgia, serif;
+  font-size: clamp(38px, 5vw, 56px);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.06;
   color: var(--text);
   margin: 0;
 }
 
 .lead {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.5;
   color: var(--text-secondary);
   margin: 0;
-  max-width: 38ch;
+  max-width: 34ch;
 }
 
 .actionsRow {
@@ -439,7 +166,6 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
 }
 
 @keyframes followCtaPulse {
@@ -463,20 +189,22 @@
 .followBtn {
   position: relative;
   overflow: hidden;
-  min-height: 54px;
-  padding: 0 26px;
+  min-height: 50px;
+  max-width: 100%;
+  padding: 0 18px;
   border-radius: var(--radius-sm);
   background: linear-gradient(135deg, #1A1612 0%, #30241C 100%);
   border: 2px solid #F5D10B;
   color: #F5D10B;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 19px;
+  font-size: 15px;
   font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   box-shadow: 0 12px 28px rgba(26, 22, 18, 0.22);
   will-change: transform;
   animation-name: followCtaPulse;
@@ -522,78 +250,499 @@
   transform: scale(0.97);
 }
 
-.followBtn:focus-visible,
-.pauseBtn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
 .followIcon {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 
 .followArrow {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
 }
 
-.pauseBtn {
-  min-height: 46px;
-  padding: 0 16px;
-  border-radius: var(--radius-sm);
-  background: var(--card);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 16px;
-  font-weight: 600;
+/* Realistic 3D Bhau peeking behind top-right edge of phone */
+@keyframes bhauBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scale(1.022);
+  }
+}
+
+@keyframes bhauHappySpring {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  28% {
+    transform: translate3d(0, -28px, 0) scale(1.06);
+  }
+  54% {
+    transform: translate3d(0, -6px, 0) scale(0.98);
+  }
+  74% {
+    transform: translate3d(0, -18px, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.phoneBhauLink {
+  position: absolute;
+  top: 10px;
+  right: -6px;
+  z-index: 1;
+  width: 146px;
+  aspect-ratio: 615 / 820;
+  display: block;
+  text-decoration: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transform-origin: center bottom;
+  will-change: transform;
+  animation-name: bhauBreathe;
+  animation-duration: 3.8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.phoneBhauJump {
+  animation-name: bhauHappySpring !important;
+  animation-duration: 0.95s !important;
+  animation-iteration-count: 1 !important;
+  animation-play-state: running !important;
+}
+
+.bhauHappyJump {
+  animation-name: bhauHappySpring !important;
+  animation-duration: 0.95s !important;
+  animation-iteration-count: 1 !important;
+  animation-play-state: running !important;
+}
+
+.phoneBhauFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.phoneBhauSprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.28s ease-out;
+  filter: drop-shadow(0 12px 22px rgba(26, 22, 18, 0.26));
+  pointer-events: none;
+}
+
+.spriteVisible {
+  opacity: 1;
+}
+
+.spriteHidden {
+  opacity: 0;
+}
+
+/* Orbiting Hearts & Comments around the Phone (transform + opacity only) */
+.floatingIcons {
+  position: absolute;
+  inset: 0;
+  max-width: 340px;
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes badgeBobA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(4px, -11px, 0) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+@keyframes badgeBobB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(7deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-5px, 10px, 0) rotate(-5deg);
+    opacity: 1;
+  }
+}
+
+.floatBadge {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FAF6E8;
+  border: 2px solid rgba(26, 22, 18, 0.14);
+  box-shadow: 0 10px 24px rgba(26, 22, 18, 0.16);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
+  will-change: transform, opacity;
+  animation-play-state: paused;
+}
+
+.badgeHeartTop {
+  top: 4%;
+  left: 0;
+  color: #C84314;
+  animation-name: badgeBobA;
+  animation-duration: 5.4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.badgeCommentTop {
+  top: 56%;
+  right: 4px;
+  background: #1A1612;
+  border-color: rgba(245, 209, 11, 0.55);
+  color: #F5D10B;
+  animation-name: badgeBobB;
+  animation-duration: 6.2s;
+  animation-timing-function: ease-in-out;
+  animation-delay: -1.4s;
+  animation-iteration-count: infinite;
+}
+
+.badgeHeartBottom {
+  bottom: 6%;
+  right: 14%;
+  color: #C84314;
+  animation-name: badgeBobA;
+  animation-duration: 6.8s;
+  animation-timing-function: ease-in-out;
+  animation-delay: -2.6s;
+  animation-iteration-count: infinite;
+}
+
+.badgeCommentBottom {
+  bottom: 14%;
+  left: 0;
+  background: #1E4D3B;
+  border-color: rgba(250, 246, 232, 0.35);
+  color: #FAF6E8;
+  animation-name: badgeBobB;
+  animation-duration: 5.9s;
+  animation-timing-function: ease-in-out;
+  animation-delay: -0.9s;
+  animation-iteration-count: infinite;
+}
+
+.badgeGlyph {
+  width: 17px;
+  height: 17px;
+}
+
+/* Tappable Phone Link & Floating/Tilting Frame */
+.phoneLink {
+  position: relative;
+  z-index: 3;
+  display: inline-block;
+  border-radius: 36px;
+  text-decoration: none;
+  color: inherit;
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.pauseBtn:hover {
-  background: var(--card-hover);
-  border-color: var(--accent);
+.phoneLink:hover {
+  transform: scale(1.018);
 }
 
-.pauseIcon {
+.phoneLink:active {
+  transform: scale(0.985);
+}
+
+@keyframes phoneHoverTilt {
+  0%, 100% {
+    transform: perspective(960px) translate3d(0, 0, 0) rotateY(-5deg) rotateX(2.5deg) rotateZ(-1.2deg);
+  }
+  50% {
+    transform: perspective(960px) translate3d(0, -10px, 0) rotateY(4deg) rotateX(-2deg) rotateZ(1.4deg);
+  }
+}
+
+.phoneFloat {
+  width: min(61vw, 232px);
+  transform: perspective(960px) rotateY(-3deg) rotateX(1.5deg);
+  will-change: transform;
+  animation-name: phoneHoverTilt;
+  animation-duration: 6.6s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.phoneBezel {
+  position: relative;
+  background: #1A1612;
+  border: 3px solid rgba(245, 209, 11, 0.38);
+  border-radius: 34px;
+  padding: 10px;
+  box-shadow:
+    0 24px 52px rgba(26, 22, 18, 0.28),
+    0 4px 12px rgba(26, 22, 18, 0.14);
+}
+
+.phoneNotch {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 7px;
+}
+
+.speakerPill {
+  width: 60px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: rgba(250, 246, 232, 0.18);
+}
+
+.phoneScreen {
+  background: #FFFFFF;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.instaHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #1A1612;
+  color: #FAF6E8;
+  border-bottom: 2px solid #F5D10B;
+}
+
+.instaAccount {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.instaAvatarRing {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, #F5D10B 0%, #C84314 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.instaAvatarImg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1A1612;
+}
+
+.instaMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.instaHandle {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FAF6E8;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.instaLocation {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 10.5px;
+  color: #F5D10B;
+  line-height: 1.15;
+}
+
+.locPin {
+  width: 9px;
+  height: 9px;
+}
+
+.instaChromeGlyph {
+  width: 18px;
+  height: 18px;
+  color: #F5D10B;
+  flex-shrink: 0;
+}
+
+/* Single-Post-at-a-Time Square Carousel (Compositor Transform Only) */
+@keyframes instaSlideTrack {
+  0%, 16.5% {
+    transform: translate3d(0%, 0, 0);
+  }
+  20%, 36.5% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  40%, 56.5% {
+    transform: translate3d(-200%, 0, 0);
+  }
+  60%, 76.5% {
+    transform: translate3d(-300%, 0, 0);
+  }
+  80%, 96.5% {
+    transform: translate3d(-400%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-500%, 0, 0);
+  }
+}
+
+.feedViewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.slideTrack {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  will-change: transform;
+  animation-name: instaSlideTrack;
+  animation-duration: 20s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.slideItem {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+}
+
+.postImgWrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.postImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.postFooter {
+  padding: 8px 10px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.postActionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.postActionLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.feedHeart {
+  color: #C84314;
   width: 14px;
   height: 14px;
 }
 
-/* Activate compositor animations ONLY when section is intersecting and unpaused */
+.feedIconMuted {
+  color: var(--muted);
+  width: 14px;
+  height: 14px;
+}
+
+.slideDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.slideDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(26, 22, 18, 0.22);
+}
+
+.slideDotActive {
+  width: 12px;
+  border-radius: var(--radius-full);
+  background: #1A1612;
+}
+
+.postCaption {
+  margin: 0;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Play compositor animations ONLY while section is in viewport & motion allowed */
 @media (prefers-reduced-motion: no-preference) {
   .sectionActive .floatBadge,
   .sectionActive .phoneFloat,
-  .sectionActive .feedTrack,
+  .sectionActive .slideTrack,
   .sectionActive .followBtn,
-  .sectionActive .followBtn::after {
+  .sectionActive .followBtn::after,
+  .sectionActive .phoneBhauLink {
     animation-play-state: running;
   }
-}
-
-.sectionPaused .floatBadge,
-.sectionPaused .phoneFloat,
-.sectionPaused .feedTrack,
-.sectionPaused .followBtn,
-.sectionPaused .followBtn::after {
-  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .floatBadge,
   .phoneFloat,
-  .feedTrack,
+  .slideTrack,
   .followBtn,
-  .followBtn::after {
+  .followBtn::after,
+  .phoneBhauLink,
+  .tagBhauImg {
     animation: none !important;
     transform: none !important;
   }
@@ -603,23 +752,65 @@
   }
 }
 
-/* Desktop Two-Column Split */
+/* Desktop Tight Side-by-Side Layout: Phone + Peeking Bhau Left, Tag Bhau + Headline + Follow Right */
 @media (min-width: 820px) {
   .section {
-    padding: 96px 28px 104px 28px;
+    padding: 72px 24px 80px 24px;
   }
 
   .container {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 56px;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-content: center;
+    gap: 52px;
+  }
+
+  .visualCol {
+    order: 1;
+    padding: 18px 168px 18px 24px;
+  }
+
+  .phoneFloat {
+    width: 288px;
+  }
+
+  .phoneBhauLink {
+    top: -4px;
+    right: -4px;
+    width: 222px;
+  }
+
+  .floatingIcons {
+    max-width: 480px;
+  }
+
+  .badgeCommentTop {
+    top: 58%;
+    right: 68px;
+  }
+
+  .badgeHeartBottom {
+    bottom: 6%;
+    right: 158px;
   }
 
   .copyCol {
+    order: 2;
     align-items: flex-start;
     text-align: left;
   }
 
+  .tagBhauImg {
+    width: 214px;
+  }
+
   .actionsRow {
     justify-content: flex-start;
+  }
+
+  .followBtn {
+    min-height: 54px;
+    padding: 0 26px;
+    font-size: 17px;
+    gap: 10px;
   }
 }

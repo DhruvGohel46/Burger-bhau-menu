@@ -1,0 +1,138 @@
+/* Cosmic Golden Vertical Ladder & Rear-View Scroll-Synced Climbing Sprite */
+
+.ladderColumn {
+  position: absolute;
+  top: 28px;
+  bottom: 52px;
+  right: 0px;
+  width: 60px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ladderRails {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 22px;
+  margin-left: -11px;
+  opacity: 0.78;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 110px,
+    #000 calc(100% - 130px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 110px,
+    #000 calc(100% - 130px),
+    transparent 100%
+  );
+}
+
+.railLeft,
+.railRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    90deg,
+    #8C7012 0%,
+    #F5D10B 50%,
+    #B08D16 100%
+  );
+  box-shadow: 0 0 10px rgba(245, 209, 11, 0.28);
+}
+
+.railLeft {
+  left: 0;
+}
+
+.railRight {
+  right: 0;
+}
+
+.rungsRepeat {
+  position: absolute;
+  inset: 0 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 34px,
+    rgba(245, 209, 11, 0.85) 34px,
+    rgba(176, 141, 22, 0.92) 38px,
+    transparent 38px
+  );
+}
+
+.climberSticky {
+  position: sticky;
+  top: 34vh;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+  z-index: 3;
+}
+
+.climberSprite {
+  width: 60px;
+  aspect-ratio: 210 / 340;
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0% 0%;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+}
+
+/* Tablet & Desktop: centered dead-middle between alternating Star Products columns */
+@media (min-width: 820px) {
+  .ladderColumn {
+    top: 36px;
+    bottom: 64px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 108px;
+    z-index: 3;
+  }
+
+  .ladderRails {
+    width: 39px;
+    margin-left: -19.5px;
+    opacity: 0.92;
+  }
+
+  .railLeft,
+  .railRight {
+    width: 4px;
+  }
+
+  .climberSprite {
+    width: 108px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ladderColumn {
+    width: 136px;
+  }
+
+  .ladderRails {
+    width: 49px;
+    margin-left: -24.5px;
+  }
+
+  .railLeft,
+  .railRight {
+    width: 5px;
+  }
+
+  .climberSprite {
+    width: 136px;
+  }
+}

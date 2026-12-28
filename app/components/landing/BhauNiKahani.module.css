@@ -76,6 +76,7 @@
   z-index: 2;
   max-width: 1200px;
   margin: 0 auto 24px auto;
+  padding-right: 62px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -123,7 +124,6 @@
   flex-wrap: wrap;
 }
 
-.pauseBtn,
 .skipLink {
   display: inline-flex;
   align-items: center;
@@ -144,14 +144,12 @@
               color var(--duration-fast) var(--ease-out);
 }
 
-.pauseBtn:hover,
 .skipLink:hover {
   background: rgba(245, 209, 11, 0.16);
   border-color: #F5D10B;
   color: #FFFFFF;
 }
 
-.pauseBtn:focus-visible,
 .skipLink:focus-visible,
 .addBtn:focus-visible,
 .spinTarget:focus-visible {
@@ -164,6 +162,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  padding-right: 62px;
 }
 
 .slide {
@@ -432,19 +431,12 @@
 
 /* Only animate slides currently visible in/near viewport */
 @media (prefers-reduced-motion: no-preference) {
-  .section:not(.sectionPaused) .slideActive .particle,
-  .section:not(.sectionPaused) .slideActive .ingFloat,
-  .section:not(.sectionPaused) .slideActive .floatOrbitA,
-  .section:not(.sectionPaused) .slideActive .floatOrbitB {
+  .slideActive .particle,
+  .slideActive .ingFloat,
+  .slideActive .floatOrbitA,
+  .slideActive .floatOrbitB {
     animation-play-state: running;
   }
-}
-
-.sectionPaused .particle,
-.sectionPaused .ingFloat,
-.sectionPaused .floatOrbitA,
-.sectionPaused .floatOrbitB {
-  animation-play-state: paused !important;
 }
 
 /* Native CSS Scroll-Driven Animations (Compositor-only on supported browsers) */
@@ -674,10 +666,12 @@
 
   .headBlock {
     margin-bottom: 12px;
+    padding-right: 0;
   }
 
   .slidesList {
     gap: 0;
+    padding-right: 0;
   }
 
   .slide {
@@ -686,12 +680,12 @@
   }
 
   .slideGrid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 128px;
   }
 
   .slideReversed .slideGrid {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .slideReversed .visualCol {
@@ -713,6 +707,13 @@
   .foodCutout {
     width: min(100%, 440px);
     max-height: 390px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .slideGrid,
+  .slideReversed .slideGrid {
+    gap: 176px;
   }
 }
 

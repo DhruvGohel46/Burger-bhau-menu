@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faBolt, faTag } from "@fortawesome/free-solid-svg-icons";
 import { MenuItem } from "@/app/data/menu";
 import { trackEvent } from "@/lib/analytics";
+import BhauVerticalLadder from "./BhauVerticalLadder";
 import styles from "./FoodShowcaseSections.module.css";
 
 interface FoodShowcaseSectionsProps {
@@ -202,6 +203,9 @@ export default function FoodShowcaseSections({ items }: FoodShowcaseSectionsProp
 
     return (
         <section id="food-showcase" className={styles.showcase} aria-label="Our fresh menu categories">
+            {/* Scroll-synced rear-view Bhau climbing down the center vertical ladder */}
+            <BhauVerticalLadder />
+
             <div className={styles.container}>
                 {SHOWCASE_CATEGORIES.map((cfg, idx) => {
                     const isReversed = idx % 2 === 1;

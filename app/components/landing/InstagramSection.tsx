@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     faArrowUpRightFromSquare,
@@ -8,13 +8,9 @@ import {
     faComment,
     faHeart,
     faLocationDot,
-    faPause,
-    faPlay,
-    faThumbsUp,
 } from "@fortawesome/free-solid-svg-icons";
 import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import type { GalleryImage } from "@/lib/types";
-import { fallbackGalleryImages } from "@/app/data/galleryData";
 import {
     INSTAGRAM_HANDLE,
     INSTAGRAM_URL,
@@ -23,82 +19,79 @@ import {
 import styles from "./InstagramSection.module.css";
 
 interface InstagramSectionProps {
-    galleryImages: GalleryImage[];
+    galleryImages?: GalleryImage[];
 }
 
-interface FeedMoment {
+interface FeedPost {
     id: string;
     src: string;
     alt: string;
     caption: string;
-    tag: string;
 }
 
-const CURATED_FEED_DEFAULTS: FeedMoment[] = [
+const CURATED_POSTS: FeedPost[] = [
     {
-        id: "moment-storefront",
-        src: "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785774033553-4kyddaezbtk.webp",
-        alt: "Burger Bhau Kothariya outlet storefront on Rolex Road",
-        caption: "Fresh lights & counter evening in Kothariya.",
-        tag: "Shop Moment",
+        id: "post-shopfront",
+        src: "/instagram/shopfront.webp",
+        alt: "Burger Bhau Kothariya bright shopfront on Rolex Road",
+        caption: "Bright lights on Rolex Road.",
     },
     {
-        id: "moment-burger",
-        src: "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764166217-rue0h2n1hb.webp",
-        alt: "Signature Veg Burger prepared at Burger Bhau",
-        caption: "Hot patties right off the grill.",
-        tag: "Fresh Kitchen",
+        id: "post-burger",
+        src: "/instagram/burger.webp",
+        alt: "Crispy Tandoori Burger served warm on a black plate",
+        caption: "Tandoori burger, crisp & fresh.",
     },
     {
-        id: "moment-celebration",
-        src: "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785774125952-sn4m6jq0doc.webp",
-        alt: "Festival night crowd enjoying food at Burger Bhau Kothariya",
-        caption: "Busy evenings & celebration vibes on Rolex Road.",
-        tag: "Festival Night",
+        id: "post-pizza",
+        src: "/instagram/pizza.webp",
+        alt: "Fresh baked Veg Pizza loaded with sweet corn and veggies",
+        caption: "Loaded veg pizza, oven fresh.",
     },
     {
-        id: "moment-fries",
-        src: "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764909473-gk6tv8a9hj9.webp",
-        alt: "Loaded French Fries topped with sauces at Burger Bhau",
-        caption: "Crispy loaded fries ready for the gang.",
-        tag: "Street Craving",
+        id: "post-crowd",
+        src: "/instagram/crowd.webp",
+        alt: "Happy families and crowd gathered outside Burger Bhau Kothariya",
+        caption: "Evening crowds & happy smiles.",
     },
     {
-        id: "moment-crowd",
-        src: "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785773932224-kwyr2wthj9s.webp",
-        alt: "Customers gathering outside Burger Bhau Kothariya",
-        caption: "Kothariya crowd & late-night cravings.",
-        tag: "Community",
-    },
-    {
-        id: "moment-pizza",
-        src: "https://hblsadtgtrdtbqresppg.supabase.co/storage/v1/object/public/burger-bhau-assets/gallery/1785764071092-o7zja35rh2c.webp",
-        alt: "7 Cheese Pizza pulled warm from the oven at Burger Bhau",
-        caption: "Fresh 7-inch cheese pulls made on order.",
-        tag: "Oven Fresh",
+        id: "post-kitchen",
+        src: "/instagram/kitchen.webp",
+        alt: "Clean self-service kitchen counter and lit menu board at Burger Bhau",
+        caption: "Clean self-serve counter & prep.",
     },
 ];
 
-function tagForCategory(cat: GalleryImage["category"]): string {
-    if (cat === "event") return "Festival Night";
-    if (cat === "shop") return "Shop Moment";
-    if (cat === "interior") return "Rolex Road";
-    return "Fresh Kitchen";
-}
+type PhonePose = "wave" | "wink";
 
-export default function InstagramSection({ galleryImages }: InstagramSectionProps) {
+export default function InstagramSection(_props: InstagramSectionProps) {
     const sectionRef = useRef<HTMLElement>(null);
+    const jumpTimerRef = useRef<number | null>(null);
+
+    const [isNear, setIsNear] = useState(false);
     const [isInView, setIsInView] = useState(false);
-    const [isPaused, setIsPaused] = useState(false);
+    const [phonePose, setPhonePose] = useState<PhonePose>("wave");
+    const [isJumping, setIsJumping] = useState(false);
 
     useEffect(() => {
         const el = sectionRef.current;
         if (!el || typeof IntersectionObserver === "undefined") {
+            setIsNear(true);
             setIsInView(true);
             return;
         }
 
-        const io = new IntersectionObserver(
+        const nearIo = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    setIsNear(true);
+                    nearIo.disconnect();
+                }
+            },
+            { rootMargin: "320px 0px 320px 0px", threshold: 0 }
+        );
+
+        const viewIo = new IntersectionObserver(
             (entries) => {
                 for (const entry of entries) {
                     setIsInView(entry.isIntersecting);
@@ -107,217 +100,89 @@ export default function InstagramSection({ galleryImages }: InstagramSectionProp
             { rootMargin: "160px 0px 160px 0px", threshold: [0, 0.05] }
         );
 
-        io.observe(el);
-        return () => io.disconnect();
+        nearIo.observe(el);
+        viewIo.observe(el);
+
+        return () => {
+            nearIo.disconnect();
+            viewIo.disconnect();
+            if (jumpTimerRef.current) {
+                window.clearTimeout(jumpTimerRef.current);
+            }
+        };
     }, []);
 
-    // Interleave authentic shop/event & food photos from live gallery or fallback defaults
-    const feedMoments = useMemo<FeedMoment[]>(() => {
-        const source =
-            galleryImages && galleryImages.length > 0 ? galleryImages : fallbackGalleryImages;
-        const shopAndEvents = source.filter(
-            (g) => g.category === "shop" || g.category === "event" || g.category === "interior"
-        );
-        const foodItems = source.filter((g) => g.category === "food");
+    // Alternate smoothly between Pose 1 (Big smile & wave) and Pose 2 (Wink & point down)
+    useEffect(() => {
+        if (!isInView || isJumping) return;
+        if (typeof window === "undefined") return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        const interleaved: GalleryImage[] = [];
-        const maxLen = Math.max(shopAndEvents.length, foodItems.length);
-        for (let i = 0; i < maxLen && interleaved.length < 6; i++) {
-            if (shopAndEvents[i]) interleaved.push(shopAndEvents[i]);
-            if (interleaved.length < 6 && foodItems[i]) interleaved.push(foodItems[i]);
-        }
+        const id = window.setInterval(() => {
+            setPhonePose((prev) => (prev === "wave" ? "wink" : "wave"));
+        }, 3200);
 
-        const built = interleaved
-            .filter((g) => Boolean(g.public_url && g.public_url.trim() !== ""))
-            .map((g) => ({
-                id: g.id,
-                src: g.public_url,
-                alt: g.alt_text || g.title || "Burger Bhau Kothariya moment",
-                caption: g.caption || g.title || "Freshly made at Burger Bhau",
-                tag: tagForCategory(g.category),
-            }));
+        return () => window.clearInterval(id);
+    }, [isInView, isJumping]);
 
-        return built.length >= 4 ? built : CURATED_FEED_DEFAULTS;
-    }, [galleryImages]);
+    const triggerFollowJump = (e: React.MouseEvent<HTMLAnchorElement>) => {
+        setIsJumping(true);
+        if (jumpTimerRef.current) window.clearTimeout(jumpTimerRef.current);
+        jumpTimerRef.current = window.setTimeout(() => {
+            setIsJumping(false);
+        }, 1150);
+        handleInstagramClick(e, "home_instagram_section");
+    };
 
-    const isAnimating = isInView && !isPaused;
+    // Seamless loop slides: 5 curated square posts + clone of first post
+    const loopSlides = [...CURATED_POSTS, CURATED_POSTS[0]];
 
     return (
         <section
             id="instagram-community"
             ref={sectionRef}
-            className={`${styles.section} ${isAnimating ? styles.sectionActive : ""} ${
-                isPaused ? styles.sectionPaused : ""
-            }`}
+            className={`${styles.section} ${isInView ? styles.sectionActive : ""}`}
             aria-labelledby="insta-heading"
         >
+            <div className={styles.warmBackdrop} aria-hidden="true" />
+
             <div className={styles.container}>
-                {/* Visual Column: Floating & Tilting Phone Mockup + Orbiting Hearts/Likes */}
-                <div className={styles.visualCol}>
-                    {/* Floating Heart & Like Icons Around the Phone */}
-                    <div className={styles.floatingIcons} aria-hidden="true">
-                        <span className={`${styles.floatBadge} ${styles.badgeHeartTop}`}>
-                            <FontAwesomeIcon icon={faHeart} className={styles.heartIcon} />
-                        </span>
-                        <span className={`${styles.floatBadge} ${styles.badgeLikeTop}`}>
-                            <FontAwesomeIcon icon={faThumbsUp} className={styles.likeIcon} />
-                        </span>
-                        <span className={`${styles.floatBadge} ${styles.badgeHeartBottom}`}>
-                            <FontAwesomeIcon icon={faHeart} className={styles.heartIcon} />
-                        </span>
-                        <span className={`${styles.floatBadge} ${styles.badgeLikeBottom}`}>
-                            <FontAwesomeIcon icon={faThumbsUp} className={styles.likeIcon} />
-                        </span>
-                    </div>
-
-                    <div className={styles.phoneFloat}>
-                        <div className={styles.phoneBezel}>
-                            {/* Speaker Notch */}
-                            <div className={styles.phoneNotch} aria-hidden="true">
-                                <span className={styles.speakerPill} />
-                            </div>
-
-                            {/* Phone Screen */}
-                            <div className={styles.phoneScreen}>
-                                {/* Top Instagram Account Chrome inside Phone (no fake counts) */}
-                                <div className={styles.instaHeader}>
-                                    <div className={styles.instaAccount}>
-                                        <span className={styles.instaAvatarRing}>
-                                            <img
-                                                src="/logo-36.webp"
-                                                alt=""
-                                                width={28}
-                                                height={28}
-                                                className={styles.instaAvatarImg}
-                                            />
-                                        </span>
-                                        <div className={styles.instaMeta}>
-                                            <span className={styles.instaHandle}>
-                                                @{INSTAGRAM_HANDLE}
-                                            </span>
-                                            <span className={styles.instaLocation}>
-                                                <FontAwesomeIcon
-                                                    icon={faLocationDot}
-                                                    className={styles.locPin}
-                                                    aria-hidden="true"
-                                                />
-                                                <span>Kothariya, Rajkot</span>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <FontAwesomeIcon
-                                        icon={faInstagram}
-                                        className={styles.instaChromeGlyph}
-                                        aria-hidden="true"
-                                    />
-                                </div>
-
-                                {/* Smooth Scrolling Real Shop & Food Feed */}
-                                <div className={styles.feedViewport}>
-                                    <div className={styles.feedTrack}>
-                                        {feedMoments.map((moment) => (
-                                            <div key={moment.id} className={styles.feedCard}>
-                                                <div className={styles.feedImgWrap}>
-                                                    <img
-                                                        src={moment.src}
-                                                        alt={moment.alt}
-                                                        loading="eager"
-                                                        decoding="async"
-                                                        className={styles.feedImg}
-                                                    />
-                                                    <span className={styles.feedTag}>
-                                                        {moment.tag}
-                                                    </span>
-                                                </div>
-                                                <div className={styles.feedCardBody}>
-                                                    <div
-                                                        className={styles.feedActionsRow}
-                                                        aria-hidden="true"
-                                                    >
-                                                        <span className={styles.feedActionIcons}>
-                                                            <FontAwesomeIcon
-                                                                icon={faHeart}
-                                                                className={styles.feedHeart}
-                                                            />
-                                                            <FontAwesomeIcon
-                                                                icon={faComment}
-                                                                className={styles.feedIconMuted}
-                                                            />
-                                                        </span>
-                                                        <FontAwesomeIcon
-                                                            icon={faBookmark}
-                                                            className={styles.feedIconMuted}
-                                                        />
-                                                    </div>
-                                                    <p className={styles.feedCaption}>
-                                                        <strong>@{INSTAGRAM_HANDLE}</strong>{" "}
-                                                        {moment.caption}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        ))}
-
-                                        {/* Seamless Loop Clone */}
-                                        <div aria-hidden="true" className={styles.feedCloneGroup}>
-                                            {feedMoments.map((moment) => (
-                                                <div
-                                                    key={`clone-${moment.id}`}
-                                                    className={styles.feedCard}
-                                                >
-                                                    <div className={styles.feedImgWrap}>
-                                                        <img
-                                                            src={moment.src}
-                                                            alt=""
-                                                            loading="eager"
-                                                            decoding="async"
-                                                            className={styles.feedImg}
-                                                        />
-                                                        <span className={styles.feedTag}>
-                                                            {moment.tag}
-                                                        </span>
-                                                    </div>
-                                                    <div className={styles.feedCardBody}>
-                                                        <div className={styles.feedActionsRow}>
-                                                            <span className={styles.feedActionIcons}>
-                                                                <FontAwesomeIcon
-                                                                    icon={faHeart}
-                                                                    className={styles.feedHeart}
-                                                                />
-                                                                <FontAwesomeIcon
-                                                                    icon={faComment}
-                                                                    className={styles.feedIconMuted}
-                                                                />
-                                                            </span>
-                                                            <FontAwesomeIcon
-                                                                icon={faBookmark}
-                                                                className={styles.feedIconMuted}
-                                                            />
-                                                        </div>
-                                                        <p className={styles.feedCaption}>
-                                                            <strong>@{INSTAGRAM_HANDLE}</strong>{" "}
-                                                            {moment.caption}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Story & CTA Column */}
+                {/* Copy & Follow CTA (renders first on mobile, right side on desktop) */}
                 <div className={styles.copyCol}>
-                    <span className={styles.eyebrow}>
-                        <FontAwesomeIcon
-                            icon={faInstagram}
-                            className={styles.eyebrowIcon}
-                            aria-hidden="true"
-                        />
-                        <span>@{INSTAGRAM_HANDLE}</span>
-                    </span>
+                    {/* Clickable @burgerbhau_kothariya ID Tag + Desktop Perched Bhau (Pose 2) */}
+                    <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => handleInstagramClick(e, "home_bhau_tag")}
+                        className={styles.tagLink}
+                        aria-label={`Open @${INSTAGRAM_HANDLE} on Instagram`}
+                    >
+                        <span className={styles.tagBhauWrap} aria-hidden="true">
+                            {isNear && (
+                                <img
+                                    src="/bhau/bhau-recline.webp"
+                                    alt=""
+                                    width={640}
+                                    height={222}
+                                    loading="lazy"
+                                    decoding="async"
+                                    draggable={false}
+                                    className={`${styles.tagBhauImg} ${
+                                        isJumping ? styles.bhauHappyJump : ""
+                                    }`}
+                                />
+                            )}
+                        </span>
+                        <span className={styles.eyebrow}>
+                            <FontAwesomeIcon
+                                icon={faInstagram}
+                                className={styles.eyebrowIcon}
+                                aria-hidden="true"
+                            />
+                            <span>@{INSTAGRAM_HANDLE}</span>
+                        </span>
+                    </a>
 
                     <h2 id="insta-heading" className={styles.heading}>
                         Bhau, Insta par malo!
@@ -332,7 +197,7 @@ export default function InstagramSection({ galleryImages }: InstagramSectionProp
                             href={INSTAGRAM_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={(e) => handleInstagramClick(e, "home_instagram_section")}
+                            onClick={triggerFollowJump}
                             className={styles.followBtn}
                         >
                             <FontAwesomeIcon
@@ -347,25 +212,206 @@ export default function InstagramSection({ galleryImages }: InstagramSectionProp
                                 aria-hidden="true"
                             />
                         </a>
-
-                        <button
-                            type="button"
-                            onClick={() => setIsPaused((prev) => !prev)}
-                            className={styles.pauseBtn}
-                            aria-label={
-                                isPaused
-                                    ? "Resume Instagram phone preview"
-                                    : "Pause Instagram phone preview"
-                            }
-                        >
-                            <FontAwesomeIcon
-                                icon={isPaused ? faPlay : faPause}
-                                className={styles.pauseIcon}
-                                aria-hidden="true"
-                            />
-                            <span>{isPaused ? "Play" : "Pause"}</span>
-                        </button>
                     </div>
+                </div>
+
+                {/* Floating Tappable Phone Mockup + Bhau Peeking Behind Top-Right Edge */}
+                <div className={styles.visualCol}>
+                    {/* Character behind top-right edge (Pose 1 wave / Pose 2 wink & point / Pose 3 jump) */}
+                    <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => handleInstagramClick(e, "home_bhau_phone")}
+                        className={`${styles.phoneBhauLink} ${
+                            isJumping ? styles.phoneBhauJump : ""
+                        }`}
+                        aria-label={`Tap Bhau to open @${INSTAGRAM_HANDLE} on Instagram`}
+                    >
+                        <div className={styles.phoneBhauFrame}>
+                            {isNear && (
+                                <>
+                                    <img
+                                        src="/bhau/bhau-wave.webp"
+                                        alt=""
+                                        width={615}
+                                        height={820}
+                                        loading="lazy"
+                                        decoding="async"
+                                        draggable={false}
+                                        className={`${styles.phoneBhauSprite} ${
+                                            !isJumping && phonePose === "wave"
+                                                ? styles.spriteVisible
+                                                : styles.spriteHidden
+                                        }`}
+                                    />
+                                    <img
+                                        src="/bhau/bhau-wink-point.webp"
+                                        alt=""
+                                        width={615}
+                                        height={820}
+                                        loading="lazy"
+                                        decoding="async"
+                                        draggable={false}
+                                        className={`${styles.phoneBhauSprite} ${
+                                            !isJumping && phonePose === "wink"
+                                                ? styles.spriteVisible
+                                                : styles.spriteHidden
+                                        }`}
+                                    />
+                                    <img
+                                        src="/bhau/bhau-jump.webp"
+                                        alt=""
+                                        width={615}
+                                        height={820}
+                                        loading="lazy"
+                                        decoding="async"
+                                        draggable={false}
+                                        className={`${styles.phoneBhauSprite} ${
+                                            isJumping
+                                                ? styles.spriteVisible
+                                                : styles.spriteHidden
+                                        }`}
+                                    />
+                                </>
+                            )}
+                        </div>
+                    </a>
+
+                    <div className={styles.floatingIcons} aria-hidden="true">
+                        <span className={`${styles.floatBadge} ${styles.badgeHeartTop}`}>
+                            <FontAwesomeIcon icon={faHeart} className={styles.badgeGlyph} />
+                        </span>
+                        <span className={`${styles.floatBadge} ${styles.badgeCommentTop}`}>
+                            <FontAwesomeIcon icon={faComment} className={styles.badgeGlyph} />
+                        </span>
+                        <span className={`${styles.floatBadge} ${styles.badgeHeartBottom}`}>
+                            <FontAwesomeIcon icon={faHeart} className={styles.badgeGlyph} />
+                        </span>
+                        <span className={`${styles.floatBadge} ${styles.badgeCommentBottom}`}>
+                            <FontAwesomeIcon icon={faComment} className={styles.badgeGlyph} />
+                        </span>
+                    </div>
+
+                    <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => handleInstagramClick(e, "home_phone_mockup")}
+                        className={styles.phoneLink}
+                        aria-label={`Open @${INSTAGRAM_HANDLE} on Instagram`}
+                    >
+                        <div className={styles.phoneFloat}>
+                            <div className={styles.phoneBezel}>
+                                <div className={styles.phoneNotch} aria-hidden="true">
+                                    <span className={styles.speakerPill} />
+                                </div>
+
+                                <div className={styles.phoneScreen}>
+                                    <div className={styles.instaHeader}>
+                                        <div className={styles.instaAccount}>
+                                            <span className={styles.instaAvatarRing}>
+                                                <img
+                                                    src="/logo-36.webp"
+                                                    alt=""
+                                                    width={28}
+                                                    height={28}
+                                                    className={styles.instaAvatarImg}
+                                                />
+                                            </span>
+                                            <div className={styles.instaMeta}>
+                                                <span className={styles.instaHandle}>
+                                                    @{INSTAGRAM_HANDLE}
+                                                </span>
+                                                <span className={styles.instaLocation}>
+                                                    <FontAwesomeIcon
+                                                        icon={faLocationDot}
+                                                        className={styles.locPin}
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>Kothariya, Rajkot</span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <FontAwesomeIcon
+                                            icon={faInstagram}
+                                            className={styles.instaChromeGlyph}
+                                            aria-hidden="true"
+                                        />
+                                    </div>
+
+                                    {/* Auto-Sliding 1-Post-at-a-Time Square Carousel */}
+                                    <div className={styles.feedViewport}>
+                                        <div className={styles.slideTrack}>
+                                            {loopSlides.map((post, idx) => {
+                                                const isClone = idx === loopSlides.length - 1;
+                                                const activeDot = idx % CURATED_POSTS.length;
+                                                return (
+                                                    <div
+                                                        key={isClone ? `${post.id}-clone` : post.id}
+                                                        className={styles.slideItem}
+                                                        aria-hidden={isClone ? "true" : undefined}
+                                                    >
+                                                        <div className={styles.postImgWrap}>
+                                                            <img
+                                                                src={post.src}
+                                                                alt={isClone ? "" : post.alt}
+                                                                width={600}
+                                                                height={600}
+                                                                loading="eager"
+                                                                decoding="async"
+                                                                className={styles.postImg}
+                                                            />
+                                                        </div>
+
+                                                        <div className={styles.postFooter}>
+                                                            <div
+                                                                className={styles.postActionsRow}
+                                                                aria-hidden="true"
+                                                            >
+                                                                <span className={styles.postActionLeft}>
+                                                                    <FontAwesomeIcon
+                                                                        icon={faHeart}
+                                                                        className={styles.feedHeart}
+                                                                    />
+                                                                    <FontAwesomeIcon
+                                                                        icon={faComment}
+                                                                        className={styles.feedIconMuted}
+                                                                    />
+                                                                </span>
+
+                                                                <span className={styles.slideDots}>
+                                                                    {CURATED_POSTS.map((p, dotIdx) => (
+                                                                        <span
+                                                                            key={p.id}
+                                                                            className={`${styles.slideDot} ${
+                                                                                dotIdx === activeDot
+                                                                                    ? styles.slideDotActive
+                                                                                    : ""
+                                                                            }`}
+                                                                        />
+                                                                    ))}
+                                                                </span>
+
+                                                                <FontAwesomeIcon
+                                                                    icon={faBookmark}
+                                                                    className={styles.feedIconMuted}
+                                                                />
+                                                            </div>
+
+                                                            <p className={styles.postCaption}>
+                                                                {post.caption}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>

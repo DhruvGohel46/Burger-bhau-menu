@@ -1,18 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-    faArrowRight,
     faBagShopping,
     faCheck,
-    faPause,
-    faPlay,
 } from "@fortawesome/free-solid-svg-icons";
 import { MenuItem, getDynamicMenuItems } from "@/app/data/menu";
 import { buildCartLineId, useCartStore } from "@/app/store/cartStore";
 import { trackEvent } from "@/lib/analytics";
+import BhauAstronautButton from "./BhauAstronautButton";
+import BhauStarAstronautLadder from "./BhauStarAstronautLadder";
 import styles from "./BhauNiKahani.module.css";
 
 interface BhauNiKahaniProps {
@@ -377,7 +375,6 @@ export default function BhauNiKahani({ items }: BhauNiKahaniProps) {
 
     const [allItems, setAllItems] = useState<MenuItem[]>(items);
     const [addedId, setAddedId] = useState<string | null>(null);
-    const [isPaused, setIsPaused] = useState(false);
 
     const slideRefs = useRef<(HTMLElement | null)[]>([]);
     const scrollLayerRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -385,11 +382,6 @@ export default function BhauNiKahani({ items }: BhauNiKahaniProps) {
     const physicsRefs = useRef<SpinPhysics[]>(STAR_PRODUCTS.map(() => createInitialPhysics()));
     const visibleSetRef = useRef<Set<number>>(new Set([0]));
     const reducedMotionRef = useRef<boolean>(false);
-    const pausedRef = useRef<boolean>(false);
-
-    useEffect(() => {
-        pausedRef.current = isPaused;
-    }, [isPaused]);
 
     // Sync live prices / variants / names from Supabase while preserving the 8 Star Products
     useEffect(() => {
@@ -464,7 +456,7 @@ export default function BhauNiKahani({ items }: BhauNiKahaniProps) {
 
         const updateFallbackScroll = () => {
             scrollRaf = 0;
-            if (supportsNativeScrollTimeline || reducedMotionRef.current || pausedRef.current) {
+            if (supportsNativeScrollTimeline || reducedMotionRef.current) {
                 return;
             }
             const vh = window.innerHeight || 800;
@@ -604,7 +596,7 @@ export default function BhauNiKahani({ items }: BhauNiKahaniProps) {
 
     const triggerSpinImpulse = useCallback(
         (idx: number) => {
-            if (reducedMotionRef.current || pausedRef.current) return;
+            if (reducedMotionRef.current) return;
             const p = physicsRefs.current[idx];
             if (!p) return;
             // Impulse spins smoothly ~360 deg and slowly settles back
@@ -633,7 +625,7 @@ export default function BhauNiKahani({ items }: BhauNiKahaniProps) {
         const p = physicsRefs.current[idx];
         const target = e.currentTarget;
         if (!p || p.pointerId !== e.pointerId) return;
-        if (reducedMotionRef.current || pausedRef.current) return;
+        if (reducedMotionRef.current) return;
 
         const dx = e.clientX - p.startX;
         const dy = e.clientY - p.startY;
@@ -733,9 +725,12 @@ export default function BhauNiKahani({ items }: BhauNiKahaniProps) {
     return (
         <section
             id="bhau-ni-kahani"
-            className={`${styles.section} ${isPaused ? styles.sectionPaused : ""}`}
+            className={styles.section}
             aria-labelledby="kahani-heading"
         >
+            {/* Cosmic golden vertical ladder with Astronaut Bhau moving downward on scroll */}
+            <BhauStarAstronautLadder />
+
             {/* Section Header */}
             <header className={styles.headBlock}>
                 <div className={styles.headCopy}>
@@ -749,28 +744,7 @@ export default function BhauNiKahani({ items }: BhauNiKahaniProps) {
                 </div>
 
                 <div className={styles.headActions}>
-                    <button
-                        type="button"
-                        onClick={() => setIsPaused((prev) => !prev)}
-                        className={styles.pauseBtn}
-                        aria-label={isPaused ? "Resume floating animation" : "Pause floating animation"}
-                    >
-                        <FontAwesomeIcon
-                            icon={isPaused ? faPlay : faPause}
-                            className={styles.btnIcon}
-                            aria-hidden="true"
-                        />
-                        <span>{isPaused ? "Play float" : "Pause float"}</span>
-                    </button>
-
-                    <Link
-                        href="/menu/"
-                        onClick={() => trackEvent("menu_viewed", { source: "bhau_ni_kahani_header" })}
-                        className={styles.skipLink}
-                    >
-                        <span>Full menu</span>
-                        <FontAwesomeIcon icon={faArrowRight} className={styles.btnIcon} aria-hidden="true" />
-                    </Link>
+                    <BhauAstronautButton />
                 </div>
             </header>
 

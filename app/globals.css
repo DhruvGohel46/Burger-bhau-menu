@@ -13,10 +13,11 @@
   --card-hover: #F4ECD0;
   --surface-board: #1B3B2E;
 
-  /* Typography System (Rum Raisin site-wide, Inter fallback for symbols like ₹) */
+  /* Typography System (Rum Raisin headings + Inter readable body across all pages) */
   --font-rum-raisin-stack: var(--font-rum-raisin), var(--font-inter, 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --font-inter-stack: var(--font-inter, 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   --font-claude-serif: var(--font-rum-raisin-stack);
-  --font-claude-sans: var(--font-rum-raisin-stack);
+  --font-claude-sans: var(--font-inter-stack);
   --font-funky: var(--font-rum-raisin-stack);
   --font-hey-gotcha: var(--font-rum-raisin-stack);
   /* Legacy admin compatibility aliases — forbidden in customer CSS */
