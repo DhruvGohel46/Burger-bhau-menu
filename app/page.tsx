@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { getDynamicCategories, getDynamicMenuItems } from "@/app/data/menu";
+import { getDynamicGalleryImages } from "@/app/data/galleryData";
 import { buildRestaurantJsonLd, buildFaqJsonLd, buildWebSiteJsonLd } from "@/lib/restaurantSchema";
 import storedReviews from "@/public/data/reviews.json";
 import { GoogleReviewsData } from "@/lib/types";
 import LandingNav from "@/app/components/landing/LandingNav";
 import HeroSection from "@/app/components/landing/HeroSection";
 import BhauNiKahani from "@/app/components/landing/BhauNiKahani";
+import InstagramSection from "@/app/components/landing/InstagramSection";
 import FoodShowcaseSections from "@/app/components/landing/FoodShowcaseSections";
 import ReviewsSection from "@/app/components/landing/ReviewsSection";
 import FindUsSection from "@/app/components/landing/FindUsSection";
@@ -51,8 +53,11 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-    const categories = await getDynamicCategories();
-    const items = await getDynamicMenuItems();
+    const [categories, items, galleryImages] = await Promise.all([
+        getDynamicCategories(),
+        getDynamicMenuItems(),
+        getDynamicGalleryImages(),
+    ]);
     const restaurantJsonLd = buildRestaurantJsonLd(categories, items);
     const webSiteJsonLd = buildWebSiteJsonLd();
     const faqJsonLd = buildFaqJsonLd();
@@ -84,6 +89,7 @@ export default async function HomePage() {
                 <HeroSection />
                 <FoodShowcaseSections items={items} />
                 <BhauNiKahani items={items} />
+                <InstagramSection galleryImages={galleryImages} />
                 <ReviewsSection initialData={storedReviews as unknown as GoogleReviewsData} />
                 <FindUsSection />
                 <FaqSection />

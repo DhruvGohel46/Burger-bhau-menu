@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBagShopping, faDiamondTurnRight, faImages, faUtensils } from "@fortawesome/free-solid-svg-icons";
+import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { STORE } from "@/app/data/storeConfig";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, handleInstagramClick } from "@/lib/instagram";
 import { trackEvent } from "@/lib/analytics";
 import { useHasMounted } from "@/lib/useHasMounted";
 import { selectCartCount, useCartStore } from "@/app/store/cartStore";
@@ -67,6 +69,18 @@ export default function LandingNav() {
                             <span className={styles.cartCount}>{cartCount}</span>
                         </button>
                     )}
+
+                    <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => handleInstagramClick(e, "landing_nav")}
+                        className={styles.instaBtn}
+                        aria-label={`Follow @${INSTAGRAM_HANDLE} on Instagram`}
+                        title={`@${INSTAGRAM_HANDLE} on Instagram`}
+                    >
+                        <FontAwesomeIcon icon={faInstagram} className={styles.instaIcon} aria-hidden="true" />
+                    </a>
 
                     <a
                         href={STORE.mapsDirectionsUrl}

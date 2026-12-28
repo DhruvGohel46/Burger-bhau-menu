@@ -38,10 +38,33 @@
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 390px) {
   .inner {
-    padding: 8px 8px;
-    gap: 6px;
+    padding: 8px 6px;
+    gap: 4px;
+  }
+  .leftGroup {
+    gap: 4px;
+  }
+  .brandWrap {
+    gap: 4px;
+  }
+  .logoImage {
+    width: 26px;
+    height: 26px;
+  }
+  .brandName {
+    font-size: 15px;
+  }
+  .actions {
+    gap: 2px;
+  }
+  .backBtn,
+  .directionsBtn,
+  .actionBtn,
+  .instaBtn {
+    width: 40px;
+    min-width: 40px;
   }
 }
 
@@ -55,7 +78,7 @@
 
 @media (max-width: 480px) {
   .leftGroup {
-    gap: 6px;
+    gap: 5px;
   }
 }
 
@@ -335,6 +358,61 @@
     font-size: 22px;
     width: 22px;
     height: 22px;
+  }
+}
+
+@keyframes stickyInstaPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.90;
+  }
+  50% {
+    transform: scale(1.13);
+    opacity: 1;
+  }
+}
+
+.instaBtn {
+  position: relative;
+  height: 44px;
+  min-width: 44px;
+  width: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(200, 67, 20, 0.34);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  text-decoration: none;
+  touch-action: manipulation;
+  user-select: none;
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.instaBtn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.instaBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.instaIcon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  will-change: transform, opacity;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: stickyInstaPulse 2.8s ease-in-out infinite;
   }
 }
 

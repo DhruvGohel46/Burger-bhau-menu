@@ -35,7 +35,8 @@ import {
     faCopy,
     faLock,
 } from "@fortawesome/free-solid-svg-icons";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import { faInstagram, faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, handleInstagramClick } from "@/lib/instagram";
 
 type FieldErrors = {
     name?: string;
@@ -747,6 +748,27 @@ export default function CheckoutPage() {
                                     <Link href="/menu/" className={styles.textReturnLink}>
                                         Back to Kitchen Menu
                                     </Link>
+                                </div>
+
+                                <div className={styles.instaStoryBox}>
+                                    <div className={styles.instaStoryCopy}>
+                                        <span className={styles.instaStoryHeading}>
+                                            Tag @{INSTAGRAM_HANDLE} in your story
+                                        </span>
+                                        <p className={styles.instaStorySub}>
+                                            Share your freshly prepared order moment with us on Instagram.
+                                        </p>
+                                    </div>
+                                    <a
+                                        href={INSTAGRAM_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={(e) => handleInstagramClick(e, "post_order_checkout")}
+                                        className={styles.instaOpenBtn}
+                                    >
+                                        <FontAwesomeIcon icon={faInstagram} width={17} height={17} aria-hidden="true" />
+                                        <span>Open Instagram</span>
+                                    </a>
                                 </div>
                             </section>
                         ) : (

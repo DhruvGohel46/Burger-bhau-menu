@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhone, faDiamondTurnRight, faStar } from "@fortawesome/free-solid-svg-icons";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import { faInstagram, faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { STORE } from "@/app/data/storeConfig";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, handleInstagramClick } from "@/lib/instagram";
 import { buildWhatsAppUrl } from "@/app/data/shopConfig";
 import { trackEvent } from "@/lib/analytics";
 import PureVegStamp from "@/app/components/PureVegStamp";
@@ -28,7 +29,6 @@ export default function LandingFooter() {
     );
 
     const socialEntries = [
-        { label: "Instagram", href: STORE.socialLinks?.instagram },
         { label: "Facebook", href: STORE.socialLinks?.facebook },
         { label: "Zomato", href: STORE.socialLinks?.zomato },
         { label: "Swiggy", href: STORE.socialLinks?.swiggy },
@@ -63,8 +63,19 @@ export default function LandingFooter() {
                         <p className={styles.brandBio}>
                             100% pure vegetarian burgers, 7-inch pizzas, grilled sandwiches, garlic bread, and loaded fries prepared fresh on order at Rolex Road, Kothariya.
                         </p>
-                        <div>
+                        <div className={styles.brandBadgesRow}>
                             <PureVegStamp variant="seal" />
+                            <a
+                                href={INSTAGRAM_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => handleInstagramClick(e, "footer_badge")}
+                                className={styles.instaChip}
+                                aria-label={`Follow @${INSTAGRAM_HANDLE} on Instagram`}
+                            >
+                                <FontAwesomeIcon icon={faInstagram} className={styles.instaPulseIcon} aria-hidden="true" />
+                                <span>@{INSTAGRAM_HANDLE}</span>
+                            </a>
                         </div>
                     </div>
 
@@ -97,6 +108,18 @@ export default function LandingFooter() {
                                     </a>
                                 </li>
                             )}
+                            <li>
+                                <a
+                                    href={INSTAGRAM_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => handleInstagramClick(e, "footer_nav")}
+                                    className={styles.navLink}
+                                >
+                                    <FontAwesomeIcon icon={faInstagram} className={styles.instaPulseIcon} aria-hidden="true" width={15} height={15} />
+                                    <span>Instagram (@{INSTAGRAM_HANDLE})</span>
+                                </a>
+                            </li>
                             {socialEntries.map((social) => (
                                 <li key={social.label}>
                                     <a

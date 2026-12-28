@@ -22,7 +22,7 @@ interface VerticalMenuWheelProps {
 const CATEGORY_IMAGES: Record<string, string> = {
     burger: "/food/burger-400.webp",
     "french-fries": "/food/fries-400.webp",
-    sandwich: "/food/sandwich-400.webp",
+    sandwich: "/food/sandwich-v2-400.webp",
     pizza: "/food/pizza-400.webp",
     "garlic-bread": "/food/garlic-bread-400.webp",
 };
@@ -30,7 +30,7 @@ const CATEGORY_IMAGES: Record<string, string> = {
 const CATEGORY_FALLBACK_FOOD: Record<string, string> = {
     burger: "/food/burger.webp",
     "french-fries": "/food/fries.webp",
-    sandwich: "/food/sandwich.webp",
+    sandwich: "/food/sandwich-v2.webp",
     pizza: "/food/pizza.webp",
     "garlic-bread": "/food/garlic-bread.webp",
 };
@@ -41,10 +41,7 @@ function getCategoryImg(id: string): string {
 
 function getItemImage(item: MenuItem, categoryId: string): string {
     if (item.image && isRealDishPhoto(item.image)) {
-        if (item.image.startsWith("http")) {
-            return `/products/${item.id}-600.webp`;
-        }
-        return item.image;
+        return item.image.trim();
     }
     return CATEGORY_FALLBACK_FOOD[categoryId] || "/food/burger.webp";
 }
@@ -634,9 +631,17 @@ export default function VerticalMenuWheel({
                                                 alt={`${item.name} at Burger Bhau Kothariya`}
                                                 width={360}
                                                 height={180}
-                                                loading="lazy"
+                                                loading="eager"
                                                 decoding="async"
                                                 className={styles.centerImg}
+                                                onError={(e) => {
+                                                    const fallback =
+                                                        CATEGORY_FALLBACK_FOOD[activeCategory.id] ||
+                                                        "/food/burger.webp";
+                                                    if (!e.currentTarget.src.endsWith(fallback)) {
+                                                        e.currentTarget.src = fallback;
+                                                    }
+                                                }}
                                             />
                                         </button>
 
@@ -735,9 +740,17 @@ export default function VerticalMenuWheel({
                                                 alt={`${item.name} at Burger Bhau Kothariya`}
                                                 width={112}
                                                 height={112}
-                                                loading="lazy"
+                                                loading="eager"
                                                 decoding="async"
                                                 className={styles.sideImg}
+                                                onError={(e) => {
+                                                    const fallback =
+                                                        CATEGORY_FALLBACK_FOOD[activeCategory.id] ||
+                                                        "/food/burger.webp";
+                                                    if (!e.currentTarget.src.endsWith(fallback)) {
+                                                        e.currentTarget.src = fallback;
+                                                    }
+                                                }}
                                             />
                                         </div>
                                         <div className={styles.sideInfo}>

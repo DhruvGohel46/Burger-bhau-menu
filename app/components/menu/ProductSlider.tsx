@@ -23,18 +23,14 @@ interface ProductSliderProps {
 const CATEGORY_FALLBACK_FOOD: Record<string, string> = {
     burger: "/food/burger.webp",
     "french-fries": "/food/fries.webp",
-    sandwich: "/food/sandwich.webp",
+    sandwich: "/food/sandwich-v2.webp",
     pizza: "/food/pizza.webp",
     "garlic-bread": "/food/garlic-bread.webp",
 };
 
 function getItemImage(item: MenuItem, categoryId: string): string {
     if (item.image && isRealDishPhoto(item.image)) {
-        // Prefer pre-optimized local product image if available, else raw image
-        if (item.image.startsWith("http")) {
-            return `/products/${item.id}-600.webp`;
-        }
-        return item.image;
+        return item.image.trim();
     }
     return CATEGORY_FALLBACK_FOOD[categoryId] || "/food/burger.webp";
 }

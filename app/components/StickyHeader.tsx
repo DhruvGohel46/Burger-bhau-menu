@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useAuthStore } from "@/store/authStore";
 import { STORE } from "@/app/data/storeConfig";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, handleInstagramClick } from "@/lib/instagram";
 import { trackEvent } from "@/lib/analytics";
 import styles from "./StickyHeader.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -14,6 +15,7 @@ import {
     faUser,
     faBoxOpen,
 } from "@fortawesome/free-solid-svg-icons";
+import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 
 export default function StickyHeader() {
     const { user } = useAuthStore();
@@ -107,6 +109,18 @@ export default function StickyHeader() {
                             <span className={styles.actionLabel}>Orders</span>
                         </Link>
                     )}
+
+                    <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => handleInstagramClick(e, "sticky_header")}
+                        className={styles.instaBtn}
+                        aria-label={`Follow @${INSTAGRAM_HANDLE} on Instagram`}
+                        title={`@${INSTAGRAM_HANDLE}`}
+                    >
+                        <FontAwesomeIcon icon={faInstagram} className={styles.instaIcon} aria-hidden="true" />
+                    </a>
 
                     <button
                         type="button"

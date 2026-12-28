@@ -56,8 +56,8 @@ const SHOWCASE_CATEGORIES: CategoryShowcaseConfig[] = [
         heading: "Sandwich",
         prepTime: "Grilled in 7–9 mins",
         copy: "Double- and triple-layer grilled sandwiches packed with spiced paneer, crunchy sev, fresh veggies, and molten cheese.",
-        image400: "/food/sandwich-400.webp",
-        image720: "/food/sandwich.webp",
+        image400: "/food/sandwich-v2-400.webp",
+        image720: "/food/sandwich-v2.webp",
         imageAlt: "Crispy grilled double-layer veg sandwich packed with diced peppers, onions, shredded cabbage, and spicy creamy sauce at Burger Bhau Kothariya",
         width: 720,
         height: 447,
@@ -224,12 +224,12 @@ export default function FoodShowcaseSections({ items }: FoodShowcaseSectionsProp
                                 >
                                     <img
                                         src={cfg.image720}
-                                        srcSet={`${cfg.image400} 400w, ${cfg.image720} 720w`}
+                                        srcSet={`${cfg.image400} 420w, ${cfg.image720} ${cfg.width}w`}
                                         sizes="(max-width: 767px) 84vw, 46vw"
                                         alt={cfg.imageAlt}
                                         width={cfg.width}
                                         height={cfg.height}
-                                        loading="lazy"
+                                        loading="eager"
                                         decoding="async"
                                         className={styles.foodImg}
                                     />

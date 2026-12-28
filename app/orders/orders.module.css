@@ -910,3 +910,69 @@
 .footerLink:hover {
   color: var(--accent-ink);
 }
+
+.instaStoryCard {
+  background-color: #1A1612;
+  border: 1.5px solid rgba(245, 209, 11, 0.55);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #FAF6E8;
+  box-shadow: var(--shadow-xs);
+}
+
+.instaStoryCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.instaStoryTitle {
+  margin: 0;
+  font-family: var(--font-claude-serif), "Lora", Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #F5D10B;
+  line-height: 1.25;
+}
+
+.instaStoryText {
+  margin: 0;
+  font-size: 16px;
+  color: #DFD5BC;
+  line-height: 1.45;
+}
+
+.instaStoryBtn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  background: #F5D10B;
+  border: 1px solid #F5D10B;
+  color: #1A1612;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.instaStoryBtn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.instaStoryBtn:focus-visible {
+  outline: 2px solid #F5D10B;
+  outline-offset: 2px;
+}

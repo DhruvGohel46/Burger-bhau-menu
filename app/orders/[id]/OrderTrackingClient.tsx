@@ -26,7 +26,8 @@ import {
     faCircleDot,
     faExclamationTriangle,
 } from "@fortawesome/free-solid-svg-icons";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import { faInstagram, faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, handleInstagramClick } from "@/lib/instagram";
 import styles from "../orders.module.css";
 
 interface StepItem {
@@ -623,7 +624,31 @@ export default function OrderTrackingClient({ params }: { params: Promise<{ id: 
                     </div>
                 </section>
 
-                {/* 6. Store Counter Location */}
+                {/* 6. Post-Order Instagram Story Prompt (omitted only if order was cancelled) */}
+                {order.status !== "Cancelled" && (
+                    <section className={styles.instaStoryCard} aria-labelledby="order-insta-heading">
+                        <div className={styles.instaStoryCopy}>
+                            <h2 id="order-insta-heading" className={styles.instaStoryTitle}>
+                                Tag @{INSTAGRAM_HANDLE} in your story
+                            </h2>
+                            <p className={styles.instaStoryText}>
+                                Share your freshly made Burger Bhau order moment on Instagram.
+                            </p>
+                        </div>
+                        <a
+                            href={INSTAGRAM_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => handleInstagramClick(e, "post_order_tracking")}
+                            className={styles.instaStoryBtn}
+                        >
+                            <FontAwesomeIcon icon={faInstagram} width={17} height={17} aria-hidden="true" />
+                            <span>Open Instagram</span>
+                        </a>
+                    </section>
+                )}
+
+                {/* 7. Store Counter Location */}
                 <section className={styles.docketCard} aria-labelledby="order-store-heading">
                     <div className={styles.storeRow}>
                         <div className={styles.storeIconBox}>

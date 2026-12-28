@@ -23,7 +23,7 @@ export const STORE = {
     priceRangeSymbol: "₹",
     // Verified social & ordering profiles (confirmed by owner)
     socialLinks: {
-        instagram: "https://www.instagram.com/burgerbhau_rolexroad",
+        instagram: "https://www.instagram.com/burgerbhau_kothariya/",
         facebook: "",
         zomato: "",
         swiggy: "https://www.swiggy.com/menu/1303701",

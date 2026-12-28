@@ -231,8 +231,8 @@ const STAR_PRODUCTS: StarProductConfig[] = [
         opening: "Full plate jovo chhe? Aa try karo!",
         inside: "Three layers of crunchy toast packed with spicy Indori-style filling and soft paneer.",
         taste: "Bold masala crunch with a rich, satisfying bite.",
-        cutout400: "/food/star/sandwich-indori-jumbo-400.webp",
-        cutout760: "/food/star/sandwich-indori-jumbo.webp",
+        cutout400: "/food/star/sandwich-indori-jumbo-v2-400.webp",
+        cutout760: "/food/star/sandwich-indori-jumbo-v2.webp",
         width: 720,
         height: 453,
         floatDur: 7.8,
@@ -900,12 +900,12 @@ export default function BhauNiKahani({ items }: BhauNiKahaniProps) {
                                             >
                                                 <img
                                                     src={cfg.cutout760}
-                                                    srcSet={`${cfg.cutout400} 420w, ${cfg.cutout760} 760w`}
+                                                    srcSet={`${cfg.cutout400} 420w, ${cfg.cutout760} ${cfg.width}w`}
                                                     sizes="(max-width: 819px) 84vw, 44vw"
                                                     alt={`${item.name} at Burger Bhau Kothariya`}
                                                     width={cfg.width}
                                                     height={cfg.height}
-                                                    loading="lazy"
+                                                    loading="eager"
                                                     decoding="async"
                                                     draggable={false}
                                                     className={styles.foodCutout}

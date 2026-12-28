@@ -14,7 +14,7 @@ interface CategoryWheelProps {
 const CATEGORY_IMAGES: Record<string, string> = {
     burger: "/food/burger-400.webp",
     "french-fries": "/food/fries-400.webp",
-    sandwich: "/food/sandwich-400.webp",
+    sandwich: "/food/sandwich-v2-400.webp",
     pizza: "/food/pizza-400.webp",
     "garlic-bread": "/food/garlic-bread-400.webp",
 };
