@@ -242,7 +242,7 @@ const STAR_PRODUCTS: StarProductConfig[] = [
         variant: "B",
         ingredients: [
             { ...ING.paneer, depth: "near", x: "11%", y: "15%", rot: 18, dur: 6.4, delay: -2.5 },
-            { ...ING.sev, depth: "near", x: "80%", y: "15%", rot: -12, dur: 6.8, delay: -0.9 },
+            { ...ING.cheese, depth: "near", x: "80%", y: "15%", rot: -12, dur: 6.8, delay: -0.9 },
             { ...ING.capsicum, depth: "mid", x: "14%", y: "75%", rot: 25, dur: 8.2, delay: -3.6 },
             { ...ING.onion, depth: "mid", x: "81%", y: "74%", rot: -19, dur: 7.6, delay: -1.3 },
             { ...ING.coriander, depth: "far", x: "47%", y: "7%", rot: 11, dur: 10.5, delay: -4.8 },

@@ -55,91 +55,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 94px 16px 6px;
+  padding: 18px 86px 16px 20px;
   max-width: 100%;
 }
 
-/* Clickable @burgerbhau_kothariya Tag + Desktop Perched Bhau (Pose 2) */
-.tagLink {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-  color: inherit;
-  border-radius: var(--radius-full);
-}
-
-.tagLink:focus-visible,
 .phoneBhauLink:focus-visible,
 .followBtn:focus-visible,
 .phoneLink:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
-}
-
-/* Reclining Bhau resting steadily flush on top of @burgerbhau_kothariya pill (mobile & desktop) */
-.tagBhauWrap {
-  position: relative;
-  display: block;
-  margin-bottom: -1px;
-  z-index: 2;
-}
-
-.tagBhauWrap::after {
-  content: "";
-  position: absolute;
-  left: 5%;
-  right: 5%;
-  bottom: -2px;
-  height: 6px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(18, 12, 9, 0.38) 0%,
-    rgba(18, 12, 9, 0.14) 58%,
-    rgba(18, 12, 9, 0) 80%
-  );
-  pointer-events: none;
-  z-index: -1;
-}
-
-.tagBhauImg {
-  display: block;
-  width: 196px;
-  height: auto;
-  aspect-ratio: 640 / 222;
-  object-fit: contain;
-  transform-origin: center bottom;
-  transform: none;
-  filter: drop-shadow(0 4px 8px rgba(26, 22, 18, 0.18));
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  background: #1A1612;
-  border: 1px solid rgba(245, 209, 11, 0.55);
-  color: #F5D10B;
-  font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  transition: background-color var(--duration-fast) var(--ease-out),
-              border-color var(--duration-fast) var(--ease-out);
-}
-
-.tagLink:hover .eyebrow {
-  background: #2C241B;
-  border-color: #F5D10B;
-}
-
-.eyebrowIcon {
-  width: 15px;
-  height: 15px;
 }
 
 .heading {
@@ -161,20 +85,56 @@
 }
 
 .actionsRow {
-  margin-top: 4px;
+  margin-top: 8px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
 }
 
-@keyframes followCtaPulse {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(0, -2px, 0) scale(1.025);
-  }
+/* Reclining Bhau resting steadily flush across the top of the Follow @burgerbhau_kothariya button */
+.followAnchor {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+.reclineWrap {
+  position: relative;
+  display: block;
+  margin-bottom: -1px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reclineWrap::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -2px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(18, 12, 9, 0.38) 0%,
+    rgba(18, 12, 9, 0.14) 58%,
+    rgba(18, 12, 9, 0) 80%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.reclineImg {
+  display: block;
+  width: 244px;
+  height: auto;
+  aspect-ratio: 640 / 222;
+  object-fit: contain;
+  transform-origin: center bottom;
+  transform: none;
+  filter: drop-shadow(0 4px 8px rgba(26, 22, 18, 0.18));
 }
 
 @keyframes followSheen {
@@ -188,6 +148,7 @@
 
 .followBtn {
   position: relative;
+  z-index: 1;
   overflow: hidden;
   min-height: 50px;
   max-width: 100%;
@@ -206,12 +167,6 @@
   justify-content: center;
   gap: 8px;
   box-shadow: 0 12px 28px rgba(26, 22, 18, 0.22);
-  will-change: transform;
-  animation-name: followCtaPulse;
-  animation-duration: 3.2s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-play-state: paused;
   transition:
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
@@ -383,8 +338,8 @@
 
 .floatBadge {
   position: absolute;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: #FAF6E8;
   border: 2px solid rgba(26, 22, 18, 0.14);
@@ -397,8 +352,8 @@
 }
 
 .badgeHeartTop {
-  top: 4%;
-  left: 0;
+  top: 28%;
+  left: 2px;
   color: #C84314;
   animation-name: badgeBobA;
   animation-duration: 5.4s;
@@ -420,8 +375,8 @@
 }
 
 .badgeHeartBottom {
-  bottom: 6%;
-  right: 14%;
+  bottom: 4%;
+  right: 12%;
   color: #C84314;
   animation-name: badgeBobA;
   animation-duration: 6.8s;
@@ -431,8 +386,8 @@
 }
 
 .badgeCommentBottom {
-  bottom: 14%;
-  left: 0;
+  bottom: 2%;
+  left: 2px;
   background: #1E4D3B;
   border-color: rgba(250, 246, 232, 0.35);
   color: #FAF6E8;
@@ -448,99 +403,206 @@
   height: 17px;
 }
 
-/* Tappable Phone Link & Floating/Tilting Frame */
-.phoneLink {
+/* Interactive Smartphone Mockup Container & Hardware Frame */
+.phoneFrameWrap {
   position: relative;
   z-index: 3;
   display: inline-block;
-  border-radius: 36px;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  transition: transform var(--duration-fast) var(--ease-out);
+  border-radius: 38px;
 }
 
-.phoneLink:hover {
-  transform: scale(1.018);
-}
-
-.phoneLink:active {
-  transform: scale(0.985);
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 @keyframes phoneHoverTilt {
   0%, 100% {
-    transform: perspective(960px) translate3d(0, 0, 0) rotateY(-5deg) rotateX(2.5deg) rotateZ(-1.2deg);
+    transform: perspective(960px) translate3d(0, 0, 0) rotateY(-4deg) rotateX(2deg) rotateZ(-0.9deg);
   }
   50% {
-    transform: perspective(960px) translate3d(0, -10px, 0) rotateY(4deg) rotateX(-2deg) rotateZ(1.4deg);
+    transform: perspective(960px) translate3d(0, -8px, 0) rotateY(3.5deg) rotateX(-1.5deg) rotateZ(1deg);
   }
 }
 
 .phoneFloat {
-  width: min(61vw, 232px);
-  transform: perspective(960px) rotateY(-3deg) rotateX(1.5deg);
+  width: min(63vw, 236px);
+  transform: perspective(960px) rotateY(-2.5deg) rotateX(1deg);
   will-change: transform;
   animation-name: phoneHoverTilt;
   animation-duration: 6.6s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-play-state: paused;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phoneFloat.phonePaused {
+  transform: perspective(960px) translate3d(0, -3px, 0) rotateY(0deg) rotateX(0deg) rotateZ(0deg);
 }
 
 .phoneBezel {
   position: relative;
-  background: #1A1612;
-  border: 3px solid rgba(245, 209, 11, 0.38);
-  border-radius: 34px;
-  padding: 10px;
+  background: linear-gradient(155deg, #27211C 0%, #16120F 55%, #1E1915 100%);
+  border: 2.5px solid rgba(245, 209, 11, 0.48);
+  border-radius: 36px;
+  padding: 7px;
   box-shadow:
-    0 24px 52px rgba(26, 22, 18, 0.28),
-    0 4px 12px rgba(26, 22, 18, 0.14);
+    inset 0 0 0 1.5px rgba(250, 246, 232, 0.12),
+    0 24px 52px rgba(26, 22, 18, 0.32),
+    0 6px 14px rgba(26, 22, 18, 0.16);
 }
 
-.phoneNotch {
-  display: flex;
-  justify-content: center;
-  padding-bottom: 7px;
+/* Tactile metallic side hardware keys */
+.sideBtn {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #524739 0%, #2C251D 50%, #4A3E31 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
 }
 
-.speakerPill {
-  width: 60px;
-  height: 5px;
-  border-radius: var(--radius-full);
-  background: rgba(250, 246, 232, 0.18);
+.sideBtnMute {
+  left: -4px;
+  top: 66px;
+  height: 14px;
+}
+
+.sideBtnVolUp {
+  left: -4px;
+  top: 90px;
+  height: 26px;
+}
+
+.sideBtnVolDown {
+  left: -4px;
+  top: 122px;
+  height: 26px;
+}
+
+.sideBtnPower {
+  right: -4px;
+  top: 102px;
+  height: 36px;
 }
 
 .phoneScreen {
   background: #FFFFFF;
-  border-radius: 22px;
+  border-radius: 28px;
+  border: 1.5px solid #0B0908;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  box-shadow: inset 0 0 0 1px rgba(26, 22, 18, 0.08);
 }
 
+/* Realistic Smartphone Top Status Bar + Dynamic Island */
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 12px 4px 12px;
+  background: #1A1612;
+  color: #FAF6E8;
+  user-select: none;
+}
+
+.statusTime {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #FAF6E8;
+  min-width: 24px;
+}
+
+.dynamicIsland {
+  width: 56px;
+  height: 13px;
+  border-radius: var(--radius-full);
+  background: #090807;
+  border: 1px solid rgba(250, 246, 232, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.islandSpeaker {
+  width: 18px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: #231E19;
+}
+
+.islandCamera {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #4B79B8 0%, #15253D 55%, #06090F 100%);
+  border: 0.5px solid rgba(114, 162, 224, 0.35);
+}
+
+.statusIcons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #FAF6E8;
+  min-width: 28px;
+  justify-content: flex-end;
+}
+
+.statusIconSvg {
+  width: 9px;
+  height: 9px;
+}
+
+.statusBatterySvg {
+  width: 12px;
+  height: 9px;
+  color: #F5D10B;
+}
+
+/* Clickable Instagram Profile App Header */
 .instaHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: 6px;
+  padding: 6px 9px 7px 9px;
   background: #1A1612;
   color: #FAF6E8;
-  border-bottom: 2px solid #F5D10B;
+  border-bottom: 1.5px solid #F5D10B;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color 0.18s ease;
+}
+
+.instaHeader:hover {
+  background: #241F19;
 }
 
 .instaAccount {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   min-width: 0;
 }
 
 .instaAvatarRing {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   padding: 2px;
   background: linear-gradient(135deg, #F5D10B 0%, #C84314 100%);
@@ -566,7 +628,7 @@
 
 .instaHandle {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 700;
   color: #FAF6E8;
   line-height: 1.15;
@@ -578,76 +640,143 @@
 .instaLocation {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 10.5px;
+  font-size: 9.5px;
   color: #F5D10B;
   line-height: 1.15;
 }
 
 .locPin {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 
-.instaChromeGlyph {
-  width: 18px;
-  height: 18px;
+.instaOpenBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(245, 209, 11, 0.14);
+  border: 1px solid rgba(245, 209, 11, 0.45);
   color: #F5D10B;
   flex-shrink: 0;
 }
 
-/* Single-Post-at-a-Time Square Carousel (Compositor Transform Only) */
-@keyframes instaSlideTrack {
-  0%, 16.5% {
-    transform: translate3d(0%, 0, 0);
-  }
-  20%, 36.5% {
-    transform: translate3d(-100%, 0, 0);
-  }
-  40%, 56.5% {
-    transform: translate3d(-200%, 0, 0);
-  }
-  60%, 76.5% {
-    transform: translate3d(-300%, 0, 0);
-  }
-  80%, 96.5% {
-    transform: translate3d(-400%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-500%, 0, 0);
-  }
+.instaChromeGlyph {
+  width: 13px;
+  height: 13px;
+}
+
+/* Interactive Story Highlights Strip inside App Screen */
+.storiesBar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  padding: 6px 6px 5px 6px;
+  background: #FAF6E8;
+  border-bottom: 1px solid rgba(26, 22, 18, 0.09);
+}
+
+.storyItem {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 1px 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: #1A1612;
+}
+
+.storyRing {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: rgba(26, 22, 18, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.storyItemActive .storyRing {
+  background: linear-gradient(135deg, #F5D10B 0%, #E07A22 50%, #C84314 100%);
+  transform: scale(1.06);
+}
+
+.storyThumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #FAF6E8;
+  pointer-events: none;
+}
+
+.storyLabel {
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.storyItemActive .storyLabel {
+  color: #1A1612;
+  font-weight: 700;
+}
+
+/* Interactive Swipeable / Drag-Scrollable Post Viewport */
+.feedStage {
+  position: relative;
+  width: 100%;
+  background: #1A1612;
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 .feedViewport {
-  width: 100%;
-  overflow: hidden;
-}
-
-.slideTrack {
   display: flex;
   flex-direction: row;
   width: 100%;
-  will-change: transform;
-  animation-name: instaSlideTrack;
-  animation-duration: 20s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  animation-iteration-count: infinite;
-  animation-play-state: paused;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+  outline: none;
+}
+
+.feedViewport:focus-visible {
+  box-shadow: inset 0 0 0 2px #F5D10B;
+}
+
+.feedViewport::-webkit-scrollbar {
+  display: none;
+}
+
+.feedViewportDragging {
+  cursor: grabbing;
 }
 
 .slideItem {
   flex: 0 0 100%;
   width: 100%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  background: #FFFFFF;
-}
-
-.postImgWrap {
-  width: 100%;
   aspect-ratio: 1 / 1;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   background: var(--bg-secondary);
   overflow: hidden;
 }
@@ -658,54 +787,244 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  pointer-events: none;
+  user-select: none;
 }
 
+/* Subtle Paused chip (appears on desktop hover or mobile finger hold) */
+.pausedPill {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: var(--radius-full);
+  background: rgba(26, 22, 18, 0.84);
+  border: 1px solid rgba(245, 209, 11, 0.55);
+  color: #F5D10B;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, -3px, 0);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.pausedPillVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.pausedPillIcon {
+  width: 8px;
+  height: 8px;
+}
+
+.slideCounterPill {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 4;
+  padding: 3px 7px;
+  border-radius: var(--radius-full);
+  background: rgba(26, 22, 18, 0.72);
+  color: #FAF6E8;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Subtle Overlay Prev / Next Post Buttons */
+.navChevron {
+  position: absolute;
+  top: 50%;
+  transform: translate3d(0, -50%, 0);
+  z-index: 4;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 246, 232, 0.28);
+  background: rgba(26, 22, 18, 0.68);
+  color: #FAF6E8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  padding: 0;
+  transition: background-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.navChevron:hover {
+  background: #1A1612;
+  color: #F5D10B;
+}
+
+.navChevron:active {
+  transform: translate3d(0, -50%, 0) scale(0.92);
+}
+
+.navPrev {
+  left: 6px;
+}
+
+.navNext {
+  right: 6px;
+}
+
+.navChevronIcon {
+  width: 10px;
+  height: 10px;
+}
+
+@keyframes heartBurstPop {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.35);
+    opacity: 0;
+  }
+  28% {
+    transform: translate3d(-50%, -50%, 0) scale(1.18);
+    opacity: 0.96;
+  }
+  65% {
+    transform: translate3d(-50%, -50%, 0) scale(0.96);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1.22);
+    opacity: 0;
+  }
+}
+
+.heartBurst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  color: #FFFFFF;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 16px rgba(26, 22, 18, 0.45));
+  animation: heartBurstPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.heartBurstIcon {
+  width: 48px;
+  height: 48px;
+  color: #F5D10B;
+}
+
+/* Interactive Post Action Row + Active Caption */
 .postFooter {
-  padding: 8px 10px 10px 10px;
+  padding: 5px 8px 6px 8px;
+  background: #FFFFFF;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
 }
 
 .postActionsRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px;
+  min-height: 24px;
 }
 
 .postActionLeft {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 4px;
 }
 
-.feedHeart {
-  color: #C84314;
-  width: 14px;
-  height: 14px;
+.iconActionBtn,
+.iconActionLink {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 3px;
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1A1612;
+  cursor: pointer;
+  touch-action: manipulation;
+  border-radius: 50%;
+  transition: transform 0.16s ease, color 0.16s ease;
 }
 
-.feedIconMuted {
-  color: var(--muted);
-  width: 14px;
-  height: 14px;
+.iconActionBtn:hover,
+.iconActionLink:hover {
+  transform: scale(1.1);
+}
+
+.iconActionBtn:active,
+.iconActionLink:active {
+  transform: scale(0.9);
+}
+
+.actionSvg {
+  width: 15px;
+  height: 15px;
+}
+
+@keyframes likeBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.26);
+  }
+}
+
+.heartLiked {
+  color: #D92D4C;
+  animation: likeBounce 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bookmarkSaved {
+  color: #1A1612;
 }
 
 .slideDots {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
 }
 
-.slideDot {
+.slideDotBtn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0 2.5px;
+  min-height: 24px;
+  min-width: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.slideDotPill {
+  display: block;
   width: 5px;
   height: 5px;
   border-radius: 50%;
   background: rgba(26, 22, 18, 0.22);
+  transition: width 0.22s ease, background-color 0.22s ease;
 }
 
-.slideDotActive {
+.slideDotActive .slideDotPill {
   width: 12px;
   border-radius: var(--radius-full);
   background: #1A1612;
@@ -714,35 +1033,104 @@
 .postCaption {
   margin: 0;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.3;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Play compositor animations ONLY while section is in viewport & motion allowed */
+/* Mobile Instagram Bottom Navigation Bar + Home Pill */
+.phoneBottomNav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  background: #FAF6E8;
+  border-top: 1px solid rgba(26, 22, 18, 0.1);
+  padding: 4px 6px 2px 6px;
+}
+
+.bottomNavItem {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(26, 22, 18, 0.65);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  padding: 0;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.bottomNavItem:hover {
+  color: #1A1612;
+}
+
+.bottomNavActive {
+  color: #1A1612;
+}
+
+.bottomNavIcon {
+  width: 13px;
+  height: 13px;
+}
+
+.bottomNavAvatar {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #1A1612;
+  background: #1A1612;
+}
+
+.homeIndicatorBar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 0 5px 0;
+  background: #FAF6E8;
+}
+
+.homeIndicatorPill {
+  width: 68px;
+  height: 3.5px;
+  border-radius: var(--radius-full);
+  background: rgba(26, 22, 18, 0.34);
+}
+
+/* Play compositor animations & smooth scrolling ONLY while active & motion allowed */
 @media (prefers-reduced-motion: no-preference) {
+  .feedViewport {
+    scroll-behavior: smooth;
+  }
+
   .sectionActive .floatBadge,
   .sectionActive .phoneFloat,
-  .sectionActive .slideTrack,
-  .sectionActive .followBtn,
   .sectionActive .followBtn::after,
   .sectionActive .phoneBhauLink {
     animation-play-state: running;
+  }
+
+  .sectionActive .phoneFloat.phonePaused {
+    animation-play-state: paused !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .floatBadge,
   .phoneFloat,
-  .slideTrack,
-  .followBtn,
   .followBtn::after,
   .phoneBhauLink,
-  .tagBhauImg {
+  .reclineImg,
+  .heartBurst,
+  .heartLiked {
     animation: none !important;
     transform: none !important;
   }
@@ -770,7 +1158,98 @@
   }
 
   .phoneFloat {
-    width: 288px;
+    width: 294px;
+  }
+
+  .phoneBezel {
+    padding: 8px;
+    border-radius: 40px;
+  }
+
+  .phoneScreen {
+    border-radius: 31px;
+  }
+
+  .statusBar {
+    padding: 7px 14px 5px 14px;
+  }
+
+  .statusTime {
+    font-size: 10.5px;
+  }
+
+  .dynamicIsland {
+    width: 66px;
+    height: 15px;
+  }
+
+  .instaHeader {
+    padding: 7px 10px 8px 10px;
+  }
+
+  .instaAvatarRing {
+    width: 28px;
+    height: 28px;
+  }
+
+  .instaHandle {
+    font-size: 12px;
+  }
+
+  .instaLocation {
+    font-size: 10.5px;
+  }
+
+  .storiesBar {
+    padding: 7px 8px 6px 8px;
+    gap: 4px;
+  }
+
+  .storyRing {
+    width: 34px;
+    height: 34px;
+  }
+
+  .storyLabel {
+    font-size: 9.5px;
+  }
+
+  .navChevron {
+    width: 30px;
+    height: 30px;
+  }
+
+  .navChevronIcon {
+    width: 11px;
+    height: 11px;
+  }
+
+  .postFooter {
+    padding: 7px 10px 8px 10px;
+    gap: 4px;
+  }
+
+  .postCaption {
+    font-size: 11.5px;
+  }
+
+  .phoneBottomNav {
+    padding: 5px 8px 3px 8px;
+  }
+
+  .bottomNavIcon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .bottomNavAvatar {
+    width: 19px;
+    height: 19px;
+  }
+
+  .homeIndicatorPill {
+    width: 82px;
+    height: 4px;
   }
 
   .phoneBhauLink {
@@ -783,6 +1262,16 @@
     max-width: 480px;
   }
 
+  .floatBadge {
+    width: 40px;
+    height: 40px;
+  }
+
+  .badgeHeartTop {
+    top: 4%;
+    left: 2px;
+  }
+
   .badgeCommentTop {
     top: 58%;
     right: 68px;
@@ -793,14 +1282,19 @@
     right: 158px;
   }
 
+  .badgeCommentBottom {
+    bottom: 14%;
+    left: 2px;
+  }
+
   .copyCol {
     order: 2;
     align-items: flex-start;
     text-align: left;
   }
 
-  .tagBhauImg {
-    width: 214px;
+  .reclineImg {
+    width: 266px;
   }
 
   .actionsRow {

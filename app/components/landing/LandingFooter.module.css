@@ -1,9 +1,27 @@
-/* Burger Bhau footer */
-
+/* Burger Bhau footer — Frosted Glassmorphism cards over sunlit warm surface */
 .footer {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
   padding: 52px 16px calc(96px + var(--safe-bottom)) 16px;
-  background: var(--card);
-  border-top: 2px solid var(--brass);
+  background:
+    radial-gradient(
+      ellipse 54% 52% at 14% 22%,
+      rgba(245, 209, 11, 0.34) 0%,
+      rgba(245, 209, 11, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 48% 48% at 52% 68%,
+      rgba(200, 67, 20, 0.14) 0%,
+      rgba(200, 67, 20, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 56% 52% at 88% 28%,
+      rgba(245, 209, 11, 0.28) 0%,
+      rgba(245, 209, 11, 0) 72%
+    ),
+    var(--bg-secondary);
+  border-top: 2px solid rgba(245, 209, 11, 0.55);
   color: var(--text);
 }
 
@@ -14,6 +32,8 @@
 }
 
 .container {
+  position: relative;
+  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -21,21 +41,57 @@
 .topRow {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--border-strong);
+  align-items: stretch;
+  gap: 20px;
 }
 
 @media (min-width: 768px) {
   .topRow {
-    grid-template-columns: 1.5fr 1fr 1.3fr;
-    gap: 40px;
+    grid-template-columns: 1.45fr 1fr 1.35fr;
+    gap: 22px;
   }
 }
 
-.brandCol {
+.brandCol,
+.linksCol,
+.contactCol {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 245, 0.68) 0%,
+    rgba(250, 244, 224, 0.44) 55%,
+    rgba(255, 249, 232, 0.58) 100%
+  );
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 rgba(143, 99, 25, 0.08),
+    0 14px 32px rgba(26, 22, 18, 0.08);
+  transition: transform var(--duration-normal) var(--ease-out),
+              border-color var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.brandCol:hover,
+.linksCol:hover,
+.contactCol:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(245, 209, 11, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(245, 209, 11, 0.14),
+    0 20px 42px rgba(26, 22, 18, 0.12);
+}
+
+.brandCol {
   gap: 14px;
 }
 
@@ -46,16 +102,18 @@
 }
 
 .logoImg {
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-sm);
   object-fit: contain;
 }
 
 .brandTitle {
   font-family: var(--font-claude-serif), Georgia, serif;
-  font-size: 26px;
+  font-size: 36px;
   font-weight: 600;
   color: var(--text);
-  line-height: 1.1;
+  line-height: 1.06;
   display: block;
   letter-spacing: -0.015em;
 }
@@ -66,24 +124,18 @@
 
 .branchSub {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: 500;
   color: var(--muted);
 }
 
 .brandBio {
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   color: var(--text-secondary);
-  line-height: 1.55;
+  line-height: 1.62;
   margin: 0;
   max-width: 38ch;
-}
-
-.linksCol,
-.contactCol {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 
 .colTitle {
@@ -109,15 +161,22 @@
   color: var(--text-secondary);
   text-decoration: none;
   min-height: 44px;
+  padding: 0 10px;
+  margin: 0 -10px;
+  border-radius: var(--radius-xs);
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: color var(--duration-fast) var(--ease-out);
+  transition: transform var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
 }
 
 .navLink:hover {
   color: var(--accent-ink);
-  text-decoration: underline;
+  background: rgba(255, 255, 255, 0.54);
+  transform: translate3d(4px, 0, 0);
+  text-decoration: none;
 }
 
 .addressLine {
@@ -170,37 +229,64 @@
   justify-content: center;
   gap: 6px;
   border-radius: var(--radius-sm);
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
+  background: rgba(255, 252, 242, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 4px 12px rgba(26, 22, 18, 0.06);
   color: var(--text);
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 16px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out),
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out),
               border-color var(--duration-fast) var(--ease-out);
 }
 
 .actionBtn:hover {
-  background: var(--card-hover);
-  border-color: var(--brass);
+  background: rgba(255, 253, 245, 0.92);
+  border-color: rgba(245, 209, 11, 0.76);
+  transform: translate3d(0, -2px, 0);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 18px rgba(26, 22, 18, 0.10);
 }
 
 .waBtn {
   color: var(--cafe-green);
   border-color: rgba(30, 77, 59, 0.34);
-  background: var(--cafe-green-soft);
+  background: rgba(30, 77, 59, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 4px 12px rgba(30, 77, 59, 0.08);
 }
 
 .waBtn:hover {
   background: var(--cafe-green);
   border-color: var(--cafe-green);
   color: var(--accent-text);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 8px 18px rgba(30, 77, 59, 0.22);
 }
 
 .bottomBar {
-  padding-top: 24px;
+  margin-top: 20px;
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 245, 0.62) 0%,
+    rgba(250, 244, 224, 0.42) 100%
+  );
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.70);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 20px rgba(26, 22, 18, 0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -226,9 +312,41 @@
 
 .brandBadgesRow {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.pureVegPill {
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 18px;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: rgba(30, 77, 59, 0.08);
+  border: 1.5px solid rgba(30, 77, 59, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 4px 12px rgba(30, 77, 59, 0.07);
+  box-sizing: border-box;
+  transition: transform var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
+}
+
+.pureVegPill:hover {
+  transform: translate3d(0, -2px, 0);
+  background: rgba(30, 77, 59, 0.13);
+  border-color: rgba(30, 77, 59, 0.42);
+}
+
+.pureVegPill > span {
+  font-size: 1.18rem !important;
+  font-weight: 700 !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
 }
 
 @keyframes footerInstaPulse {
@@ -243,20 +361,25 @@
 }
 
 .instaChip {
+  width: 100%;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 20px;
   border-radius: var(--radius-full);
   background: #1A1612;
   border: 1.5px solid #F5D10B;
   color: #F5D10B;
   font-family: var(--font-claude-sans), Inter, sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-out),
+  box-sizing: border-box;
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out),
               border-color var(--duration-fast) var(--ease-out),
               color var(--duration-fast) var(--ease-out);
 }
@@ -265,6 +388,8 @@
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-text);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 8px 18px rgba(200, 67, 20, 0.28);
 }
 
 .instaPulseIcon {
@@ -284,12 +409,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .instaPulseIcon {
+    animation: none !important;
+  }
   .navLink,
   .actionBtn,
-  .instaChip {
+  .instaChip,
+  .pureVegPill,
+  .brandCol,
+  .linksCol,
+  .contactCol {
     transition: none;
-  }
-  .instaPulseIcon {
-    animation: none;
+    transform: none !important;
   }
 }

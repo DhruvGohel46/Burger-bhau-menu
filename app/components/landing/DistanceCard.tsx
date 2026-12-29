@@ -272,15 +272,15 @@ export default function DistanceCard() {
 
             {status === "fallback" && (
                 <div className={styles.contentWrap}>
-                    <div className={styles.metaRow}>
-                        <div className={styles.metaLeft}>
-                            <FontAwesomeIcon icon={faLocationDot} className={styles.metaIcon} aria-hidden="true" />
-                            <span className={styles.metaLabel}>Burger Bhau, Kothariya, Rajkot</span>
-                        </div>
-                    </div>
-
                     <p className={styles.headline}>
-                        {fallbackLine || "Aavo ne bhau, Burger Bhau Kothariya ma tamari raah joi rahyu chhe."}
+                        <FontAwesomeIcon
+                            icon={faLocationDot}
+                            className={styles.inlinePin}
+                            aria-hidden="true"
+                        />
+                        <span>
+                            {fallbackLine || "Aavo ne bhau, Burger Bhau Kothariya ma tamari raah joi rahyu chhe."}
+                        </span>
                     </p>
                 </div>
             )}

@@ -64,7 +64,7 @@ export default function LandingFooter() {
                             100% pure vegetarian burgers, 7-inch pizzas, grilled sandwiches, garlic bread, and loaded fries prepared fresh on order at Rolex Road, Kothariya.
                         </p>
                         <div className={styles.brandBadgesRow}>
-                            <PureVegStamp variant="seal" />
+                            <PureVegStamp variant="seal" className={styles.pureVegPill} />
                             <a
                                 href={INSTAGRAM_URL}
                                 target="_blank"

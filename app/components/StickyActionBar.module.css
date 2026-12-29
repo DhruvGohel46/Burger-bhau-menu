@@ -1,14 +1,15 @@
-/* Burger Bhau mobile sticky action bar */
+/* Burger Bhau mobile sticky action bar — floating frosted glass pills, no bar background */
 .bar {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   z-index: 45;
-  background: var(--card);
-  border-top: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-sheet);
-  padding: 8px 12px calc(8px + var(--safe-bottom)) 12px;
+  background: transparent;
+  border-top: none;
+  box-shadow: none;
+  pointer-events: none;
+  padding: 0 12px calc(10px + var(--safe-bottom)) 12px;
 }
 
 .inner {
@@ -16,81 +17,131 @@
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .primaryBtn,
 .whatsappBtn,
 .secondaryBtn {
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
   flex: 1;
   min-width: 0;
-  min-height: 44px;
-  padding: 0 8px;
+  min-height: 46px;
+  padding: 0 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border-radius: var(--radius-sm);
+  border-radius: 14px;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
   font-family: var(--font-claude-sans), Inter, sans-serif;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color var(--duration-fast) var(--ease-out),
+  touch-action: manipulation;
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out),
               border-color var(--duration-fast) var(--ease-out);
 }
 
+.primaryBtn:hover,
+.whatsappBtn:hover,
+.secondaryBtn:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.primaryBtn:active,
+.whatsappBtn:active,
+.secondaryBtn:active {
+  transform: scale(0.96);
+}
+
 .primaryBtn {
-  background: var(--accent);
+  background: linear-gradient(
+    135deg,
+    rgba(214, 76, 26, 0.80) 0%,
+    rgba(169, 54, 14, 0.70) 100%
+  );
   color: var(--accent-text);
-  border: 1px solid var(--accent);
+  border: 1px solid rgba(255, 224, 198, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 10px 26px rgba(169, 54, 14, 0.34);
 }
 
 .primaryBtn:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  border-color: rgba(255, 236, 214, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 14px 30px rgba(169, 54, 14, 0.42);
 }
 
 .whatsappBtn {
-  background: var(--cafe-green);
+  background: linear-gradient(
+    135deg,
+    rgba(30, 94, 70, 0.74) 0%,
+    rgba(22, 66, 50, 0.64) 100%
+  );
   color: var(--accent-text);
-  border: 1px solid var(--cafe-green);
+  border: 1px solid rgba(167, 243, 208, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 26px rgba(0, 0, 0, 0.28);
 }
 
 .whatsappBtn:hover {
-  background: var(--cafe-green-dark);
-  border-color: var(--cafe-green-dark);
+  border-color: rgba(167, 243, 208, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    0 14px 30px rgba(0, 0, 0, 0.34);
+}
+
+.secondaryBtn {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 250, 236, 0.76) 0%,
+    rgba(244, 236, 212, 0.58) 100%
+  );
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 10px 26px rgba(0, 0, 0, 0.24);
+}
+
+.secondaryBtn:hover {
+  border-color: rgba(245, 209, 11, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 14px 30px rgba(0, 0, 0, 0.30);
 }
 
 .primaryBtn:focus-visible,
 .whatsappBtn:focus-visible,
 .secondaryBtn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #F5D10B;
   outline-offset: 2px;
-}
-
-.secondaryBtn {
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-}
-
-.secondaryBtn:hover {
-  background: var(--card-hover);
-  border-color: var(--text-secondary);
 }
 
 .icon {
   font-size: 17px;
   width: 17px;
   height: 17px;
+  flex-shrink: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .primaryBtn,
+  .whatsappBtn,
   .secondaryBtn {
-    transition: none;
+    transition: none !important;
+    transform: none !important;
   }
 }
 

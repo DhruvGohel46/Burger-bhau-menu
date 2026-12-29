@@ -31,7 +31,10 @@ export default function FaqSection() {
                         const answerId = `faq-a-${idx}`;
 
                         return (
-                            <div key={item.id} className={styles.faqItem}>
+                            <div
+                                key={item.id}
+                                className={`${styles.faqItem} ${isOpen ? styles.faqItemOpen : ""}`}
+                            >
                                 <button
                                     type="button"
                                     id={questionId}
@@ -52,16 +55,24 @@ export default function FaqSection() {
                                     id={answerId}
                                     role="region"
                                     aria-labelledby={questionId}
+                                    aria-hidden={!isOpen}
+                                    inert={!isOpen}
                                     className={`${styles.faqPanel} ${isOpen ? styles.faqPanelOpen : styles.faqPanelClosed}`}
                                 >
-                                    <p className={styles.faqAnswer}>{item.answer}</p>
-                                    {item.menuLinkLabel && (
-                                        <p className={styles.faqActionLine}>
-                                            <Link href="/menu/" className={styles.faqInlineLink}>
-                                                {item.menuLinkLabel}
-                                            </Link>
-                                        </p>
-                                    )}
+                                    <div className={styles.faqPanelInner}>
+                                        <p className={styles.faqAnswer}>{item.answer}</p>
+                                        {item.menuLinkLabel && (
+                                            <p className={styles.faqActionLine}>
+                                                <Link
+                                                    href="/menu/"
+                                                    className={styles.faqInlineLink}
+                                                    tabIndex={isOpen ? undefined : -1}
+                                                >
+                                                    {item.menuLinkLabel}
+                                                </Link>
+                                            </p>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         );
