@@ -94,7 +94,7 @@ export default function BhauVerticalLadder() {
                     className={styles.climberSprite}
                     style={
                         isNear
-                            ? { backgroundImage: 'url("/bhau/bhau-ladder-sprite.webp")' }
+                            ? { backgroundImage: 'url("/bhau/bhau-ladder-sprite-v2.webp")' }
                             : undefined
                     }
                 />
