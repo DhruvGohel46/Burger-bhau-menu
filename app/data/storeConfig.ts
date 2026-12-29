@@ -21,18 +21,91 @@ export const STORE = {
     menuLastUpdated: "December 6, 2026",
     // Single consistent currency symbol across customer UI (₹)
     priceRangeSymbol: "₹",
-    // Verified social & ordering profiles (confirmed by owner)
+    // Verified social & ordering profiles (confirmed: Instagram @burgerbhau_kothariya and Swiggy only)
     socialLinks: {
         instagram: "https://www.instagram.com/burgerbhau_kothariya/",
-        facebook: "",
-        zomato: "",
         swiggy: "https://www.swiggy.com/menu/1303701",
+    },
+
+    // ─── Dietary & Jain Policy (confirmed by owner) ─────────
+    dietary: {
+        jainPublicNote:
+            "Our kitchen does not offer separate Jain preparation (no separate onion/garlic/root-vegetable-free handling). The menu lists an item named \"Jain Chipotle Burger\"; please call +91 95589 41555 before ordering if you have dietary restrictions.",
+    },
+
+    // ─── Store Claims Config (confirmed by owner) ───────────
+    claims: {
+        prepTimes: {
+            enabled: true,
+            heroLabel: "5–10 mins",
+            orderTrackingLabel: "~15-20 mins",
+            showcase: {
+                burger: "Fresh in 6–8 mins",
+                "french fries": "Crisp in 5–7 mins",
+                sandwich: "Grilled in 7–9 mins",
+                pizza: "Baked in 10–12 mins",
+                "garlic bread": "Toasted in 6–8 mins",
+            } as Record<string, string>,
+            board: {
+                pizza: "12–15 mins baked fresh",
+                "garlic bread": "8–10 mins toasted fresh",
+                "french fries": "6–8 mins crisp on order",
+                default: "8–12 mins prepared fresh",
+            },
+            modal: {
+                pizza: "12 to 15 min",
+                burger: "6 to 9 min",
+                sandwich: "6 to 9 min",
+                "french fries": "4 to 6 min",
+                "garlic bread": "8 to 10 min",
+            } as Record<string, string>,
+        },
+        deliveryMethods: {
+            enabled: true,
+            radiusKm: 3,
+            radiusMeters: 3000,
+            minOrderRs: 299,
+            deliveryChargeRs: 30,
+            rapidoEnabled: true,
+            localDeliveryEnabled: true,
+            confirmedSummary: "Delivery within 3 km of our Kothariya store (min ₹299, ₹30 charge)",
+            faqOrderingSummary:
+                "Self Pickup or visit at our Rolex Road store in Kothariya (open to everyone across Rajkot), store own-rider delivery within 3 km (minimum order ₹299, delivery charge ₹30), Rapido Parcel (book your own rider across Rajkot), or online ordering on Swiggy",
+        },
+        cheeseVariantLabels: {
+            enabled: true,
+            regularLabel: "Without cheese",
+            cheeseLabel: "With cheese",
+            faqShowWords: true,
+        },
+    },
+
+    // ─── Gujarati Intro Section (approved by owner) ─────────
+    gujaratiIntro: {
+        enabled: true,
+        heading: "રાજકોટમાં શુદ્ધ શાકાહારી બર્ગર, પિઝા અને ફાસ્ટ ફૂડ",
+        paragraphOne:
+            "બર્ગર ભાઉ કોઠારીયા રોલેક્સ રોડ, એક્સિસ બેંકની બાજુમાં ૧૦૦% શુદ્ધ શાકાહારી બર્ગર, ૭-ઇંચ પિઝા, સેન્ડવીચ અને ફ્રેન્ચ ફ્રાઈસ તાજા બનાવીને પીરસે છે.",
+        paragraphTwo:
+            "રાજકોટના કોઈપણ વિસ્તારમાંથી પિકઅપ અથવા મુલાકાત માટે આપનું સ્વાગત છે, અને અમારા કોઠારીયા સ્ટોરથી ૩ કિમીની અંદર ડિલિવરી ઉપલબ્ધ છે.",
+    },
+
+    // ─── Directions From Main Roads (owner-supplied landmarks & distances) ──
+    directionsFromMainRoads: {
+        enabled: true,
+        items: [
+            "About 200 m from Saibaba Circle",
+            "About 300 m from Kothariya Gam",
+            "About 1 km from Gondal Chowkdi",
+            "About 1 km from Ramapir Mandir",
+            "About 2 km from Hudko Chokdi",
+        ],
     },
 
     // ─── About Narrative (SEO & Local Citation) ─────────────
     aboutHeading: "About Burger Bhau Kothariya",
     aboutStory:
-        "Welcome to Burger Bhau Kothariya, Rajkot's neighborhood fast food destination for freshly made street-style burgers, pizzas, and snacks. Located on Rolex Road besides Axis Bank at Surbhi Possible 3 in Kothariya with plenty of parking space outside, our kitchen is 100% pure vegetarian, preparing every regular recipe fresh to order with no separate Jain preparation option. From signature Tandoori Tadka, Korean, and African Peri Peri burgers to Cheesy-7 Garlic Bread, loaded fries, and Indori Jumbo Sandwiches, we serve comforting street flavors across forty vegetarian choices.\n\nWe are open all 7 days a week from 11:00 AM to 11:00 PM IST, extending late at night on festivals such as Navratri till 2:00 AM and Diwali till 1:00 AM, and staying open later whenever customers are present. Visit us in Kothariya or call +91 95589 41555.",
+        "Welcome to Burger Bhau Kothariya, Rajkot's neighborhood fast food destination for freshly made street-style burgers, pizzas, and snacks. Located on Rolex Road Beside Axis Bank at Surbhi Possible 3 in Kothariya with plenty of parking space outside, our kitchen is 100% pure vegetarian and prepares every dish fresh to order. Our kitchen does not offer separate Jain preparation; please call +91 95589 41555 before ordering if you have dietary restrictions. From signature Tandoori Tadka, Korean, and African Peri Peri burgers to Cheesy-7 Garlic Bread, loaded fries, and Indori Jumbo Sandwiches, we serve comforting street flavors across our vegetarian menu.\n\nWe are open all 7 days a week from 11:00 AM to 11:00 PM IST, extending late at night on festivals such as Navratri till 2:00 AM and Diwali till 1:00 AM, and staying open later whenever customers are present. Visit us in Kothariya or call +91 95589 41555.",
 
     // ─── Hero Section ───────────────────────────────────────
     // Path to hero image (relative to /public or Supabase Storage URL).

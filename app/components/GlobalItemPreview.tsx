@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useCartStore, buildCartLineId } from "@/app/store/cartStore";
 import { extras as globalExtras } from "@/app/data/menu";
+import { STORE } from "@/app/data/storeConfig";
 import ItemPreviewModal, { type ItemPreviewSelection } from "./ItemPreviewModal";
 
 function displayVariantLabel(category: string | undefined, variantId: string | undefined, fallbackLabel: string | undefined) {
@@ -13,9 +14,9 @@ function displayVariantLabel(category: string | undefined, variantId: string | u
         if (variantId === "jumbo") return "Parcel";
     }
 
-    if (cat === "burger" || cat === "sandwich") {
-        if (variantId === "regular") return "Without Cheese";
-        if (variantId === "jumbo") return "With Cheese";
+    if ((cat === "burger" || cat === "sandwich") && STORE.claims.cheeseVariantLabels.enabled) {
+        if (variantId === "regular") return STORE.claims.cheeseVariantLabels.regularLabel;
+        if (variantId === "jumbo") return STORE.claims.cheeseVariantLabels.cheeseLabel;
     }
 
     return fallbackLabel;

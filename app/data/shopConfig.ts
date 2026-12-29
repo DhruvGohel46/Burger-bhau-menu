@@ -15,11 +15,12 @@ export const WEBSITE_URL = STORE.websiteUrl;
 export const SHOP_LAT = STORE.coordinates.lat;
 export const SHOP_LNG = STORE.coordinates.lng;
 
-// ─── Delivery Policy ────────────────────────────────────
-export const DELIVERY_RADIUS_METERS = 400;
-export const MIN_ORDER_FOR_DELIVERY = 500;
-export const DELIVERY_RADIUS_NEAR = 100;
+// ─── Delivery Policy (confirmed: ₹299 min, ₹30 charge, within 3 km) ────────
+export const DELIVERY_RADIUS_METERS = 3000;
+export const MIN_ORDER_FOR_DELIVERY = 299;
+export const DELIVERY_RADIUS_NEAR = 3000;
 export const MIN_ORDER_NEAR = 299;
+export const DELIVERY_CHARGE_LOCAL = 30;
 
 // ─── Google Maps Embed ──────────────────────────────────
 export const GOOGLE_MAPS_EMBED_URL = STORE.mapsEmbedUrl;

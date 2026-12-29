@@ -156,6 +156,24 @@ async function generateDynamicSitemap() {
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>${SITE_URL}/burgers-in-rajkot/</loc>
+    <lastmod>${buildDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>${SITE_URL}/pizza-in-rajkot/</loc>
+    <lastmod>${buildDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>${SITE_URL}/pure-veg-fast-food-rajkot/</loc>
+    <lastmod>${buildDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>${SITE_URL}/visit/</loc>
     <lastmod>${buildDate}</lastmod>
     <changefreq>daily</changefreq>

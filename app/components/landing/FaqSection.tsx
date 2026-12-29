@@ -1,12 +1,107 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { FAQ_ITEMS } from "@/app/data/faqData";
+import { buildFaqItems } from "@/app/data/faqData";
+import { menuItems as defaultMenuItems, type MenuItem } from "@/app/data/menu";
 import styles from "./FaqSection.module.css";
 
-export default function FaqSection() {
+interface FaqSectionProps {
+    items?: MenuItem[];
+}
+
+interface FaqPanelProps {
+    id: string;
+    labelledBy: string;
+    isOpen: boolean;
+    answer: string;
+    menuLinkLabel?: string;
+}
+
+function FaqAnswerPanel({ id, labelledBy, isOpen, answer, menuLinkLabel }: FaqPanelProps) {
+    const innerRef = useRef<HTMLDivElement>(null);
+    const hasMountedRef = useRef(false);
+    const [panelHeight, setPanelHeight] = useState<string>(isOpen ? "auto" : "0px");
+
+    useEffect(() => {
+        const inner = innerRef.current;
+        if (!inner) return;
+
+        // Avoid flashing animation on initial mount (keeps SSR height = auto for item 0)
+        if (!hasMountedRef.current) {
+            hasMountedRef.current = true;
+            setPanelHeight(isOpen ? "auto" : "0px");
+            return;
+        }
+
+        const targetHeight = inner.scrollHeight;
+        let raf1 = 0;
+        let raf2 = 0;
+
+        if (isOpen) {
+            setPanelHeight("0px");
+            raf1 = window.requestAnimationFrame(() => {
+                raf2 = window.requestAnimationFrame(() => {
+                    setPanelHeight(`${inner.scrollHeight}px`);
+                });
+            });
+        } else {
+            // Lock current rendered pixel height before animating smoothly back to 0px
+            setPanelHeight(`${targetHeight}px`);
+            raf1 = window.requestAnimationFrame(() => {
+                raf2 = window.requestAnimationFrame(() => {
+                    setPanelHeight("0px");
+                });
+            });
+        }
+
+        return () => {
+            if (raf1) window.cancelAnimationFrame(raf1);
+            if (raf2) window.cancelAnimationFrame(raf2);
+        };
+    }, [isOpen]);
+
+    const handleTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
+        if (e.propertyName === "height" && isOpen) {
+            setPanelHeight("auto");
+        }
+    };
+
+    return (
+        <div
+            id={id}
+            role="region"
+            aria-labelledby={labelledBy}
+            aria-hidden={!isOpen}
+            inert={!isOpen}
+            onTransitionEnd={handleTransitionEnd}
+            style={{ height: panelHeight }}
+            className={`${styles.faqPanel} ${isOpen ? styles.faqPanelOpen : styles.faqPanelClosed}`}
+        >
+            <div ref={innerRef} className={styles.faqPanelInner}>
+                <p className={styles.faqAnswer}>{answer}</p>
+                {menuLinkLabel && (
+                    <p className={styles.faqActionLine}>
+                        <Link
+                            href="/menu/"
+                            className={styles.faqInlineLink}
+                            tabIndex={isOpen ? undefined : -1}
+                        >
+                            {menuLinkLabel}
+                        </Link>
+                    </p>
+                )}
+            </div>
+        </div>
+    );
+}
+
+export default function FaqSection({ items }: FaqSectionProps) {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
+    const faqItems = useMemo(
+        () => buildFaqItems(items && items.length > 0 ? items : defaultMenuItems),
+        [items]
+    );
 
     const toggleQuestion = (index: number) => {
         setOpenIndex((prev) => (prev === index ? null : index));
@@ -25,7 +120,7 @@ export default function FaqSection() {
                 </div>
 
                 <div className={styles.faqList}>
-                    {FAQ_ITEMS.map((item, idx) => {
+                    {faqItems.map((item, idx) => {
                         const isOpen = openIndex === idx;
                         const questionId = `faq-q-${idx}`;
                         const answerId = `faq-a-${idx}`;
@@ -51,29 +146,13 @@ export default function FaqSection() {
                                         +
                                     </span>
                                 </button>
-                                <div
+                                <FaqAnswerPanel
                                     id={answerId}
-                                    role="region"
-                                    aria-labelledby={questionId}
-                                    aria-hidden={!isOpen}
-                                    inert={!isOpen}
-                                    className={`${styles.faqPanel} ${isOpen ? styles.faqPanelOpen : styles.faqPanelClosed}`}
-                                >
-                                    <div className={styles.faqPanelInner}>
-                                        <p className={styles.faqAnswer}>{item.answer}</p>
-                                        {item.menuLinkLabel && (
-                                            <p className={styles.faqActionLine}>
-                                                <Link
-                                                    href="/menu/"
-                                                    className={styles.faqInlineLink}
-                                                    tabIndex={isOpen ? undefined : -1}
-                                                >
-                                                    {item.menuLinkLabel}
-                                                </Link>
-                                            </p>
-                                        )}
-                                    </div>
-                                </div>
+                                    labelledBy={questionId}
+                                    isOpen={isOpen}
+                                    answer={item.answer}
+                                    menuLinkLabel={item.menuLinkLabel}
+                                />
                             </div>
                         );
                     })}

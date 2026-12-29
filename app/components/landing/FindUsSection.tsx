@@ -34,7 +34,7 @@ const DAY_ORDER = [
     { key: "sunday", label: "Sunday" },
 ];
 
-export default function FindUsSection() {
+export default function FindUsSection({ itemCount }: { itemCount?: number }) {
     const sectionRef = useRef<HTMLElement>(null);
     const hasTrackedRef = useRef(false);
     const distanceInfo = useStoreDistance();
@@ -128,15 +128,23 @@ export default function FindUsSection() {
                         Visit us in Kothariya
                     </h2>
                     <p className={styles.lead}>
-                        Located besides Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot. Fresh burgers and snacks ready in minutes.
+                        Located Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot. Fresh burgers and snacks made to order.
                     </p>
                     {STORE.aboutStory && (
                         <div className={styles.aboutStory}>
-                            {STORE.aboutStory.split("\n\n").map((paragraph, idx) => (
-                                <p key={idx} className={styles.aboutParagraph}>
-                                    {paragraph}
-                                </p>
-                            ))}
+                            {(itemCount && itemCount > 0
+                                ? STORE.aboutStory.replace(
+                                      "across our vegetarian menu.",
+                                      `across ${itemCount} vegetarian items.`
+                                  )
+                                : STORE.aboutStory
+                            )
+                                .split("\n\n")
+                                .map((paragraph, idx) => (
+                                    <p key={idx} className={styles.aboutParagraph}>
+                                        {paragraph}
+                                    </p>
+                                ))}
                         </div>
                     )}
                     {distanceInfo && (

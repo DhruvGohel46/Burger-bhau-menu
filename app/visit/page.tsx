@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/siteConfig";
 import Image from "next/image";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import {
     faDiamondTurnRight,
     faPhone,
@@ -14,10 +15,12 @@ import {
     faArrowLeft,
 } from "@fortawesome/free-solid-svg-icons";
 import { STORE, formatTimeStr } from "@/app/data/storeConfig";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/instagram";
 import { getDynamicMenuItems } from "@/app/data/menu";
 import { buildCompactLocalBusinessJsonLd } from "@/lib/restaurantSchema";
 import StoreStatusBadge from "@/app/components/StoreStatusBadge";
 import PureVegStamp from "@/app/components/PureVegStamp";
+import OrderWaysSection from "@/app/components/OrderWaysSection";
 import StickyActionBar from "@/app/components/StickyActionBar";
 import LandingFooter from "@/app/components/landing/LandingFooter";
 import styles from "./visit.module.css";
@@ -103,6 +106,15 @@ export default async function VisitPage() {
                             <FontAwesomeIcon icon={faCamera} width={14} height={14} />
                             <span>Gallery</span>
                         </Link>
+                        <a
+                            href={INSTAGRAM_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.navIconLink}
+                            aria-label={`Follow @${INSTAGRAM_HANDLE} on Instagram`}
+                        >
+                            <FontAwesomeIcon icon={faInstagram} width={18} height={18} aria-hidden="true" />
+                        </a>
                     </nav>
                 </div>
             </header>
@@ -221,11 +233,55 @@ export default async function VisitPage() {
                         </div>
 
                         <Link href="/menu/" className={styles.viewMenuCta}>
-                            <span>Explore full menu (43 items)</span>
+                            <span>Explore full menu ({items.length} items)</span>
                             <FontAwesomeIcon icon={faArrowRight} width={14} height={14} />
                         </Link>
                     </div>
                 </section>
+
+                {/* How to reach us */}
+                <section className={styles.popularSection} aria-labelledby="how-to-reach-title">
+                    <div className={styles.popularHeadRow}>
+                        <h2 id="how-to-reach-title" className={styles.popularTitle}>
+                            How to reach us
+                        </h2>
+                    </div>
+                    <div className={styles.detailsCard}>
+                        <p className={styles.landmark}>
+                            <strong>Landmark:</strong> Look for <strong>Beside Axis Bank, Surbhi Possible 3</strong> on Rolex Road in Kothariya, Rajkot 360004.
+                        </p>
+                        <p className={styles.landmark}>
+                            <strong>Parking:</strong> Plenty of customer parking space outside the store on Rolex Road.
+                        </p>
+                        {STORE.directionsFromMainRoads.enabled && STORE.directionsFromMainRoads.items.length > 0 && (
+                            <div className={styles.landmark}>
+                                <strong>From nearby landmarks &amp; main roads:</strong>
+                                <ul style={{ margin: "6px 0 0", paddingLeft: "20px", lineHeight: 1.6 }}>
+                                    {STORE.directionsFromMainRoads.items.map((line) => (
+                                        <li key={line}>{line}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                        <div className={styles.actionRow}>
+                            <a
+                                href={STORE.mapsDirectionsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.primaryBtn}
+                            >
+                                <FontAwesomeIcon icon={faDiamondTurnRight} width={16} height={16} />
+                                <span>Open Google Maps Pin</span>
+                            </a>
+                            <a href={`tel:+${STORE.phone}`} className={styles.secondaryBtn}>
+                                <FontAwesomeIcon icon={faPhone} width={16} height={16} />
+                                <span>Call +91 95589 41555</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <OrderWaysSection compact />
 
                 {topItems.length > 0 && (
                     <section className={styles.popularSection} aria-labelledby="visit-popular-title">

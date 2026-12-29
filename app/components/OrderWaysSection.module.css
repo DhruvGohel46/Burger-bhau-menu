@@ -1,0 +1,158 @@
+.section {
+  width: 100%;
+  background: var(--bg-secondary);
+  padding: 40px 16px;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.compact {
+  padding: 36px 16px;
+}
+
+.inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.head {
+  max-width: 68ch;
+  margin-bottom: 22px;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-family: var(--font-claude-serif), Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.sub {
+  margin: 0;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.iconWrap {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: rgba(200, 67, 20, 0.10);
+  color: var(--accent-ink);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-claude-serif), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.cardCopy {
+  margin: 0;
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.btnPrimary,
+.btnWhatsApp,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-claude-sans), Inter, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.btnPrimary {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-text);
+}
+
+.btnPrimary:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+.btnWhatsApp {
+  background: rgba(30, 77, 59, 0.10);
+  border: 1px solid rgba(30, 77, 59, 0.36);
+  color: var(--cafe-green);
+}
+
+.btnWhatsApp:hover {
+  background: var(--cafe-green);
+  border-color: var(--cafe-green);
+  color: var(--accent-text);
+}
+
+.btnGhost {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.btnGhost:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+}
+
+.btnPrimary:focus-visible,
+.btnWhatsApp:focus-visible,
+.btnGhost:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

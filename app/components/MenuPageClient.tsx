@@ -265,6 +265,29 @@ export default function MenuPageClient({
                     )
                 )}
 
+                {/* Browse by type internal linking */}
+                <section className={styles.browseTypeBand} aria-labelledby="browse-type-heading">
+                    <div className={styles.browseTypeInner}>
+                        <h2 id="browse-type-heading" className={styles.browseTypeHeading}>
+                            Browse by type
+                        </h2>
+                        <div className={styles.browseTypeLinks}>
+                            <Link href="/burgers-in-rajkot/" className={styles.browseTypePill}>
+                                Pure Veg Burgers in Rajkot
+                            </Link>
+                            <Link href="/pizza-in-rajkot/" className={styles.browseTypePill}>
+                                7-inch &amp; Cheese Burst Pizza
+                            </Link>
+                            <Link href="/pure-veg-fast-food-rajkot/" className={styles.browseTypePill}>
+                                Pure Veg Fast Food on Rolex Road
+                            </Link>
+                            <Link href="/visit/" className={styles.browseTypePill}>
+                                Visit &amp; 3 km Delivery Info
+                            </Link>
+                        </div>
+                    </div>
+                </section>
+
                 {/* Featured Photo Gallery Teaser */}
                 <section className={styles.galleryTeaser} aria-labelledby="menu-gallery-teaser-heading">
                     <div className={styles.galleryTeaserInner}>

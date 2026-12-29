@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabase";
 import {
     buildCallUrl,
     buildWhatsAppUrl,
+    DELIVERY_CHARGE_LOCAL,
     DELIVERY_RADIUS_NEAR,
     MIN_ORDER_FOR_DELIVERY,
     MIN_ORDER_NEAR,
@@ -148,7 +149,7 @@ export default function CheckoutPage() {
         upi_name: "",
         qr_code_url: "",
         opening_hours: "11:00 AM - 11:00 PM",
-        delivery_radius_meters: 400,
+        delivery_radius_meters: 3000,
         min_order_for_delivery: MIN_ORDER_FOR_DELIVERY,
     });
 
@@ -231,8 +232,10 @@ export default function CheckoutPage() {
         configuredQrUrl && !configuredQrUrl.includes("BURGER-BHAU-logo.webp")
     );
 
-    const maxRadiusMeters = settings?.delivery_radius_meters ?? 400;
-    const minOrderStandard = settings?.min_order_for_delivery ?? MIN_ORDER_FOR_DELIVERY;
+    const maxRadiusMeters = 3000;
+    const minOrderStandard = MIN_ORDER_FOR_DELIVERY;
+    const deliveryCharge = deliveryMethod === "local_delivery" ? DELIVERY_CHARGE_LOCAL : 0;
+    const payableTotal = cartTotal + deliveryCharge;
     const requiresAddress = deliveryMethod === "local_delivery" || deliveryMethod === "rapido";
 
     const fullAddress = requiresAddress
@@ -285,27 +288,21 @@ export default function CheckoutPage() {
 
         // Price & Distance Rule applies strictly to Local Delivery (Delivered by Burger Bhau)
         if (deliveryMethod === "local_delivery") {
-            if (cartTotal < MIN_ORDER_NEAR) {
+            if (cartTotal < minOrderStandard) {
                 setErrorMsg(
-                    `Local Delivery by Burger Bhau requires at least ₹${MIN_ORDER_NEAR} (within ${DELIVERY_RADIUS_NEAR}m) or ₹${minOrderStandard} (within ${maxRadiusMeters}m). Your cart is ₹${cartTotal}. Choose Self Pickup or Rapido Parcel to proceed.`
+                    `Store own-rider delivery requires a minimum order of ₹${minOrderStandard} (+₹${DELIVERY_CHARGE_LOCAL} delivery charge) within ${maxRadiusMeters / 1000} km. Your cart is ₹${cartTotal}. Choose Self Pickup or Rapido Parcel to proceed.`
                 );
                 return;
             }
             if (deliveryCheck.status === "too_far") {
                 setErrorMsg(
-                    `Your location is ${deliveryCheck.distance ?? ""}m away, which is outside Burger Bhau's ${maxRadiusMeters}m local delivery radius. Choose Rapido Parcel to book your own rider, or Self Pickup.`
+                    `Your location is ${deliveryCheck.distance ?? ""}m away, which is outside our 3 km store delivery radius. Choose Rapido Parcel to book your own rider across Rajkot, or Self Pickup.`
                 );
                 return;
             }
             if (deliveryCheck.status === "low_cart") {
                 setErrorMsg(
-                    `At your distance (${deliveryCheck.distance ?? ""}m), minimum order for Local Delivery is ₹${minOrderStandard} (Current cart: ₹${cartTotal}). Add items, or select Rapido Parcel / Self Pickup.`
-                );
-                return;
-            }
-            if (cartTotal < minOrderStandard && deliveryCheck.status !== "available") {
-                setErrorMsg(
-                    `Orders between ₹${MIN_ORDER_NEAR} and ₹${minOrderStandard - 1} qualify for Local Delivery only within ${DELIVERY_RADIUS_NEAR}m. Click "Check Delivery Distance & Eligibility" above to verify your distance, add items to reach ₹${minOrderStandard}, or pick Rapido Parcel / Self Pickup.`
+                    `Minimum order for store own-rider delivery is ₹${minOrderStandard} (+₹${DELIVERY_CHARGE_LOCAL} delivery charge). Current cart: ₹${cartTotal}.`
                 );
                 return;
             }
@@ -373,7 +370,9 @@ export default function CheckoutPage() {
         const trimmedNotes = notes.trim();
         const trimmedName = name.trim();
         const itemsSnapshot = cartItems.map((item) => ({ ...item }));
-        const totalSnapshot = cartTotal;
+        const subtotalSnapshot = cartTotal;
+        const deliveryChargeSnapshot = deliveryCharge;
+        const totalSnapshot = payableTotal;
 
         if (!user) {
             const rpcItems = itemsSnapshot.map((item) => ({
@@ -405,8 +404,8 @@ export default function CheckoutPage() {
                         p_delivery_method: deliveryMethod,
                         p_utr: trimmedUtr,
                         p_notes: trimmedNotes,
-                        p_subtotal: totalSnapshot,
-                        p_delivery_charge: 0,
+                        p_subtotal: subtotalSnapshot,
+                        p_delivery_charge: deliveryChargeSnapshot,
                         p_total: totalSnapshot,
                         p_items: rpcItems,
                     }
@@ -465,8 +464,8 @@ export default function CheckoutPage() {
             status: "Pending Payment Verification",
             utr: trimmedUtr,
             notes: trimmedNotes,
-            subtotal: totalSnapshot,
-            delivery_charge: 0,
+            subtotal: subtotalSnapshot,
+            delivery_charge: deliveryChargeSnapshot,
             total: totalSnapshot,
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
@@ -841,9 +840,17 @@ export default function CheckoutPage() {
                                     ))}
                                 </div>
 
+                                {deliveryCharge > 0 && (
+                                    <div className={styles.ledgerRow} style={{ paddingTop: "8px" }}>
+                                        <span className={styles.ledgerName}>Delivery Charge (within 3 km)</span>
+                                        <span className={styles.ledgerDots} aria-hidden="true" />
+                                        <span className={styles.ledgerAmount}>₹{deliveryCharge}</span>
+                                    </div>
+                                )}
+
                                 <div className={styles.totalRow}>
                                     <span>Total Payable</span>
-                                    <span className={styles.totalValue}>₹{cartTotal}</span>
+                                    <span className={styles.totalValue}>₹{payableTotal}</span>
                                 </div>
                             </section>
 
@@ -959,7 +966,7 @@ export default function CheckoutPage() {
                                                                     Local Delivery (Delivered by Us)
                                                                 </span>
                                                                 <span className={styles.radioDesc}>
-                                                                    Delivered directly by Burger Bhau. Price and distance rules apply: ₹{MIN_ORDER_NEAR} min within {DELIVERY_RADIUS_NEAR}m, or ₹{minOrderStandard} min within {maxRadiusMeters}m. UPI payment required.
+                                                                    Delivered directly by our own riders within 3 km of our Kothariya store. Minimum order ₹{minOrderStandard}, delivery charge ₹30. UPI QR payment verified with transaction ID (UTR).
                                                                 </span>
                                                             </span>
                                                         </label>
@@ -1331,7 +1338,7 @@ export default function CheckoutPage() {
                                                                 Step 2 of 2: Scan &amp; Pay via UPI
                                                             </h2>
                                                         </div>
-                                                        <span className={styles.upiPlaqueAmount}>₹{cartTotal}</span>
+                                                        <span className={styles.upiPlaqueAmount}>₹{payableTotal}</span>
                                                     </div>
 
                                                     <div className={styles.upiCard}>
@@ -1422,7 +1429,7 @@ export default function CheckoutPage() {
                                                     <h2 id="upi-step-heading" className={styles.cardTitle}>
                                                         Step 2 of 2: Online UPI Not Available
                                                     </h2>
-                                                    <span className={styles.totalValue}>₹{cartTotal}</span>
+                                                    <span className={styles.totalValue}>₹{payableTotal}</span>
                                                 </div>
 
                                                 <div className={styles.infoBanner}>

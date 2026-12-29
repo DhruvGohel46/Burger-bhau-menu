@@ -11,6 +11,8 @@ import InstagramSection from "@/app/components/landing/InstagramSection";
 import FoodShowcaseSections from "@/app/components/landing/FoodShowcaseSections";
 import ReviewsSection from "@/app/components/landing/ReviewsSection";
 import FindUsSection from "@/app/components/landing/FindUsSection";
+import OrderWaysSection from "@/app/components/OrderWaysSection";
+import GujaratiIntroSection from "@/app/components/landing/GujaratiIntroSection";
 import FaqSection from "@/app/components/landing/FaqSection";
 import LandingFooter from "@/app/components/landing/LandingFooter";
 import StickyActionBar from "@/app/components/StickyActionBar";
@@ -20,17 +22,17 @@ import GlobalItemPreview from "@/app/components/GlobalItemPreview";
 
 export const metadata: Metadata = {
     title: {
-        absolute: "Burger Bhau Kothariya | Pure Veg Burgers, Pizza in Rajkot",
+        absolute: "Burger Bhau Kothariya | Pure Veg, Rolex Road, Rajkot",
     },
     description:
-        "100% pure veg burgers, 7-inch pizzas, loaded fries & sandwiches in Kothariya, Rajkot. Open daily 11 AM to 11 PM. Order on WhatsApp, call or pick up.",
+        "100% Pure Veg burgers, 7-inch pizzas & fast food on Rolex Road, Kothariya, Rajkot. Open daily 11 AM–11 PM. Pickup, Swiggy & 3 km delivery.",
     alternates: {
         canonical: "https://burgerbhaukothariya.in/",
     },
     openGraph: {
-        title: "Burger Bhau Kothariya | Pure Veg Burgers, Pizza in Rajkot",
+        title: "Burger Bhau Kothariya | Pure Veg, Rolex Road, Rajkot",
         description:
-            "100% pure veg burgers, 7-inch pizzas, loaded fries & sandwiches in Kothariya, Rajkot. Open daily 11 AM to 11 PM. Order on WhatsApp, call or pick up.",
+            "100% Pure Veg burgers, 7-inch pizzas & fast food on Rolex Road, Kothariya, Rajkot. Open daily 11 AM–11 PM. Pickup, Swiggy & 3 km delivery.",
         url: "https://burgerbhaukothariya.in/",
         type: "website",
         locale: "en_IN",
@@ -39,15 +41,15 @@ export const metadata: Metadata = {
                 url: "/og-image.jpg",
                 width: 1200,
                 height: 630,
-                alt: "Burger Bhau Kothariya | Pure Veg Burgers, Pizza in Rajkot",
+                alt: "Burger Bhau Kothariya | Pure Veg, Rolex Road, Rajkot",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Burger Bhau Kothariya | Pure Veg Burgers, Pizza in Rajkot",
+        title: "Burger Bhau Kothariya | Pure Veg, Rolex Road, Rajkot",
         description:
-            "100% pure veg burgers, 7-inch pizzas, loaded fries & sandwiches in Kothariya, Rajkot. Open daily 11 AM to 11 PM. Order on WhatsApp, call or pick up.",
+            "100% Pure Veg burgers, 7-inch pizzas & fast food on Rolex Road, Kothariya, Rajkot. Open daily 11 AM–11 PM. Pickup, Swiggy & 3 km delivery.",
         images: ["/og-image.jpg"],
     },
 };
@@ -60,7 +62,7 @@ export default async function HomePage() {
     ]);
     const restaurantJsonLd = buildRestaurantJsonLd(categories, items);
     const webSiteJsonLd = buildWebSiteJsonLd();
-    const faqJsonLd = buildFaqJsonLd();
+    const faqJsonLd = buildFaqJsonLd(items);
 
     return (
         <>
@@ -68,8 +70,16 @@ export default async function HomePage() {
                 rel="preload"
                 as="image"
                 type="image/webp"
-                imageSrcSet="/hero-400.webp 400w, /hero-600.webp 600w, /hero-800.webp 800w, /hero-1200.webp 1200w"
-                imageSizes="(max-width: 768px) 86vw, 460px"
+                media="(min-width: 768px)"
+                href="/shop-hero-desktop.webp"
+                fetchPriority="high"
+            />
+            <link
+                rel="preload"
+                as="image"
+                type="image/webp"
+                media="(max-width: 767px)"
+                href="/shop-hero-mobile.webp"
                 fetchPriority="high"
             />
             <script
@@ -91,8 +101,10 @@ export default async function HomePage() {
                 <BhauNiKahani items={items} />
                 <InstagramSection galleryImages={galleryImages} />
                 <ReviewsSection initialData={storedReviews as unknown as GoogleReviewsData} />
-                <FindUsSection />
-                <FaqSection />
+                <GujaratiIntroSection />
+                <FindUsSection itemCount={items.length} />
+                <OrderWaysSection compact />
+                <FaqSection items={items} />
             </main>
             <LandingFooter />
             <StickyActionBar />

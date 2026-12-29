@@ -663,10 +663,13 @@ export default function InstagramSection(_props: InstagramSectionProps) {
                                                     alt=""
                                                     width={28}
                                                     height={28}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    aria-hidden="true"
                                                     className={styles.instaAvatarImg}
                                                 />
                                             </span>
-                                            <div className={styles.instaMeta}>
+                                            <div className={styles.instaMeta} aria-hidden="true">
                                                 <span className={styles.instaHandle}>
                                                     @{INSTAGRAM_HANDLE}
                                                 </span>
@@ -720,7 +723,7 @@ export default function InstagramSection(_props: InstagramSectionProps) {
                                                             className={styles.storyThumb}
                                                         />
                                                     </span>
-                                                    <span className={styles.storyLabel}>
+                                                    <span className={styles.storyLabel} aria-hidden="true">
                                                         {post.tag}
                                                     </span>
                                                 </button>
@@ -767,7 +770,7 @@ export default function InstagramSection(_props: InstagramSectionProps) {
                                                         alt={post.alt}
                                                         width={600}
                                                         height={600}
-                                                        loading="eager"
+                                                        loading="lazy"
                                                         decoding="async"
                                                         draggable={false}
                                                         className={styles.postImg}
@@ -981,7 +984,7 @@ export default function InstagramSection(_props: InstagramSectionProps) {
                                             </button>
                                         </div>
 
-                                        <p className={styles.postCaption}>
+                                        <p className={styles.postCaption} aria-hidden="true">
                                             {activePost.caption}
                                         </p>
                                     </div>
@@ -1053,6 +1056,9 @@ export default function InstagramSection(_props: InstagramSectionProps) {
                                                 alt=""
                                                 width={18}
                                                 height={18}
+                                                loading="lazy"
+                                                decoding="async"
+                                                aria-hidden="true"
                                                 className={styles.bottomNavAvatar}
                                             />
                                         </a>

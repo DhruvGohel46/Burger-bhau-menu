@@ -6,6 +6,7 @@ import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faClock, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useFocusTrap } from "@/lib/useFocusTrap";
+import { STORE } from "@/app/data/storeConfig";
 import PureVegStamp from "@/app/components/PureVegStamp";
 import styles from "./ItemPreviewModal.module.css";
 import type { MenuExtra, MenuItem, MenuVariant } from "@/app/data/menu";
@@ -27,22 +28,18 @@ function displayVariantLabel(category: string | undefined, variant: MenuVariant)
         if (variant.id === "jumbo") return "Parcel";
     }
 
-    if (cat === "burger" || cat === "sandwich") {
-        if (variant.id === "regular") return "Without Cheese";
-        if (variant.id === "jumbo") return "With Cheese";
+    if ((cat === "burger" || cat === "sandwich") && STORE.claims.cheeseVariantLabels.enabled) {
+        if (variant.id === "regular") return STORE.claims.cheeseVariantLabels.regularLabel;
+        if (variant.id === "jumbo") return STORE.claims.cheeseVariantLabels.cheeseLabel;
     }
 
     return variant.label;
 }
 
 function getPrepTime(item: MenuItem | null) {
-    if (!item || !item.category) return undefined;
+    if (!item || !item.category || !STORE.claims.prepTimes.enabled) return undefined;
     const cat = item.category.toLowerCase();
-    if (cat === "pizza") return "12 to 15 min";
-    if (cat === "burger" || cat === "sandwich") return "6 to 9 min";
-    if (cat === "french fries") return "4 to 6 min";
-    if (cat === "garlic bread") return "8 to 10 min";
-    return undefined;
+    return STORE.claims.prepTimes.modal[cat] || undefined;
 }
 
 export default function ItemPreviewModal({

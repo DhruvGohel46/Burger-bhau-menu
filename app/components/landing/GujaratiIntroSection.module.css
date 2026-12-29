@@ -1,0 +1,37 @@
+.section {
+  width: 100%;
+  padding: 28px 16px;
+  background: var(--bg);
+}
+
+.card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 22px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--brass);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.heading {
+  margin: 0 0 12px;
+  font-family: var(--font-claude-sans), "Noto Sans Gujarati", Inter, sans-serif;
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.copy {
+  margin: 0 0 10px;
+  font-family: var(--font-claude-sans), "Noto Sans Gujarati", Inter, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.copy:last-child {
+  margin-bottom: 0;
+}

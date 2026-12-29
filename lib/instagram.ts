@@ -2,12 +2,24 @@ import type { MouseEvent } from "react";
 import { STORE } from "@/app/data/storeConfig";
 import { trackEvent } from "@/lib/analytics";
 
-export const INSTAGRAM_HANDLE = "burgerbhau_kothariya";
-export const INSTAGRAM_URL =
-    STORE.socialLinks?.instagram || "https://www.instagram.com/burgerbhau_kothariya/";
+// Single source of truth derived from STORE.socialLinks.instagram (@burgerbhau_kothariya)
+export const INSTAGRAM_URL = (STORE.socialLinks?.instagram || "").trim();
 
-const ANDROID_INSTAGRAM_INTENT =
-    "intent://instagram.com/_u/burgerbhau_kothariya/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2Fburgerbhau_kothariya%2F;end";
+function extractHandle(url: string): string {
+    try {
+        const parsed = new URL(url);
+        const seg = parsed.pathname.split("/").filter(Boolean)[0];
+        return seg || "burgerbhau_kothariya";
+    } catch {
+        return "burgerbhau_kothariya";
+    }
+}
+
+export const INSTAGRAM_HANDLE = extractHandle(INSTAGRAM_URL);
+
+const ANDROID_INSTAGRAM_INTENT = INSTAGRAM_URL
+    ? `intent://instagram.com/_u/${encodeURIComponent(INSTAGRAM_HANDLE)}/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=${encodeURIComponent(INSTAGRAM_URL)};end`
+    : "";
 
 /**
  * Progressive mobile Instagram app launcher:
@@ -20,7 +32,9 @@ export function handleInstagramClick(
 ): void {
     trackEvent("instagram_click", { source });
 
-    if (typeof window === "undefined" || typeof navigator === "undefined") return;
+    if (!ANDROID_INSTAGRAM_INTENT || typeof window === "undefined" || typeof navigator === "undefined") {
+        return;
+    }
 
     if (/Android/i.test(navigator.userAgent)) {
         e.preventDefault();

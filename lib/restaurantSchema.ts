@@ -1,5 +1,5 @@
 import { STORE } from "@/app/data/storeConfig";
-import { FAQ_ITEMS } from "@/app/data/faqData";
+import { buildFaqItems } from "@/app/data/faqData";
 import { categories as defaultCategories, menuItems as defaultItems, MenuCategory, MenuItem } from "@/app/data/menu";
 import { SITE_URL } from "@/lib/siteConfig";
 
@@ -63,6 +63,15 @@ function buildBaseLocalBusinessFields() {
                 "@type": "GeoCoordinates",
                 latitude: STORE.coordinates?.lat || 22.23738989719949,
                 longitude: STORE.coordinates?.lng || 70.8122524236477,
+            },
+            areaServed: {
+                "@type": "GeoCircle",
+                geoMidpoint: {
+                    "@type": "GeoCoordinates",
+                    latitude: STORE.coordinates?.lat || 22.23738989719949,
+                    longitude: STORE.coordinates?.lng || 70.8122524236477,
+                },
+                geoRadius: 3000,
             },
             openingHoursSpecification: [
                 {
@@ -146,6 +155,22 @@ export function buildRestaurantJsonLd(categories?: MenuCategory[], items?: MenuI
             }),
         },
         potentialAction: [
+            ...(STORE.socialLinks?.swiggy
+                ? [
+                      {
+                          "@type": "OrderAction",
+                          target: {
+                              "@type": "EntryPoint",
+                              urlTemplate: STORE.socialLinks.swiggy,
+                              inLanguage: "en-IN",
+                              actionPlatform: [
+                                  "http://schema.org/DesktopWebPlatform",
+                                  "http://schema.org/MobileWebPlatform",
+                              ],
+                          },
+                      },
+                  ]
+                : []),
             {
                 "@type": "OrderAction",
                 target: {
@@ -194,20 +219,62 @@ export function buildWebSiteJsonLd() {
 }
 
 /**
- * FAQ Schema JSON-LD derived from shared FAQ_ITEMS so schema answers match visible HTML text verbatim.
+ * FAQ Schema JSON-LD derived directly from live/fallback menu items so schema answers match visible HTML text verbatim.
  */
-export function buildFaqJsonLd() {
+export function buildFaqJsonLd(items?: MenuItem[]) {
+    const resolvedItems = items && items.length > 0 ? items : defaultItems;
+    const faqItems = buildFaqItems(resolvedItems);
     return {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "@id": `${SITE_ORIGIN}/#faq`,
-        mainEntity: FAQ_ITEMS.map((item) => ({
+        mainEntity: faqItems.map((item) => ({
             "@type": "Question",
             name: item.question,
             acceptedAnswer: {
                 "@type": "Answer",
                 text: item.answer,
             },
+        })),
+    };
+}
+
+/**
+ * Category-page FAQPage JSON-LD matching visible FAQ items verbatim.
+ */
+export function buildCategoryFaqJsonLd(
+    pagePath: string,
+    faqs: { question: string; answer: string }[]
+) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${SITE_ORIGIN}${pagePath}#faq`,
+        mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: item.answer,
+            },
+        })),
+    };
+}
+
+/**
+ * BreadcrumbList JSON-LD for landing pages.
+ */
+export function buildBreadcrumbJsonLd(
+    crumbs: { name: string; path: string }[]
+) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map((crumb, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: crumb.name,
+            item: `${SITE_ORIGIN}${crumb.path}`,
         })),
     };
 }

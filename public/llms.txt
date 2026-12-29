@@ -1,43 +1,30 @@
 # Burger Bhau Kothariya
 
-> 100% Pure Vegetarian Street Fast Food Restaurant in Kothariya, Rajkot, Gujarat, India. Known for freshly grilled desi burgers, loaded cheese burst pizzas, crinkle-cut loaded french fries, triple-layer grilled sandwiches, and cheesy garlic breads made fresh to order.
+> 100% Pure Vegetarian Street Fast Food Restaurant on Rolex Road, Kothariya, Rajkot, Gujarat, India. Serving freshly prepared burgers, 7-inch pizzas, crinkle-cut loaded french fries, grilled sandwiches, and cheesy garlic breads made fresh to order.
 
 ## Essential Store Facts
 - **Restaurant Name:** Burger Bhau Kothariya
 - **Location:** Beside Axis Bank, Surbhi Possible 3, Rolex Road, Kothariya, Rajkot, Gujarat 360004, India
 - **Landmark:** Beside Axis Bank, Surbhi Possible 3
+- **Nearby Distances:** About 200 m from Saibaba Circle, 300 m from Kothariya Gam, 1 km from Gondal Chowkdi, 1 km from Ramapir Mandir, 2 km from Hudko Chokdi
 - **Geo Coordinates:** 22.23738989719949° N, 70.8122524236477° E
-- **Dietary Status:** 100% Pure Vegetarian (Strictly no meat, no poultry, no eggs; no separate kitchen-wide Jain preparation option).
+- **Dietary Status:** 100% Pure Vegetarian (Strictly no meat, no poultry, no eggs). No separate Jain preparation is offered; call +91 95589 41555 before ordering if you have dietary restrictions.
 - **Parking:** Plenty of customer parking space available right outside on Rolex Road.
-- **Operating Hours:** Open daily Monday through Sunday (all 7 days), 11:00 AM to 11:00 PM IST. Festival late-night hours: Navratri till 2:00 AM, Diwali till 1:00 AM, extending later depending on customers.
-- **Primary Phone Number:** +91 95589 41555
-- **WhatsApp Order Line:** +91 95589 41555 (Active)
+- **Operating Hours:** Open daily Monday through Sunday (all 7 days), 11:00 AM to 11:00 PM IST. Festival late-night hours: Navratri till 2:00 AM, Diwali till 1:00 AM, and later depending on customers.
+- **Primary Phone / WhatsApp:** +91 95589 41555
 - **Official Website:** https://burgerbhaukothariya.in/
 - **Google Maps Navigation:** https://www.google.com/maps/dir/?api=1&destination=22.23738989719949,70.8122524236477
-- **Google Maps Store Profile:** https://maps.app.goo.gl/NQHTQ1Uv6DyS1uhm6
+- **Google Review Link:** https://g.page/r/CZZP6Yg5yq8TEBM/review
 - **Instagram:** https://www.instagram.com/burgerbhau_kothariya/
-- **Swiggy:** https://www.swiggy.com/menu/1303701
-- **Currency & Price Range:** ₹30 to ₹160 per item
-- **Service Options:** Counter Takeaway / Pickup, Direct Phone & WhatsApp Ordering
+- **Swiggy (only online ordering app listing):** https://www.swiggy.com/menu/1303701
+- **Service & Delivery:** Pickup and visit at Rolex Road are open to everyone across Rajkot. Own-rider store delivery is available within 3 km of our Kothariya store (minimum order ₹299, delivery charge ₹30). Customers across Rajkot can also book their own Rapido Parcel rider. Website checkout uses UPI QR payment verified with transaction ID (UTR).
 
-## Category Overview & Verified Menu Price Range
-- **Burgers (₹40 to ₹100):** Fresh toasted buns, crisp vegetable patties, house-made sauces, without cheese or with cheese.
-- **French Fries (₹50 to ₹100):** Crispy crinkle-cut fries available Salted (₹50), Peri Peri (₹60), or Loaded (₹100).
-- **Sandwiches (₹30 to ₹100):** Grilled and toasted vegetarian sandwiches including Cheese Chilli (₹30), Indori Jumbo (₹80), and Paneer Delight (₹90).
-- **Pizzas (₹90 to ₹160):** 7-inch pure veg pizzas including Veg Pizza (₹90/₹100), Cheesy 7 Pizza (₹150/₹160), and Cheese Burst Pizza (₹150/₹160).
-- **Garlic Breads (₹70 to ₹100):** Toasted garlic breads from Cheese Garlic Bread (₹70) up to Cheesy 7 Garlic Bread (₹100) and Veg Loaded Bread (₹100).
-
-## Popular Items Mentioned on Homepage
-1. **Tandoori Tadka Burger** (₹50 without cheese / ₹60 with cheese)
-2. **Korean Burger** (₹50 without cheese / ₹60 with cheese)
-3. **African Peri Peri Burger** (₹50 without cheese / ₹60 with cheese)
-4. **Bhau Special Open Burger** (₹100)
-5. **Loaded Fries** (₹100)
-6. **Cheese Burst Pizza (7 inch)** (₹150 regular / ₹160 jumbo)
-7. **Cheesy 7 Garlic Bread** (₹100)
-8. **Indori Jumbo Sandwich** (₹80 without cheese / ₹90 with cheese)
-
-## Useful Links
-- [Official Interactive Menu](https://burgerbhaukothariya.in/menu/): Complete interactive menu with live categories and cart.
-- [Store Photo Gallery](https://burgerbhaukothariya.in/gallery/): Verified real photos of food items and store ambience.
-- [Full LLM Knowledge Catalog](https://burgerbhaukothariya.in/llms-full.txt): Exhaustive raw text catalog listing all 43 items, variants, and descriptions for LLM agents.
+## Browse Pages
+- [Homepage](https://burgerbhaukothariya.in/)
+- [Pure Veg Burgers in Rajkot](https://burgerbhaukothariya.in/burgers-in-rajkot/)
+- [Cheese Burst & 7-inch Pizza in Rajkot](https://burgerbhaukothariya.in/pizza-in-rajkot/)
+- [Pure Veg Fast Food in Rajkot](https://burgerbhaukothariya.in/pure-veg-fast-food-rajkot/)
+- [Official Menu & Live Prices](https://burgerbhaukothariya.in/menu/)
+- [Visit & Store Hours](https://burgerbhaukothariya.in/visit/)
+- [Store Photo Gallery](https://burgerbhaukothariya.in/gallery/)
+- [Full LLM Knowledge Catalog](https://burgerbhaukothariya.in/llms-full.txt)

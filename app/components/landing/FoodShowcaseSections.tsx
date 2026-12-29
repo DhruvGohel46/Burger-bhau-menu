@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faBolt, faTag } from "@fortawesome/free-solid-svg-icons";
 import { MenuItem } from "@/app/data/menu";
+import { STORE } from "@/app/data/storeConfig";
 import { trackEvent } from "@/lib/analytics";
 import BhauVerticalLadder from "./BhauVerticalLadder";
 import styles from "./FoodShowcaseSections.module.css";
@@ -16,6 +17,8 @@ interface FoodShowcaseSectionsProps {
 interface CategoryShowcaseConfig {
     category: string;
     slug: string;
+    href: string;
+    ctaLabel: string;
     heading: string;
     prepTime: string;
     copy: string;
@@ -30,62 +33,72 @@ const SHOWCASE_CATEGORIES: CategoryShowcaseConfig[] = [
     {
         category: "Burger",
         slug: "section-burger",
+        href: "/burgers-in-rajkot/",
+        ctaLabel: "Explore burgers",
         heading: "Burger",
-        prepTime: "Fresh in 6–8 mins",
+        prepTime: STORE.claims.prepTimes.enabled ? STORE.claims.prepTimes.showcase.burger || "" : "",
         copy: "Hot crispy patties inside soft toasted buns with house sauces and melted cheese, assembled fresh the moment you order.",
-        image400: "/food/burger-400.webp",
-        image720: "/food/burger.webp",
+        image400: "/food/burger-400-opt.webp",
+        image720: "/food/burger-opt.webp",
         imageAlt: "Freshly prepared tandoori veg burger with melted cheese and crispy patty at Burger Bhau Kothariya",
-        width: 720,
-        height: 676,
+        width: 640,
+        height: 606,
     },
     {
         category: "French Fries",
         slug: "section-french-fries",
+        href: "/pure-veg-fast-food-rajkot/",
+        ctaLabel: "Explore fast food",
         heading: "French Fries",
-        prepTime: "Crisp in 5–7 mins",
+        prepTime: STORE.claims.prepTimes.enabled ? STORE.claims.prepTimes.showcase["french fries"] || "" : "",
         copy: "Golden crisp fries tossed in classic salt, fiery peri peri masala, or drizzled generously with warm cheese and mayo.",
-        image400: "/food/fries-400.webp",
-        image720: "/food/fries.webp",
+        image400: "/food/fries-400-opt.webp",
+        image720: "/food/fries-opt.webp",
         imageAlt: "Loaded crispy French fries drizzled with creamy cheese sauce and tangy dressing at Burger Bhau Kothariya",
-        width: 720,
-        height: 432,
+        width: 640,
+        height: 380,
     },
     {
         category: "Sandwich",
         slug: "section-sandwich",
+        href: "/pure-veg-fast-food-rajkot/",
+        ctaLabel: "Explore fast food",
         heading: "Sandwich",
-        prepTime: "Grilled in 7–9 mins",
+        prepTime: STORE.claims.prepTimes.enabled ? STORE.claims.prepTimes.showcase.sandwich || "" : "",
         copy: "Double- and triple-layer grilled sandwiches packed with spiced paneer, crunchy sev, fresh veggies, and molten cheese.",
-        image400: "/food/sandwich-v2-400.webp",
-        image720: "/food/sandwich-v2.webp",
+        image400: "/food/sandwich-v2-400-opt.webp",
+        image720: "/food/sandwich-v2-opt.webp",
         imageAlt: "Crispy grilled double-layer veg sandwich packed with diced peppers, onions, shredded cabbage, and spicy creamy sauce at Burger Bhau Kothariya",
-        width: 720,
-        height: 447,
+        width: 640,
+        height: 397,
     },
     {
         category: "Pizza",
         slug: "section-pizza",
+        href: "/pizza-in-rajkot/",
+        ctaLabel: "Explore pizzas",
         heading: "Pizza",
-        prepTime: "Baked in 10–12 mins",
+        prepTime: STORE.claims.prepTimes.enabled ? STORE.claims.prepTimes.showcase.pizza || "" : "",
         copy: "Freshly baked 7-inch pizzas with blistered crusts, sweet corn, crisp capsicum, and rich seven-cheese or cheese burst pulls.",
-        image400: "/food/pizza-400.webp",
-        image720: "/food/pizza.webp",
+        image400: "/food/pizza-400-opt.webp",
+        image720: "/food/pizza-opt.webp",
         imageAlt: "7-inch pure veg cheese burst pizza with molten cheese pull and fresh toppings at Burger Bhau Kothariya",
-        width: 720,
-        height: 472,
+        width: 640,
+        height: 415,
     },
     {
         category: "Garlic Bread",
         slug: "section-garlic-bread",
+        href: "/pure-veg-fast-food-rajkot/",
+        ctaLabel: "Explore fast food",
         heading: "Garlic Bread",
-        prepTime: "Toasted in 6–8 mins",
+        prepTime: STORE.claims.prepTimes.enabled ? STORE.claims.prepTimes.showcase["garlic bread"] || "" : "",
         copy: "Soft toasted baguette slices brushed with herb garlic butter and loaded with sweet corn, capsicum, olives, and cheese.",
-        image400: "/food/garlic-bread-400.webp",
-        image720: "/food/garlic-bread.webp",
+        image400: "/food/garlic-bread-400-opt.webp",
+        image720: "/food/garlic-bread-opt.webp",
         imageAlt: "Veg loaded cheese garlic bread slices with sweet corn and black olives at Burger Bhau Kothariya",
-        width: 720,
-        height: 468,
+        width: 640,
+        height: 412,
     },
 ];
 
@@ -259,15 +272,17 @@ export default function FoodShowcaseSections({ items }: FoodShowcaseSectionsProp
                                         <FontAwesomeIcon icon={faTag} className={styles.badgeIcon} aria-hidden="true" />
                                         <span>Starting at ₹{startPrice}</span>
                                     </span>
-                                    <span className={styles.prepBadge}>
-                                        <FontAwesomeIcon icon={faBolt} className={styles.badgeIcon} aria-hidden="true" />
-                                        <span>{cfg.prepTime}</span>
-                                    </span>
+                                    {cfg.prepTime && (
+                                        <span className={styles.prepBadge}>
+                                            <FontAwesomeIcon icon={faBolt} className={styles.badgeIcon} aria-hidden="true" />
+                                            <span>{cfg.prepTime}</span>
+                                        </span>
+                                    )}
                                 </div>
                                 <h2 className={styles.categoryHeading}>{cfg.heading}</h2>
                                 <p className={styles.categoryCopy}>{cfg.copy}</p>
                                 <Link
-                                    href={`/menu/#${cfg.slug}`}
+                                    href={cfg.href}
                                     onClick={() =>
                                         trackEvent("menu_viewed", {
                                             source: "home_food_section",
@@ -276,7 +291,7 @@ export default function FoodShowcaseSections({ items }: FoodShowcaseSectionsProp
                                     }
                                     className={styles.viewMenuBtn}
                                 >
-                                    <span>View menu</span>
+                                    <span>{cfg.ctaLabel}</span>
                                     <FontAwesomeIcon icon={faArrowRight} className={styles.btnIcon} aria-hidden="true" />
                                 </Link>
                             </div>

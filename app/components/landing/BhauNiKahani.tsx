@@ -879,7 +879,7 @@ export default function BhauNiKahani({ items }: BhauNiKahaniProps) {
                                                     alt={`${item.name} at Burger Bhau Kothariya`}
                                                     width={cfg.width}
                                                     height={cfg.height}
-                                                    loading="eager"
+                                                    loading="lazy"
                                                     decoding="async"
                                                     draggable={false}
                                                     className={styles.foodCutout}

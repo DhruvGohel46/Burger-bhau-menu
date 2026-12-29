@@ -371,7 +371,10 @@ export default function OrderTrackingClient({ params }: { params: Promise<{ id: 
                             <span>{deliveryLabel}</span>
                         </div>
 
-                        {order.status !== "Delivered" && order.status !== "Cancelled" && (
+                        {order.status !== "Delivered" &&
+                            order.status !== "Cancelled" &&
+                            STORE.claims.prepTimes.enabled &&
+                            STORE.claims.prepTimes.orderTrackingLabel && (
                             <div className={styles.metaPill}>
                                 <FontAwesomeIcon
                                     icon={faClock}
@@ -379,7 +382,7 @@ export default function OrderTrackingClient({ params }: { params: Promise<{ id: 
                                     width={14}
                                     height={14}
                                 />
-                                <span>Prep Time: ~15-20 mins</span>
+                                <span>Prep Time: {STORE.claims.prepTimes.orderTrackingLabel}</span>
                             </div>
                         )}
 
@@ -406,7 +409,9 @@ export default function OrderTrackingClient({ params }: { params: Promise<{ id: 
                 </div>
 
                 {/* Rapido Rider Timing Notice */}
-                {order.delivery_method === "rapido" && (
+                {order.delivery_method === "rapido" &&
+                    STORE.claims.deliveryMethods.enabled &&
+                    STORE.claims.deliveryMethods.rapidoEnabled && (
                     <div
                         className={`${styles.noticeBox} ${
                             order.status === "Ready For Pickup" ? styles.noticeBoxReady : ""

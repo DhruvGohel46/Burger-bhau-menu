@@ -89,7 +89,7 @@ export const fallbackGalleryImages: GalleryImage[] = [
         category: "shop",
         title: "Surbhi Possible 3 Exterior View",
         alt_text: "Exterior commercial view of Burger Bhau outlet located near Axis Bank on Rolex Road Rajkot",
-        caption: "Located besides Axis Bank at Surbhi Possible 3, Rolex Road",
+        caption: "Located Beside Axis Bank at Surbhi Possible 3, Rolex Road",
         display_order: 9,
         is_featured: false,
     },

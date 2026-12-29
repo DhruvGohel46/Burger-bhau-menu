@@ -36,11 +36,13 @@ function getPriceTicket(item: MenuItem): string {
 }
 
 function getPrepEstimate(category: string): string {
+    if (!STORE.claims.prepTimes.enabled) return "";
     const cat = category.toLowerCase();
-    if (cat === "pizza") return "12–15 mins baked fresh";
-    if (cat === "garlic bread") return "8–10 mins toasted fresh";
-    if (cat === "french fries") return "6–8 mins crisp on order";
-    return "8–12 mins prepared fresh";
+    const b = STORE.claims.prepTimes.board;
+    if (cat === "pizza") return b.pizza;
+    if (cat === "garlic bread") return b["garlic bread"];
+    if (cat === "french fries") return b["french fries"];
+    return b.default;
 }
 
 function getLedgerVariants(item: MenuItem): { label: string; price: number }[] {
@@ -310,7 +312,7 @@ export default function TastingMenuBoard3D({ items }: TastingMenuBoard3DProps) {
                         <div className={styles.introActions}>
                             <Link href="/menu/" className={styles.browseAllLink}>
                                 <FontAwesomeIcon icon={faUtensils} className={styles.linkIcon} aria-hidden="true" />
-                                <span>Browse all 43 items</span>
+                                <span>Browse all {items.length} items</span>
                             </Link>
                         </div>
                     </div>
@@ -424,10 +426,12 @@ export default function TastingMenuBoard3D({ items }: TastingMenuBoard3DProps) {
 
                                     <div className={styles.planeTop}>
                                         <PureVegStamp variant="compact" onBoard />
-                                        <span className={styles.prepBadge}>
-                                            <FontAwesomeIcon icon={faClock} className={styles.btnIcon} aria-hidden="true" />
-                                            <span>{getPrepEstimate(activeItem.category)}</span>
-                                        </span>
+                                        {getPrepEstimate(activeItem.category) && (
+                                            <span className={styles.prepBadge}>
+                                                <FontAwesomeIcon icon={faClock} className={styles.btnIcon} aria-hidden="true" />
+                                                <span>{getPrepEstimate(activeItem.category)}</span>
+                                            </span>
+                                        )}
                                     </div>
 
                                     <div className={styles.backBody}>

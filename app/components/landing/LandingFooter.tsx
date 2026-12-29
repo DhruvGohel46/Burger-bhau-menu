@@ -29,8 +29,6 @@ export default function LandingFooter() {
     );
 
     const socialEntries = [
-        { label: "Facebook", href: STORE.socialLinks?.facebook },
-        { label: "Zomato", href: STORE.socialLinks?.zomato },
         { label: "Swiggy", href: STORE.socialLinks?.swiggy },
     ].filter((s): s is { label: string; href: string } => Boolean(s.href && s.href.startsWith("http")));
 
@@ -77,6 +75,24 @@ export default function LandingFooter() {
                                 <span>@{INSTAGRAM_HANDLE}</span>
                             </a>
                         </div>
+                    </div>
+
+                    <div className={styles.linksCol}>
+                        <h2 className={styles.colTitle}>Browse by type</h2>
+                        <ul className={styles.linkList}>
+                            <li>
+                                <Link href="/burgers-in-rajkot/" className={styles.navLink}>Pure Veg Burgers</Link>
+                            </li>
+                            <li>
+                                <Link href="/pizza-in-rajkot/" className={styles.navLink}>7-inch Pizza</Link>
+                            </li>
+                            <li>
+                                <Link href="/pure-veg-fast-food-rajkot/" className={styles.navLink}>Pure Veg Fast Food</Link>
+                            </li>
+                            <li>
+                                <Link href="/menu/" className={styles.navLink}>Full Menu &amp; Prices</Link>
+                            </li>
+                        </ul>
                     </div>
 
                     <div className={styles.linksCol}>

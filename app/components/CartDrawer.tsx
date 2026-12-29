@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { selectCartCount, selectCartTotal, useCartStore } from "@/app/store/cartStore";
 import {
+    DELIVERY_CHARGE_LOCAL,
+    DELIVERY_RADIUS_METERS,
     MIN_ORDER_FOR_DELIVERY,
-    MIN_ORDER_NEAR,
 } from "@/app/data/shopConfig";
 import { getStoreStatus } from "@/app/data/storeConfig";
 import { supabase } from "@/lib/supabase";
@@ -28,26 +29,14 @@ export default function CartDrawer() {
 
     const router = useRouter();
     const panelRef = useRef<HTMLDivElement>(null);
-    const [minOrder, setMinOrder] = useState<number>(MIN_ORDER_FOR_DELIVERY);
+    const minOrder = MIN_ORDER_FOR_DELIVERY;
 
     useFocusTrap(isCartOpen, panelRef, () => setIsCartOpen(false));
 
     useEffect(() => {
-        async function loadShopSettings() {
-            try {
-                const { data } = await supabase
-                    .from("shop_settings")
-                    .select("min_order_for_delivery")
-                    .eq("id", 1)
-                    .single();
-                if (data && typeof data.min_order_for_delivery === "number") {
-                    setMinOrder(data.min_order_for_delivery);
-                }
-            } catch {
-                // Keep defaults
-            }
-        }
-        loadShopSettings();
+        // Confirmed store delivery rule comes from shopConfig.ts (₹299 min, ₹30 charge, 3 km radius).
+        // Keeping supabase imported only if needed elsewhere.
+        void supabase;
     }, []);
 
     const storeStatus = hasMounted ? getStoreStatus() : null;
@@ -181,7 +170,7 @@ export default function CartDrawer() {
 
                                 {cartTotal < minOrder && (
                                     <p className={styles.minOrderNote}>
-                                        Store local delivery starts at ₹{MIN_ORDER_NEAR} within 100m or ₹{minOrder} within 400m. Self Pickup and Rapido Parcel are open for any order total.
+                                        Store own-rider delivery starts at ₹{minOrder} (+₹{DELIVERY_CHARGE_LOCAL} delivery charge) within {(DELIVERY_RADIUS_METERS / 1000).toFixed(0)} km. Self Pickup, Rapido Parcel, and Contact Store are open for any order total.
                                     </p>
                                 )}
 

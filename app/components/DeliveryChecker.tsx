@@ -1,4 +1,4 @@
-// Checks user geolocation against store delivery radii (100m / ₹299 near policy and 400m / ₹500 standard radius).
+// Checks user geolocation against confirmed store delivery rule (3 km radius, ₹299 minimum order, ₹30 delivery charge).
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
@@ -57,8 +57,8 @@ export default function DeliveryChecker({
         loadShopSettings();
     }, [initialSettings]);
 
-    const maxRadiusMeters = settings?.delivery_radius_meters ?? DELIVERY_RADIUS_METERS;
-    const minOrderAmount = settings?.min_order_for_delivery ?? MIN_ORDER_FOR_DELIVERY;
+    const maxRadiusMeters = DELIVERY_RADIUS_METERS;
+    const minOrderAmount = MIN_ORDER_FOR_DELIVERY;
 
     const formatDist = (meters: number) => {
         if (meters >= 1000) {
@@ -157,7 +157,7 @@ export default function DeliveryChecker({
                 </span>
                 <div>
                     <strong className={styles.badgeTitle}>
-                        Store delivery minimum: ₹{MIN_ORDER_NEAR} (within {DELIVERY_RADIUS_NEAR}m) or ₹{minOrderAmount} (within {maxRadiusMeters}m)
+                        Store delivery minimum: ₹{minOrderAmount} (+₹30 delivery charge, within {formatDist(maxRadiusMeters)})
                     </strong>
                     <span className={styles.sub}>
                         Current cart is ₹{cartTotal}. Self Pickup at counter or Rapido Parcel are available for any order amount.
@@ -171,7 +171,7 @@ export default function DeliveryChecker({
         return (
             <div className={styles.idleBox}>
                 <p className={styles.policyNote}>
-                    Store delivery rules: within {DELIVERY_RADIUS_NEAR}m (₹{MIN_ORDER_NEAR} min) or within {formatDist(maxRadiusMeters)} (₹{minOrderAmount} min). Payment via UPI required.
+                    Store own-rider delivery: within {formatDist(maxRadiusMeters)} of our Kothariya store (₹{minOrderAmount} min, ₹30 delivery charge). Payment via UPI QR with transaction ID verification.
                 </p>
                 <button type="button" onClick={checkDelivery} className={styles.checkBtn}>
                     <FontAwesomeIcon icon={faLocationDot} width={14} height={14} aria-hidden="true" />

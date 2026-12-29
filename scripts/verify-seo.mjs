@@ -163,16 +163,18 @@ try {
 
     // ─── F7: Single <h1> Heading Hierarchy ───
     console.log('\nFeature 7: Single <h1> Hierarchy & Brand Context');
-    const h1Matches = [...indexHtml.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)];
+    const h1Matches = [...indexHtml.matchAll(/<h1([^>]*)>([\s\S]*?)<\/h1>/g)];
     assert(
         h1Matches.length === 1,
         `Homepage contains exactly one <h1> heading (found ${h1Matches.length})`,
         `Expected 1 <h1>, found ${h1Matches.length}`
     );
+    const h1Attrs = h1Matches[0] ? h1Matches[0][1] : '';
+    const h1Text = h1Matches[0] ? h1Matches[0][2].replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").replace(/&mdash;/g, '—').trim() : '';
     assert(
-        h1Matches[0] && h1Matches[0][1].includes('sr-only') && h1Matches[0][1].includes('Burger Bhau Kothariya'),
-        'Heading <h1> contains visually-hidden brand prefix via .sr-only class',
-        `<h1> content: ${h1Matches[0] ? h1Matches[0][1] : 'None'}`
+        h1Attrs.includes('sr-only') && h1Text === 'Burger Bhau Kothariya — Pure Veg Fast Food in Rajkot',
+        'Heading <h1> uses .sr-only with exact text "Burger Bhau Kothariya — Pure Veg Fast Food in Rajkot"',
+        `<h1> attrs="${h1Attrs}" text="${h1Text}"`
     );
     const globalsCss = readFile('app/globals.css');
     assert(
@@ -359,13 +361,12 @@ try {
             `hero.webp size is ${(heroSize / 1024).toFixed(1)} KB`
         );
     }
-    const heroImgMatch = indexHtml.match(/<img[^>]+hero[^>]*>/);
+    const heroImgMatch = indexHtml.match(/<picture>[\s\S]*?<img[^>]+shop-hero[^>]*>[\s\S]*?<\/picture>/);
     assert(
         Boolean(heroImgMatch) &&
-        (heroImgMatch[0].includes('fetchpriority="high"') || heroImgMatch[0].includes('fetchPriority="high"')) &&
-        heroImgMatch[0].includes('src="/hero.webp"'),
-        'Hero image in out/index.html uses /hero.webp with fetchpriority="high"',
-        `Hero img tag: ${heroImgMatch ? heroImgMatch[0] : 'None'}`
+        heroImgMatch[0].includes('fetchpriority="high"') || Boolean(heroImgMatch && heroImgMatch[0].includes('fetchPriority="high"')),
+        'Hero <picture> in out/index.html serves desktop/mobile hero with fetchpriority="high"',
+        `Hero picture tag: ${heroImgMatch ? heroImgMatch[0].slice(0, 260) : 'None'}`
     );
 
     // ─── F15: CWV Images & Layout Shift ───
@@ -435,6 +436,16 @@ try {
             `Missing in static HTML: ${missingFaqInHtml.map(x => x.name).join(', ')}`
         );
     }
+    assert(
+        !/\bbesides\s+axis\s+bank\b/i.test(indexHtml) && !/\bbesides\s+axis\s+bank\b/i.test(menuHtml),
+        'No "Besides Axis Bank" typo remains in out/index.html or out/menu/index.html',
+        'Found "Besides Axis Bank" typo in built HTML'
+    );
+    assert(
+        indexHtml.includes('Beside Axis Bank'),
+        'Correct spelling "Beside Axis Bank" appears in out/index.html',
+        '"Beside Axis Bank" missing from out/index.html'
+    );
 
     assert(
         !indexHtml.includes('Checking how close'),

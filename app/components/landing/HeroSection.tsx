@@ -130,10 +130,10 @@ export default function HeroSection() {
                             srcSet="/shop-hero-mobile.webp"
                         />
                         <img
-                            src="/hero.webp"
-                            alt="Burger Bhau outlet storefront beside Axis Bank on Rolex Road, Kothariya, Rajkot"
-                            width={1600}
-                            height={900}
+                            src="/shop-hero-mobile.webp"
+                            alt="Burger Bhau outlet storefront Beside Axis Bank on Rolex Road, Kothariya, Rajkot"
+                            width={800}
+                            height={1422}
                             fetchPriority="high"
                             loading="eager"
                             decoding="async"
@@ -149,6 +149,11 @@ export default function HeroSection() {
                             media="(min-width: 768px)"
                             type="image/webp"
                             srcSet="/shop-hero-desktop.webp"
+                        />
+                        <source
+                            media="(max-width: 767px)"
+                            type="image/webp"
+                            srcSet="/shop-hero-mobile.webp"
                         />
                         <img
                             src="/shop-hero-mobile.webp"
@@ -179,20 +184,22 @@ export default function HeroSection() {
                         <span>{heroStatus.label}</span>
                     </div>
 
-                    <h1 id="hero-heading" className={styles.headline}>
-                        <span className={styles.headlineLockup} aria-hidden="true">
+                    <p className={styles.headline} aria-hidden="true">
+                        <span className={styles.headlineLockup}>
                             <span className={styles.headlineLine}>Burger</span>
                             <span className={styles.headlineLine}>Bhau</span>
                             <span className={styles.headlineSub}>Kothariya</span>
                         </span>
-                        <span className="sr-only">Burger Bhau Kothariya — Pure Veg Fast Food in Rajkot</span>
+                    </p>
+                    <h1 id="hero-heading" className="sr-only">
+                        Burger Bhau Kothariya — Pure Veg Fast Food in Rajkot
                     </h1>
 
                     <p className={styles.locationLine}>
-                        100% Pure Veg · Beside Axis Bank, Rolex Road
+                        100% Pure Veg · Beside Axis Bank, Rolex Road, Rajkot
                     </p>
 
-                    {/* Core USPs: Starting price + Fast preparation */}
+                    {/* Core USPs: Starting price + configurable preparation estimate */}
                     <div className={styles.uspRow} aria-label="Key store highlights">
                         <div className={styles.uspPill}>
                             <FontAwesomeIcon icon={faTag} className={styles.uspIcon} aria-hidden="true" />
@@ -200,12 +207,14 @@ export default function HeroSection() {
                                 Starting at <strong>₹30</strong>
                             </span>
                         </div>
-                        <div className={styles.uspPill}>
-                            <FontAwesomeIcon icon={faBolt} className={styles.uspIcon} aria-hidden="true" />
-                            <span>
-                                Prepared fresh in <strong>5–10 mins</strong>
-                            </span>
-                        </div>
+                        {STORE.claims.prepTimes.enabled && STORE.claims.prepTimes.heroLabel && (
+                            <div className={styles.uspPill}>
+                                <FontAwesomeIcon icon={faBolt} className={styles.uspIcon} aria-hidden="true" />
+                                <span>
+                                    Prepared fresh in <strong>{STORE.claims.prepTimes.heroLabel}</strong>
+                                </span>
+                            </div>
+                        )}
                     </div>
 
                     {/* Smaller semi-transparent Gujarati distance card */}

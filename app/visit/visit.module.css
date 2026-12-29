@@ -126,6 +126,28 @@
   border-color: var(--accent);
 }
 
+.navIconLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.navIconLink:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+}
+
 @media (max-width: 560px) {
   .navActions {
     gap: 4px;
