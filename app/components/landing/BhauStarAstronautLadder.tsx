@@ -95,7 +95,7 @@ export default function BhauStarAstronautLadder() {
                     className={styles.climberSprite}
                     style={
                         isNear
-                            ? { backgroundImage: 'url("/bhau/bhau-ladder-sprite.webp")' }
+                            ? { backgroundImage: 'url("/bhau/bhau-astronaut-ladder-sprite.webp")' }
                             : undefined
                     }
                 />
